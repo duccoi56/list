@@ -1,4 +1,4 @@
-# Vietnam Defence Expo 2026 — Bản Đồ & Danh Bạ Doanh Nghiệp (v8.6.0 All-in-One PWA)
+# Vietnam Defence Expo 2026 — Bản Đồ & Danh Bạ Doanh Nghiệp (v8.8.0 All-in-One PWA)
 
 Ứng dụng web hợp nhất **Bản đồ chỉ đường tương tác** + **Danh bạ & Đánh giá 100% toàn bộ 234 gian hàng & 227 hồ sơ doanh nghiệp/khu vực** cho Triển lãm Quốc phòng Quốc tế Việt Nam 2026 (Sân bay Gia Lâm, Hà Nội), tối ưu cho **iPhone 13 Pro Max** và hoạt động **100% Offline**.
 
