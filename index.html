@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="VDE 2026 Dir" />
+<meta name="theme-color" content="#0b192c" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+<title>Danh Bạ & Đánh Giá Doanh Nghiệp — VDE 2026</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #0057e7;
+    --primary-soft: #eff6ff;
+    --accent: #d97706;
+    --emerald: #059669;
+    --danger: #dc2626;
+    --header-bg: #0b192c;
+    --header-text: #ffffff;
+    --safe-top: env(safe-area-inset-top, 44px);
+    --safe-bot: env(safe-area-inset-bottom, 20px);
+  }
+  body.theme-dark {
+    --bg: #070d19;
+    --surface: #111c30;
+    --surface-2: #182640;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #243554;
+    --primary: #3b82f6;
+    --primary-soft: #172554;
+    --header-bg: #040914;
+  }
+  body.theme-hc {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #fefce8;
+    --text: #000000;
+    --muted: #111827;
+    --border: #000000;
+    --primary: #0033cc;
+    --primary-soft: #fef08a;
+    --header-bg: #000000;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  /* Sticky App Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--header-bg); color: var(--header-text);
+    padding: calc(var(--safe-top) + 6px) 12px 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+  }
+  .header-row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+  .brand-title { font-size: 14px; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 10.5px; color: #93c5fd; font-weight: 700; }
+  .hdr-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .hdr-btn {
+    height: 32px; padding: 0 9px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1); color: #fff; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .hdr-btn.accent { background: #2563eb; border-color: #60a5fa; }
+
+  /* Origin Bar & Search */
+  .header-row2 { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .search-wrap { position: relative; flex: 1; min-width: 0; }
+  .search-box {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 0 10px; height: 42px; color: var(--text);
+  }
+  .search-box input {
+    flex: 1; border: none; background: transparent; outline: none;
+    font-size: 16px; font-weight: 600; color: var(--text); min-width: 0;
+  }
+  .clear-x { border: none; background: none; color: var(--muted); font-size: 16px; font-weight: 800; cursor: pointer; padding: 4px; display: none; }
+  .filter-open-btn {
+    height: 42px; padding: 0 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.14); color: #fff; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0;
+  }
+  .filter-badge { background: #f59e0b; color: #0f172a; border-radius: 99px; padding: 1px 6px; font-size: 10.5px; font-weight: 900; }
+
+  /* Origin selector strip */
+  .origin-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-top: 7px; font-size: 11px; color: #cbd5e1;
+  }
+  .origin-pills { display: flex; gap: 4px; }
+  .orig-pill {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #e2e8f0;
+    border-radius: 8px; padding: 3.5px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .orig-pill.active { background: #f59e0b; color: #0f172a; border-color: #fbbf24; }
+
+  /* Autocomplete Dropdown */
+  .ac-menu {
+    display: none; position: absolute; left: 0; right: 0; top: 46px; z-index: 50;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28); max-height: 280px; overflow-y: auto;
+  }
+  .ac-menu.open { display: block; }
+  .ac-item {
+    padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .ac-item.active, .ac-item:hover { background: var(--primary-soft); }
+  .ac-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .ac-sub { font-size: 11px; color: var(--muted); }
+  .ac-code { background: #0f172a; color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 6px; border-radius: 6px; white-space: nowrap; }
+
+  /* Smart Add-to-Home-Screen Banner */
+  #install-banner {
+    display: none; margin: 10px 12px 0; padding: 10px 12px; border-radius: 14px;
+    background: #0f172a; color: #fff; border: 1px solid #3b82f6;
+    align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+  }
+  #install-banner.show { display: flex; }
+  .inst-txt { font-size: 12px; font-weight: 700; line-height: 1.38; flex: 1; }
+  .inst-txt b { color: #7dd3fc; }
+  .inst-btn { border: none; background: #2563eb; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .inst-x { border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #cbd5e1; border-radius: 8px; width: 28px; height: 28px; font-weight: 800; cursor: pointer; }
+
+  /* Quick Pills & Active Filters */
+  .pills-bar {
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .pills-bar::-webkit-scrollbar { display: none; }
+  .q-pill {
+    flex: 0 0 auto; border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .q-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .active-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 12px; }
+  .a-chip {
+    display: inline-flex; align-items: center; gap: 5px; background: var(--primary-soft); color: var(--primary);
+    border: 1px solid var(--primary); border-radius: 99px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  /* Main Content Container */
+  .main { padding: 6px 12px calc(var(--safe-bot) + 86px); max-width: 1100px; margin: 0 auto; }
+  .result-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .csv-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+
+  /* Cards Grid */
+  .cards-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 720px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05); cursor: pointer;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  .card:active { transform: scale(0.99); }
+  .card.featured { border-left: 4px solid var(--accent); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .booth-badges { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .booth-tag { background: #0f172a; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 7px; border-radius: 7px; }
+  .scale-tag { font-size: 10.5px; font-weight: 800; padding: 2.5px 7px; border-radius: 99px; }
+  .scale-pillar { background: #fef3c7; color: #92400e; }
+  .scale-large { background: #dbeafe; color: #1e40af; }
+  .scale-med { background: #f1f5f9; color: #334155; }
+  .card-name { font-size: 15px; font-weight: 800; line-height: 1.28; color: var(--text); }
+  .card-meta { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .prod-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .prod-tag {
+    font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  }
+  .card-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); }
+  .btn-map {
+    flex: 1; height: 38px; border-radius: 10px; border: none; background: var(--primary); color: #fff;
+    font-size: 12.5px; font-weight: 800; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .btn-sm {
+    height: 38px; min-width: 38px; padding: 0 9px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .btn-sm.saved { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .btn-sm.cmp { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+
+  /* Table View */
+  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 800; white-space: nowrap; }
+
+  /* Stats View */
+  .stat-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; }
+  .stat-title { font-size: 14px; font-weight: 900; margin: 0 0 10px; }
+  .bar-row { margin-bottom: 8px; cursor: pointer; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+
+  /* Itinerary View */
+  .itin-zone { margin-bottom: 14px; }
+  .itin-zone-hdr { font-size: 13px; font-weight: 900; color: var(--primary); margin-bottom: 6px; padding-left: 4px; }
+  .note-input {
+    width: 100%; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 7px 9px; font-size: 14px; font-family: inherit; margin-top: 4px;
+  }
+
+  /* Fixed Bottom Tab Bar (iPhone 13 Pro Max Ergonomic) */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+    background: var(--surface); border-top: 1.5px solid var(--border);
+    padding: 6px 8px calc(var(--safe-bot) + 6px);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.12);
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--muted); border-radius: 12px;
+    padding: 6px 4px; font-size: 11px; font-weight: 800; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+  }
+  .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+  .nav-ico { font-size: 17px; line-height: 1; }
+  .nav-cnt {
+    position: absolute; top: 2px; right: 14%; background: var(--danger); color: #fff;
+    font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 99px;
+  }
+
+  /* Floating Compare Bar */
+  #compare-bar {
+    display: none; position: fixed; left: 12px; right: 12px; bottom: calc(var(--safe-bot) + 68px); z-index: 38;
+    background: #0f172a; color: #fff; border-radius: 14px; padding: 10px 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.34); align-items: center; justify-content: space-between; gap: 8px;
+  }
+  #compare-bar.show { display: flex; }
+
+  /* Modals & Filter Drawer */
+  .backdrop {
+    display: none; position: fixed; inset: 0; z-index: 50; background: rgba(7,13,25,0.75);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    align-items: flex-end; justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 720px) { .backdrop { align-items: center; padding: 16px; } }
+  .modal-box {
+    background: var(--surface); color: var(--text); width: 100%; max-width: 560px;
+    max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    border-radius: 22px 22px 0 0; padding: 16px 16px calc(var(--safe-bot) + 16px);
+    box-shadow: 0 -10px 34px rgba(0,0,0,0.35);
+  }
+  @media (min-width: 720px) { .modal-box { border-radius: 22px; padding: 20px; } }
+  .modal-hdr { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .close-circle {
+    width: 34px; height: 34px; border-radius: 99px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+  }
+  .f-group { margin-bottom: 12px; }
+  .f-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; display: block; }
+  .f-select {
+    width: 100%; height: 42px; border-radius: 11px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 700; padding: 0 10px;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bot) + 74px); z-index: 65;
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
+    font-size: 12.5px; font-weight: 800; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    opacity: 0; pointer-events: none; transition: opacity 0.22s;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-row1">
+    <div class="brand">
+      <img src="./icons/icon-180.png" alt="VDE 2026" />
+      <div style="min-width:0;">
+        <div class="brand-title" id="hdr-title">Danh Bạ Doanh Nghiệp VDE 2026</div>
+        <div class="brand-sub" id="hdr-sub">Đánh giá • Lọc đa chiều • Nối thẳng Bản đồ</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-btn accent" id="btn-lang" onclick="toggleLang()">VI</button>
+      <button class="hdr-btn" id="btn-theme" onclick="cycleTheme()" title="Sáng / Tối / Ngoài trời">☀️</button>
+    </div>
+  </div>
+
+  <div class="header-row2">
+    <div class="search-wrap" id="search-wrap">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="q-input" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Tìm công ty, mã gian (A151, B229...), sản phẩm..." />
+        <button class="clear-x" id="q-clear" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="ac-menu" id="ac-menu"></div>
+    </div>
+    <button class="filter-open-btn" onclick="openFilterDrawer()">⚙️ <span id="lbl-filter">Lọc</span> <span class="filter-badge" id="filter-count" style="display:none;">0</span></button>
+  </div>
+
+  <div class="origin-strip">
+    <span id="lbl-origin">📍 Xuất phát bản đồ:</span>
+    <div class="origin-pills">
+      <button class="orig-pill" id="orig-INFO1" onclick="setOrigin('INFO1')">Quầy 1</button>
+      <button class="orig-pill" id="orig-INFO2" onclick="setOrigin('INFO2')">Quầy 2</button>
+      <button class="orig-pill active" id="orig-INFO3" onclick="setOrigin('INFO3')">Quầy 3</button>
+    </div>
+  </div>
+</header>
+
+<div id="install-banner" role="region" aria-label="Add to Home Screen">
+  <div class="inst-txt" id="inst-txt"></div>
+  <button class="inst-btn" id="inst-btn" onclick="onInstallAction()">Cài App</button>
+  <button class="inst-x" onclick="dismissInstall()">✕</button>
+</div>
+
+<div class="pills-bar" id="quick-pills"></div>
+<div class="active-chips" id="active-chips"></div>
+
+<main class="main" id="main-view"></main>
+
+<div id="compare-bar">
+  <div style="font-size:12.5px;font-weight:800;" id="cmp-bar-text">Đang chọn 0/3</div>
+  <div style="display:flex;gap:6px;">
+    <button class="inst-btn" onclick="openCompareModal()" id="btn-open-cmp">So sánh</button>
+    <button class="inst-x" onclick="clearCompare()">✕</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="tab-cards" onclick="setTab('cards')"><span class="nav-ico">🗂️</span><span id="lbl-tab-cards">Thẻ</span></button>
+  <button class="nav-btn" id="tab-table" onclick="setTab('table')"><span class="nav-ico">📋</span><span id="lbl-tab-table">Bảng</span></button>
+  <button class="nav-btn" id="tab-itin" onclick="setTab('itin')"><span class="nav-ico">⭐</span><span id="lbl-tab-itin">Lộ trình</span><span class="nav-cnt" id="itin-cnt" style="display:none;">0</span></button>
+  <button class="nav-btn" id="tab-stats" onclick="setTab('stats')"><span class="nav-ico">📊</span><span id="lbl-tab-stats">Thống kê</span></button>
+</nav>
+
+<!-- Filter Drawer Modal -->
+<div class="backdrop" id="filter-modal" onclick="if(event.target===this)closeModal('filter-modal')">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3 style="margin:0;font-size:17px;" id="lbl-f-title">⚙️ Bộ lọc chi tiết</h3>
+      <button class="close-circle" onclick="closeModal('filter-modal')">✕</button>
+    </div>
+    <div class="f-group"><label class="f-label" id="lbl-f-cat">Phân loại</label><select class="f-select" id="sel-cat" onchange="applySelectFilters()"></select></div>
+    <div class="f-group"><label class="f-label" id="lbl-f-sec">Lĩnh vực trọng tâm</label><select class="f-select" id="sel-sec" onchange="applySelectFilters()"></select></div>
+    <div class="f-group"><label class="f-label" id="lbl-f-scale">Quy mô / Độ nổi bật</label><select class="f-select" id="sel-scale" onchange="applySelectFilters()"></select></div>
+    <div class="f-group"><label class="f-label" id="lbl-f-zone">Khu vực trưng bày</label><select class="f-select" id="sel-zone" onchange="applySelectFilters()"></select></div>
+    <div class="f-group"><label class="f-label" id="lbl-f-country">Quốc gia</label><select class="f-select" id="sel-country" onchange="applySelectFilters()"></select></div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="btn-sm" style="flex:1;" onclick="resetAllFilters()" id="btn-f-reset">Xóa lọc</button>
+      <button class="btn-map" style="flex:2;" onclick="closeModal('filter-modal')" id="btn-f-apply">Xem kết quả</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="backdrop" id="detail-modal" onclick="if(event.target===this)closeModal('detail-modal')">
+  <div class="modal-box" id="detail-content"></div>
+</div>
+
+<!-- Compare Modal -->
+<div class="backdrop" id="compare-modal" onclick="if(event.target===this)closeModal('compare-modal')">
+  <div class="modal-box" style="max-width:780px;" id="compare-content"></div>
+</div>
+
+<div id="toast"></div>
+
+<script id="dir-data" type="application/json">[{"id": "vn-bqp", "name": "Bộ Quốc phòng Việt Nam / Tổng cục CNQP", "en": "Vietnam Ministry of National Defence (GDD)", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["A151", "OUT_QDND"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Lục quân", "Hải quân", "Phòng không - Không quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Vũ khí bộ binh & pháo binh nội địa", "Đạn dược & vật liệu nổ", "Tàu quân sự (Ba Sơn, Sông Thu)", "Khí tài phòng không & lục quân"], "productsEn": ["Domestic infantry weapons & artillery", "Ammunition & explosives", "Naval vessels (Ba Son, Song Thu)", "Air defence & land systems"], "members": "Tổng cục CNQP, Viện Vũ khí, Viện Thuốc phóng Thuốc nổ, Ba Sơn, Sông Thu, Hồng Hà, Các nhà máy Z111, Z113, Z121, Z129, Z131, Z175, Z183, Z195...", "evalVi": "Gian hàng trung tâm lớn bậc nhất Nhà A và khu trưng bày ngoài trời; đại diện toàn diện năng lực tự chủ công nghiệp quốc phòng Việt Nam.", "evalEn": "Largest central pavilion in Hall A and outdoor display; showcases Vietnam's comprehensive defence industry self-reliance."}, {"id": "vn-viettel", "name": "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)", "en": "Viettel Group", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["A231", "VIETTEL_KTQP"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Phòng không - Không quân", "An ninh công cộng"], "scale": "Trụ cột", "featured": true, "productsVi": ["Radar cảnh giới & hỏa lực", "Tác chiến điện tử & C5I", "UAV trinh sát/tấn công", "Thông tin quân sự & An ninh mạng"], "productsEn": ["Surveillance & fire-control radar", "Electronic warfare & C5I", "Reconnaissance/strike UAVs", "Military comms & Cybersecurity"], "members": "Viettel High Tech (VHT), Viện Hàng không Vũ trụ Viettel (VTX), Viettel Cyber Security (VCS), Tổng công ty Sản xuất Thiết bị Viettel", "evalVi": "Gian hàng doanh nghiệp lớn nhất Nhà A kèm khu KT-QP riêng; hạt nhân công nghệ cao và tác chiến hiện đại của Việt Nam.", "evalEn": "Largest corporate booth in Hall A plus a dedicated KT-QP zone; Vietnam's flagship defence high-tech & modern warfare hub."}, {"id": "vn-bca", "name": "Bộ Công an Việt Nam (Khu An ninh Công cộng)", "en": "Vietnam Ministry of Public Security (MPS)", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B229", "OUT_BCA"], "zone": "Nhà B (Nam)", "cat": "An ninh", "sectors": ["An ninh công cộng", "Hệ thống công nghệ cao"], "scale": "Trụ cột", "featured": true, "productsVi": ["Trang bị an ninh & cảnh sát cơ động", "Xe chuyên dụng & PCCC/CNCH", "An ninh mạng & sinh trắc học", "Kiểm soát biên giới & CSGT"], "productsEn": ["Public security & tactical gear", "Special vehicles & Fire/Rescue", "Cybersecurity & biometrics", "Border control & traffic tech"], "members": "Cục CN An ninh, MobiFone, MK Group, Công ty Nam Triều, Thanh Bình - BCA, Cục PCCC & CNCH, Cục CSGT, Công ty 19-5", "evalVi": "Trụ cột lớn nhất mảng An ninh công cộng tại Nhà B Nam và ngoài trời; điểm đến trọng tâm cho thiết bị cảnh sát, PCCC và an ninh mạng.", "evalEn": "Flagship Public Security pillar in Hall B South & outdoor; key destination for policing, firefighting, and cybersecurity solutions."}, {"id": "vn-gaet", "name": "Tổng Công ty Kinh tế Kỹ thuật CNQP (GAET)", "en": "Defence Economic Technical Industry Corp (GAET)", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B15"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Lục quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Xuất nhập khẩu & chuyển giao công nghệ CNQP", "Vật liệu nổ công nghiệp", "Thiết bị kỹ thuật quân sự"], "productsEn": ["Defence trade & technology transfer", "Industrial explosives", "Military technical equipment"], "members": "GAET & các đơn vị thành viên", "evalVi": "Đầu mối thương mại quốc phòng và hợp tác quốc tế quan trọng nhất của Tổng cục CNQP, nằm ngay trục chính cửa Nhà B.", "evalEn": "Key international defence trade and tech-transfer arm of Vietnam's GDD, situated at the main Hall B entrance."}, {"id": "vn-mb", "name": "Ngân hàng TMCP Quân đội (MB Bank)", "en": "Military Commercial Joint Stock Bank (MB)", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B289"], "zone": "Nhà B (Nam)", "cat": "Lưỡng dụng", "sectors": ["Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Ngân hàng số & tài chính quốc phòng", "Giải pháp thanh toán & bảo mật dữ liệu", "Tài trợ chuỗi cung ứng CNQP"], "productsEn": ["Digital banking & defence finance", "Secure payment & data solutions", "Supply chain financing"], "members": "MB Bank, MB Ageas, MBS, MIC", "evalVi": "Nhà tài trợ chính với gian hàng lớn nổi bật tại Nhà B Nam, giới thiệu hệ sinh thái tài chính số và giải pháp bảo mật.", "evalEn": "Main sponsor with a prominent Hall B South booth showcasing digital banking and enterprise security ecosystems."}, {"id": "vn-snp", "name": "Tổng Công ty Tân Cảng Sài Gòn (SNP)", "en": "Saigon Newport Corporation", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B428", "TANCANG_KTQP"], "zone": "Dịch vụ Nhà B", "cat": "Lưỡng dụng", "sectors": ["Hải quân"], "scale": "Lớn", "featured": false, "productsVi": ["Khai thác cảng biển & logistics biển", "Dịch vụ hàng hải & vận tải biển", "Hậu cần quốc phòng biển đảo"], "productsEn": ["Port operations & maritime logistics", "Shipping & marine services", "Maritime defence logistics"], "members": "Tân Cảng Sài Gòn (Quân chủng Hải quân)", "evalVi": "Doanh nghiệp kinh tế - quốc phòng hàng đầu ngành cảng biển Việt Nam, hiện diện tại cả Nhà B và Khu KT-QP 3.3.", "evalEn": "Vietnam's leading maritime defence-economic enterprise, present in both Hall B and KT-QP Zone 3.3."}, {"id": "vn-mkd", "name": "MK Dynamics / MK Group", "en": "MK Dynamics", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B277"], "zone": "Nhà B (Nam)", "cat": "An ninh", "sectors": ["An ninh công cộng", "Hệ thống công nghệ cao"], "scale": "Trung bình", "featured": false, "productsVi": ["Thẻ thông minh & xác thực bảo mật", "Sinh trắc học & nhận diện", "Giải pháp an ninh số"], "productsEn": ["Smart cards & secure authentication", "Biometrics & identity", "Digital security solutions"], "members": "MK Dynamics, MK Group", "evalVi": "Doanh nghiệp công nghệ bảo mật Việt Nam nổi bật tại Nhà B Nam, mạnh về xác thực điện tử và giải pháp an ninh công cộng.", "evalEn": "Leading Vietnamese security tech firm in Hall B South specializing in digital identity and public security."}, {"id": "vn-hti", "name": "Tập đoàn HTI (cùng Axon, B&T USA, Aeronautics)", "en": "HTI Group (with Axon, B&T USA, Aeronautics)", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B50"], "zone": "Nhà B (Bắc)", "cat": "An ninh", "sectors": ["An ninh công cộng", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Thiết bị giám sát & camera cảnh sát (Axon)", "Vũ khí đặc chủng (B&T)", "UAV trinh sát (Aeronautics)", "Thiết bị phá sóng & an ninh"], "productsEn": ["Police bodycams & tech (Axon)", "Tactical firearms (B&T)", "Recon UAVs (Aeronautics)", "Counter-drone & security gear"], "members": "HTI Group, Axon, B&T USA, Secupro, MH Service, Aeronautics", "evalVi": "Cụm gian hàng tích hợp giải pháp an ninh - thực thi pháp luật hiện đại bậc nhất Nhà B Bắc.", "evalEn": "Major law-enforcement and tactical security integrator cluster in Hall B North."}, {"id": "vn-ctuav", "name": "CT UAV & Các Doanh nghiệp Công nghệ", "en": "CT UAV & Tech Enterprises", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["CTUAV"], "zone": "KT-QP & Văn hóa", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Phòng không - Không quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Máy bay không người lái (UAV) nội địa", "Ứng dụng UAV lưỡng dụng & logistics", "Hệ thống điều khiển tự hành"], "productsEn": ["Domestic unmanned aerial vehicles", "Dual-use & logistics UAVs", "Autonomous flight control"], "members": "CT Group / CT UAV", "evalVi": "Điểm sáng doanh nghiệp tư nhân Việt Nam phát triển công nghệ UAV và hàng không không người lái.", "evalEn": "Notable Vietnamese private tech showcase for domestic UAVs and autonomous aerial systems."}, {"id": "vn-elinco", "name": "Công ty CP Điện tử Tin học Hóa chất (ELINCO)", "en": "ELINCO JSC", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B349"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Hệ thống công nghệ cao", "Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Thiết bị mô phỏng huấn luyện", "Điện tử quốc phòng & đo lường", "Thiết bị phòng hóa & môi trường"], "productsEn": ["Training simulators", "Defence electronics & testing", "CBRN & environmental gear"], "members": "ELINCO (Viện KH&CN Quân sự)", "evalVi": "Đơn vị mạnh về tích hợp điện tử, mô phỏng huấn luyện và thiết bị kỹ thuật quân sự.", "evalEn": "Strong Vietnamese integrator for defence electronics, simulators, and technical systems."}, {"id": "vn-lunglo", "name": "Tổng Công ty Xây dựng Lũng Lô", "en": "Lung Lo Construction Corporation", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B363"], "zone": "Nhà B (Nam)", "cat": "Lưỡng dụng", "sectors": ["Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Công trình quốc phòng & ngầm", "Rà phá bom mìn & vật nổ", "Hạ tầng cảng biển & năng lượng"], "productsEn": ["Defence & underground engineering", "UXO / mine clearance", "Port & energy infrastructure"], "members": "Tổng Công ty Xây dựng Lũng Lô", "evalVi": "Doanh nghiệp công binh - xây dựng quốc phòng uy tín trong lĩnh vực công trình ngầm và rà phá bom mìn.", "evalEn": "Established military engineering corp specializing in underground works and demining."}, {"id": "vn-tecotec", "name": "TECOTEC Group", "en": "TECOTEC Group", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B313"], "zone": "Nhà B (Nam)", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao"], "scale": "Trung bình", "featured": false, "productsVi": ["Thiết bị đo lường & kiểm định chính xác", "Giải pháp quang học & phòng thí nghiệm", "Tự động hóa công nghiệp quốc phòng"], "productsEn": ["Precision metrology & testing", "Optics & lab solutions", "Defence manufacturing automation"], "members": "TECOTEC Group", "evalVi": "Nhà cung cấp thiết bị đo kiểm, hiệu chuẩn và giải pháp kỹ thuật hàng đầu cho các nhà máy CNQP.", "evalEn": "Leading metrology, calibration, and precision engineering supplier for defence factories."}, {"id": "vn-hitaco", "name": "HITACO", "en": "HITACO", "country": "VN", "flag": "🇻🇳", "countryVi": "Việt Nam", "countryEn": "Vietnam", "booths": ["B307"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân", "An ninh công cộng"], "scale": "Trung bình", "featured": false, "productsVi": ["Thiết bị kỹ thuật quân sự", "Giải pháp tích hợp hệ thống", "Vật tư & trang bị chuyên dụng"], "productsEn": ["Military technical equipment", "System integration", "Specialized supplies"], "members": "HITACO", "evalVi": "Đơn vị thương mại & tích hợp thiết bị kỹ thuật quốc phòng tại khu vực trung tâm Nhà B Nam.", "evalEn": "Defence technical integration and supply firm in central Hall B South."}, {"id": "ru-rosoboron", "name": "Khu Nga — Rosoboronexport / Almaz-Antey / Kalashnikov / USC", "en": "Russia Pavilion — Rosoboronexport / Almaz-Antey / Kalashnikov / USC", "country": "RU", "flag": "🇷🇺", "countryVi": "Nga", "countryEn": "Russia", "booths": ["A169", "A178", "A187", "NT10"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hải quân", "Lục quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Hệ thống phòng không & tên lửa (Almaz-Antey, KTRV)", "Vũ khí bộ binh & UAV (Kalashnikov)", "Tàu chiến & tàu ngầm (Rubin, Sevmash, Nevskoe)", "Khí tài hạng nặng ngoài trời (NT10)"], "productsEn": ["Air defence & missiles (Almaz-Antey, KTRV)", "Small arms & loitering munitions (Kalashnikov)", "Warships & submarines (Rubin, Sevmash)", "Heavy outdoor systems (NT10)"], "members": "JSC Rosoboronexport, Almaz-Antey, Kalashnikov Group, Tactical Missiles Corp, United Shipbuilding Corp (Rubin, Sevmash, Zvyozdochka, Nevskoe, Severnoye), Shvabe", "evalVi": "Cụm gian hàng quốc tế lớn nhất triển lãm (3 khối liên tiếp tại Nhà A + khu ngoài trời NT10), trưng bày đầy đủ vũ khí đa quân chủng.", "evalEn": "Largest international pavilion (3 consecutive Hall A blocks + NT10 outdoor), covering all military branches."}, {"id": "us-lm", "name": "Lockheed Martin (Khu Hoa Kỳ)", "en": "Lockheed Martin (US Pavilion)", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A72"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hải quân", "Hệ thống công nghệ cao"], "scale": "Trụ cột", "featured": true, "productsVi": ["Máy bay vận tải & tiêm kích (C-130J, F-16)", "Hệ thống radar & phòng thủ tên lửa", "Giải pháp C4ISR & không gian"], "productsEn": ["Transport & fighter aircraft (C-130J, F-16)", "Radar & missile defence", "C4ISR & space systems"], "members": "Lockheed Martin Corporation", "evalVi": "Tập đoàn quốc phòng lớn nhất thế giới, vị trí tâm điểm của Khu Hoa Kỳ (Nhà A Tây) ngay trước Quầy Thông Tin 3.", "evalEn": "World's largest defence prime, anchor of the US Pavilion in West Hall A directly facing Info Counter 3."}, {"id": "us-rtx", "name": "RTX / Pratt & Whitney / Solipsys", "en": "RTX / Pratt & Whitney / Solipsys", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A99"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": true, "productsVi": ["Động cơ hàng không quân sự (Pratt & Whitney)", "Radar & cảm biến phòng không", "Hệ thống chỉ huy kiểm soát không lưu (Solipsys)"], "productsEn": ["Military jet engines (Pratt & Whitney)", "Air defence radar & sensors", "Tactical C2 software (Solipsys)"], "members": "RTX, Pratt & Whitney, Solipsys Corporation", "evalVi": "Tập đoàn hàng không vũ trụ & quốc phòng hàng đầu Hoa Kỳ, mạnh về động cơ phản lực và cảm biến phòng không.", "evalEn": "Top-tier US aerospace & defence giant specializing in propulsion and air defence sensors."}, {"id": "us-bell", "name": "Bell Textron / Textron Aviation Defense", "en": "Bell Textron / Textron Aviation Defense", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A103"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân"], "scale": "Lớn", "featured": false, "productsVi": ["Trực thăng quân sự & tìm kiếm cứu nạn", "Máy bay huấn luyện T-6 Texan II", "Giải pháp cánh quạt nghiêng"], "productsEn": ["Military & SAR helicopters", "T-6 Texan II trainer aircraft", "Tiltrotor aviation solutions"], "members": "Bell Textron Inc, Textron Aviation Defense", "evalVi": "Hãng trực thăng và máy bay huấn luyện hàng đầu Hoa Kỳ, nổi bật trong mảng huấn luyện phi công và trực thăng đa dụng.", "evalEn": "Leading US helicopter and military trainer manufacturer."}, {"id": "us-l3h", "name": "L3Harris Technologies", "en": "L3Harris Technologies", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A75"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Phòng không - Không quân"], "scale": "Lớn", "featured": false, "productsVi": ["Thông tin liên lạc chiến thuật mã hóa", "Tác chiến điện tử & quang điện tử", "Kính nhìn đêm & cảm biến"], "productsEn": ["Encrypted tactical radios", "EW & electro-optics", "Night vision & ISR sensors"], "members": "L3Harris Technologies Inc", "evalVi": "Ông lớn công nghệ thông tin chiến thuật và cảm biến quang điện tử hàng đầu của Mỹ.", "evalEn": "Major US provider of tactical communications, EW, and electro-optical systems."}, {"id": "us-honeywell", "name": "Honeywell Aerospace / S3 AeroDefense", "en": "Honeywell Aerospace / S3 AeroDefense", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A105"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Điện tử hàng không (Avionics) & dẫn đường quán tính", "Động cơ phụ (APU) & cơ khí hàng không", "Bảo dưỡng & phụ tùng máy bay"], "productsEn": ["Avionics & inertial navigation", "APUs & aerospace propulsion", "Aircraft MRO & spares"], "members": "Honeywell Aerospace, S3 AeroDefense", "evalVi": "Nhà cung cấp thiết bị điện tử hàng không và dẫn đường cốt lõi trên nhiều dòng máy bay quân sự.", "evalEn": "Core supplier of military avionics, navigation, and propulsion subsystems."}, {"id": "us-shieldai", "name": "Shield AI", "en": "Shield AI", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A95"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Phòng không - Không quân"], "scale": "Lớn", "featured": true, "productsVi": ["Phi công AI tự hành (Hivemind)", "UAV cất hạ cánh thẳng đứng V-BAT", "Tác chiến bầy đàn không cần GPS"], "productsEn": ["Hivemind AI pilot software", "V-BAT VTOL tactical UAV", "GPS-denied autonomous teaming"], "members": "Shield AI, SBG Systems", "evalVi": "Công ty AI quốc phòng nổi bật nhất của Mỹ tại triển lãm, đi đầu về phần mềm bay tự hành và UAV V-BAT.", "evalEn": "Standout US defence AI company pioneering autonomous flight software and V-BAT drones."}, {"id": "us-anduril", "name": "Anduril Industries", "en": "Anduril Industries", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A98"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "An ninh công cộng"], "scale": "Lớn", "featured": true, "productsVi": ["Nền tảng chỉ huy AI Lattice", "Tháp giám sát biên giới tự động", "Hệ thống chống UAV & phương tiện tự hành dưới nước"], "productsEn": ["Lattice AI command platform", "Autonomous surveillance towers", "Counter-UAS & autonomous UUVs"], "members": "Anduril Industries", "evalVi": "Kỳ lân công nghệ quốc phòng Mỹ nổi tiếng toàn cầu về phần mềm chỉ huy AI Lattice và hệ thống tự hành.", "evalEn": "Renowned US defence-tech unicorn specializing in Lattice AI C2 and autonomous defence systems."}, {"id": "us-echodyne", "name": "Echodyne", "en": "Echodyne", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A76"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "An ninh công cộng"], "scale": "Trung bình", "featured": false, "productsVi": ["Radar siêu vật liệu (MESA) nhỏ gọn", "Phát hiện UAV tầm thấp", "Giám sát vành đai an ninh"], "productsEn": ["Compact metamaterial MESA radar", "Counter-UAS detection", "Perimeter security radar"], "members": "Echodyne Corp", "evalVi": "Chuyên gia radar nhỏ gọn thế hệ mới phục vụ chống UAV và bảo vệ mục tiêu trọng yếu.", "evalEn": "Innovative compact radar specialist for counter-UAS and critical infrastructure protection."}, {"id": "us-inertial", "name": "Inertial Labs", "en": "Inertial Labs", "country": "US", "flag": "🇺🇸", "countryVi": "Hoa Kỳ (Mỹ)", "countryEn": "USA", "booths": ["A100"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao"], "scale": "Trung bình", "featured": false, "productsVi": ["Hệ thống dẫn đường quán tính (INS/IMU)", "Cảm biến định hướng cho UAV/USV", "LiDAR & định vị chống gây nhiễu"], "productsEn": ["Inertial navigation systems (INS/IMU)", "UAV/USV orientation sensors", "Anti-jamming positioning & LiDAR"], "members": "Inertial Labs", "evalVi": "Hãng cảm biến dẫn đường quán tính chính xác cao cho khí tài không người lái.", "evalEn": "High-precision inertial navigation and sensor manufacturer for unmanned platforms."}, {"id": "tr-aselsan", "name": "ASELSAN", "en": "ASELSAN", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["A111"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Hệ thống công nghệ cao", "Phòng không - Không quân", "Lục quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Radar AESA & hệ thống phòng không", "Tác chiến điện tử & thông tin quân sự", "Tháp pháo điều khiển từ xa & quang điện tử"], "productsEn": ["AESA radar & air defence", "EW & military comms", "Remote weapon stations & EO/IR"], "members": "ASELSAN A.S.", "evalVi": "Tập đoàn điện tử quốc phòng lớn nhất Thổ Nhĩ Kỳ (Top 50 toàn cầu), gian hàng nổi bật ở trung tâm Nhà A.", "evalEn": "Turkey's largest defence electronics prime (Global Top 50) with a major central Hall A booth."}, {"id": "tr-roketsan", "name": "ROKETSAN", "en": "ROKETSAN", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["A295"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hải quân", "Lục quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Tên lửa chống hạm & hành trình", "Tên lửa phòng không tầm thấp - trung", "Đạn dẫn đường cho UAV & pháo phản lực"], "productsEn": ["Anti-ship & cruise missiles", "Short/medium-range SAMs", "Smart UAV munitions & MLRS"], "members": "ROKETSAN", "evalVi": "Nhà sản xuất tên lửa và vũ khí dẫn đường hàng đầu Thổ Nhĩ Kỳ, tọa lạc ngay trục chính Đông Nhà A.", "evalEn": "Turkey's premier missile and precision-guided munitions manufacturer in East Hall A."}, {"id": "tr-tusas", "name": "Turkish Aerospace (TUSAŞ)", "en": "Turkish Aerospace Industries (TAI / TUSAŞ)", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["A307"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["UAV chiến đấu ANKA / AKSUNGUR", "Trực thăng tấn công T129 ATAK", "Máy bay huấn luyện HÜRKUŞ & tiêm kích KAAN"], "productsEn": ["ANKA / AKSUNGUR combat UAVs", "T129 ATAK attack helicopter", "HÜRKUŞ trainer & KAAN fighter"], "members": "Turkish Aerospace", "evalVi": "Tập đoàn hàng không vũ trụ quốc gia Thổ Nhĩ Kỳ với diện tích gian hàng rất lớn ở phía Đông Bắc Nhà A.", "evalEn": "Turkey's national aerospace champion with a large pavilion in Northeast Hall A."}, {"id": "tr-havelsan", "name": "HAVELSAN", "en": "HAVELSAN", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["A344"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Hải quân", "An ninh công cộng"], "scale": "Lớn", "featured": false, "productsVi": ["Hệ thống quản lý chiến đấu hải quân (ADVENT)", "Mô phỏng huấn luyện bay & tàu chiến", "An ninh mạng & phần mềm C4ISR"], "productsEn": ["ADVENT naval combat management", "Flight & naval simulators", "Cybersecurity & C4ISR software"], "members": "HAVELSAN", "evalVi": "Hãng phần mềm quốc phòng, chỉ huy chiến đấu hải quân và mô phỏng hàng đầu Thổ Nhĩ Kỳ.", "evalEn": "Leading Turkish defence software, naval CMS, and simulation specialist."}, {"id": "tr-mke", "name": "MKE (Machinery & Chemical Industry)", "en": "MKE", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["A301"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Lục quân", "Hải quân"], "scale": "Lớn", "featured": false, "productsVi": ["Pháo hải quân & lựu pháo 155mm", "Đạn pháo & vật liệu nổ quân sự", "Súng trường tấn công & súng bắn tỉa"], "productsEn": ["Naval guns & 155mm howitzers", "Artillery shells & propellants", "Assault & sniper rifles"], "members": "MKE A.S.", "evalVi": "Tập đoàn công nghiệp vũ khí - đạn dược truyền thống lớn nhất của Thổ Nhĩ Kỳ.", "evalEn": "Turkey's historic flagship manufacturer of artillery, naval guns, and ammunition."}, {"id": "tr-stm", "name": "STM (Savunma Teknolojileri Mühendislik)", "en": "STM", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["B07"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Hải quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Tàu hộ vệ & hiện đại hóa tàu ngầm", "UAV cảm tử KARGU / ALPAGU", "Kỹ thuật hệ thống & an ninh mạng"], "productsEn": ["Corvettes & submarine modernization", "KARGU / ALPAGU loitering UAVs", "Naval engineering & cyber"], "members": "STM", "evalVi": "Nổi tiếng về thiết kế tàu chiến (MILGEM) và dòng UAV chiến thuật thông minh KARGU.", "evalEn": "Well-known for MILGEM warship engineering and KARGU tactical loitering munitions."}, {"id": "tr-sarsilmaz", "name": "Sarsilmaz & Katmerciler & Gokturk & Meteksan", "en": "Sarsilmaz / Katmerciler / Gokturk / Meteksan", "country": "TR", "flag": "🇹🇷", "countryVi": "Thổ Nhĩ Kỳ", "countryEn": "Turkey", "booths": ["A335", "A312", "A117", "B24"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Lục quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Súng ngắn & súng bộ binh (Sarsilmaz)", "Xe bọc thép kháng mìn (Katmerciler)", "Radar & sonar (Meteksan)", "Trang bị lục quân (Gokturk)"], "productsEn": ["Pistols & small arms (Sarsilmaz)", "Armoured vehicles (Katmerciler)", "Radar & sonar (Meteksan)", "Land equipment (Gokturk)"], "members": "Sarsilmaz (A335), Katmerciler (A312), Gokturk Defense (A117), Meteksan (B24), ATESCI (A345)", "evalVi": "Nhóm doanh nghiệp Thổ Nhĩ Kỳ phủ dày đặc nửa Đông Nhà A, mạnh về xe thiết giáp, súng bộ binh và dây chuyền sản xuất đạn.", "evalEn": "Dense Turkish cluster in East Hall A covering armoured vehicles, firearms, and ammunition lines."}, {"id": "fr-thales", "name": "Thales (Khu Pháp)", "en": "Thales (France Pavilion)", "country": "FR", "flag": "🇫🇷", "countryVi": "Pháp", "countryEn": "France", "booths": ["A83"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hải quân", "Hệ thống công nghệ cao"], "scale": "Trụ cột", "featured": true, "productsVi": ["Radar phòng không Ground Master", "Sonar & tác chiến chống ngầm", "Thông tin liên lạc & an ninh mạng"], "productsEn": ["Ground Master air defence radars", "ASW sonar suites", "Tactical comms & cybersecurity"], "members": "Thales Group", "evalVi": "Tập đoàn công nghệ quốc phòng hàng đầu châu Âu tại Khu Pháp (Nhà A Tây), nổi tiếng với radar và hệ thống hải quân.", "evalEn": "European defence electronics leader in the France Pavilion, renowned for radar and naval suites."}, {"id": "fr-naval", "name": "Naval Group (Khu Pháp)", "en": "Naval Group (France Pavilion)", "country": "FR", "flag": "🇫🇷", "countryVi": "Pháp", "countryEn": "France", "booths": ["A63"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Hải quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Tàu hộ vệ tên lửa Gowind", "Tàu ngầm tấn công Scorpène", "Hệ thống chiến đấu hải quân SETIS"], "productsEn": ["Gowind corvettes & frigates", "Scorpène attack submarines", "SETIS naval combat system"], "members": "Naval Group", "evalVi": "Nhà đóng tàu quân sự số 1 của Pháp, trọng tâm về tàu hộ vệ và tàu ngầm hiện đại.", "evalEn": "France's premier naval defence prime specializing in frigates, corvettes, and submarines."}, {"id": "fr-knds", "name": "KNDS (Pháp – Đức)", "en": "KNDS (France – Germany)", "country": "FR", "flag": "🇫🇷", "countryVi": "Pháp", "countryEn": "France", "booths": ["A80"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Lục quân"], "scale": "Lớn", "featured": true, "productsVi": ["Pháo tự hành CAESAR 155mm", "Xe tăng chiến đấu chủ lực & thiết giáp", "Đạn pháo thông minh"], "productsEn": ["CAESAR 155mm self-propelled howitzer", "Main battle tanks & IFVs", "Smart artillery munitions"], "members": "KNDS (Nexter + Krauss-Maffei Wegmann)", "evalVi": "Liên minh lục quân lớn nhất châu Âu (Pháp - Đức), nổi bật với pháo tự hành CAESAR và xe tăng Leopard.", "evalEn": "Europe's premier land defence consortium (Nexter + KMW), maker of CAESAR and Leopard."}, {"id": "fr-safran", "name": "Safran / Liebherr / Rohde & Schwarz / Sony", "en": "Safran / Liebherr / Rohde & Schwarz / Sony", "country": "FR", "flag": "🇫🇷", "countryVi": "Pháp", "countryEn": "France", "booths": ["B64"], "zone": "Nhà B (Bắc)", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Phòng không - Không quân"], "scale": "Lớn", "featured": false, "productsVi": ["Quang điện tử & dẫn đường quán tính (Safran)", "Vô tuyến quân sự & trinh sát tín hiệu (Rohde & Schwarz)", "UAV Quantum-Systems & thiết bị hình ảnh (Sony)"], "productsEn": ["Optronics & navigation (Safran)", "Military radio & SIGINT (Rohde & Schwarz)", "Quantum-Systems UAVs & imaging (Sony)"], "members": "Safran, Liebherr, Rohde & Schwarz, Sony, Quantum-Systems, Kymeta, RTSYS, Crestron", "evalVi": "Cụm liên doanh công nghệ cao Pháp - Đức - Nhật quy mô lớn ngay trục chính Nhà B Bắc.", "evalEn": "Major European-Japanese high-tech electronics, SIGINT, and optronics cluster in Hall B North."}, {"id": "fr-airbus", "name": "Airbus / NHIndustries / GICAN / Zodiac Milpro", "en": "Airbus / NHIndustries / GICAN / Zodiac Milpro", "country": "FR", "flag": "🇫🇷", "countryVi": "Pháp", "countryEn": "France", "booths": ["A91", "A107", "A67", "A62"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hải quân"], "scale": "Lớn", "featured": false, "productsVi": ["Máy bay vận tải & vệ tinh (Airbus)", "Trực thăng quân sự NH90 (NHIndustries)", "Xuồng cao tốc đặc chủng (Zodiac Milpro, Sillinger)", "UAV Delair & đối phó mồi bẫy (Lacroix)"], "productsEn": ["Transport aircraft & satellites (Airbus)", "NH90 military helicopters", "Tactical RHIBs (Zodiac Milpro)", "Delair UAVs & countermeasures (Lacroix)"], "members": "Airbus (A91), NHIndustries (A107), GICAN/Delair/Sillinger (A67), Zodiac Milpro/Lacroix/Deschamps (A62)", "evalVi": "Hệ sinh thái hàng không - hải quân Pháp hoàn chỉnh bao quanh khu A62–A107 tại Nhà A.", "evalEn": "Complete French aerospace and maritime ecosystem across Hall A (A62–A107)."}, {"id": "il-iai", "name": "Israel Aerospace Industries (IAI)", "en": "Israel Aerospace Industries (IAI)", "country": "IL", "flag": "🇮🇱", "countryVi": "Israel", "countryEn": "Israel", "booths": ["A55"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hệ thống công nghệ cao", "Hải quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Hệ thống phòng không Barak MX", "UAV chiến lược Heron & đạn tuần kích", "Radar ELM & nâng cấp máy bay"], "productsEn": ["Barak MX air defence", "Heron strategic UAVs & loitering munitions", "ELM radars & aircraft upgrades"], "members": "Israel Aerospace Industries Ltd", "evalVi": "Tập đoàn hàng không vũ trụ và phòng không hàng đầu Israel, gian hàng lớn mặt tiền Nhà A Tây.", "evalEn": "Israel's premier aerospace and air defence prime on the main West Hall A corridor."}, {"id": "il-rafael", "name": "Rafael Advanced Defense Systems", "en": "Rafael Advanced Defense Systems", "country": "IL", "flag": "🇮🇱", "countryVi": "Israel", "countryEn": "Israel", "booths": ["A24"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Lục quân", "Hải quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Phòng không SPYDER / Iron Dome", "Tên lửa chống tăng Spike", "Hệ thống bảo vệ chủ động Trophy & quang điện tử"], "productsEn": ["SPYDER / Iron Dome air defence", "Spike anti-tank missiles", "Trophy APS & electro-optics"], "members": "Rafael Advanced Defense Systems Ltd", "evalVi": "Tập đoàn công nghệ quốc phòng hàng đầu Israel với các dòng tên lửa phòng không và chống tăng trứ danh.", "evalEn": "Top Israeli defence tech prime famed for SPYDER air defence and Spike missiles."}, {"id": "il-elbit", "name": "Elbit Systems", "en": "Elbit Systems", "country": "IL", "flag": "🇮🇱", "countryVi": "Israel", "countryEn": "Israel", "booths": ["B169"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân", "Phòng không - Không quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": true, "productsVi": ["Pháo tự hành ATMOS & pháo phản lực PULS", "UAV Hermes & tác chiến điện tử", "Nâng cấp xe tăng & điện tử hàng không"], "productsEn": ["ATMOS howitzer & PULS MLRS", "Hermes UAVs & EW suites", "Armour & avionics modernization"], "members": "Elbit Systems Ltd", "evalVi": "Tập đoàn quốc phòng tư nhân lớn nhất Israel, nổi bật về pháo binh cơ động, UAV và nâng cấp khí tài.", "evalEn": "Israel's largest private defence firm, renowned for mobile artillery, UAVs, and upgrades."}, {"id": "il-iwi", "name": "IWI (Israel Weapon Industries) & Camero-Tech", "en": "IWI & Camero-Tech", "country": "IL", "flag": "🇮🇱", "countryVi": "Israel", "countryEn": "Israel", "booths": ["B81"], "zone": "Nhà B (Bắc)", "cat": "An ninh", "sectors": ["Lục quân", "An ninh công cộng"], "scale": "Trung bình", "featured": false, "productsVi": ["Súng trường Galil ACE / Tavor / Negev", "Radar xuyên tường Xaver (Camero-Tech)", "Trang bị đặc nhiệm & chống khủng bố"], "productsEn": ["Galil ACE / Tavor / Negev firearms", "Xaver through-wall radar (Camero-Tech)", "Special forces & CT gear"], "members": "IWI, Camero-Tech", "evalVi": "Nổi bật với dòng súng bộ binh chuẩn hiện đại và radar xuyên tường phục vụ tác chiến đô thị/cứu hộ.", "evalEn": "Well-known for modern small arms and through-wall imaging radar for urban ops & rescue."}, {"id": "gb-bae", "name": "Khu Vương quốc Anh (BAE Systems / UK MOD / Supacat / EASAT)", "en": "UK Pavilion (BAE Systems / UK MOD / Supacat / EASAT)", "country": "GB", "flag": "🇬🇧", "countryVi": "Anh", "countryEn": "UK", "booths": ["A07"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Hải quân", "Phòng không - Không quân", "Lục quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Hệ thống chiến đấu hải quân & không quân (BAE)", "Radar giám sát bờ biển/hàng không (EASAT)", "Xe đặc chủng cơ động cao (Supacat)", "Quang học ngắm bắn (Instro Precision)"], "productsEn": ["Naval & air combat systems (BAE)", "Coastal & ATC radar (EASAT)", "High-mobility tactical vehicles (Supacat)", "Precision targeting optics (Instro)"], "members": "BAE Systems, UK Ministry of Defence, EASAT, Supacat, Instro Precision, Air Rescue UK", "evalVi": "Khu gian hàng quốc gia Anh quy tụ tập đoàn BAE Systems (Top 10 thế giới) ngay đầu lối vào Nhà A.", "evalEn": "UK National Pavilion anchored by Global Top-10 prime BAE Systems near the Hall A entrance."}, {"id": "gb-rr", "name": "Rolls-Royce Solutions Asia", "en": "Rolls-Royce Solutions Asia", "country": "GB", "flag": "🇬🇧", "countryVi": "Anh", "countryEn": "UK", "booths": ["A353"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Hải quân", "Lục quân"], "scale": "Lớn", "featured": false, "productsVi": ["Động cơ diesel hải quân mtu", "Động cơ xe thiết giáp & tàu tuần tra", "Hệ thống phát điện dã chiến"], "productsEn": ["mtu naval propulsion engines", "Armoured vehicle powerpacks", "Tactical power generation"], "members": "Rolls-Royce Solutions Asia (mtu)", "evalVi": "Nhà cung cấp động cơ tàu chiến và xe bọc thép chuẩn NATO hàng đầu thế giới.", "evalEn": "Global leader in mtu naval propulsion and armoured vehicle engines."}, {"id": "it-leonardo", "name": "Leonardo", "en": "Leonardo", "country": "IT", "flag": "🇮🇹", "countryVi": "Ý", "countryEn": "Italy", "booths": ["B151"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Hải quân", "Hệ thống công nghệ cao"], "scale": "Trụ cột", "featured": true, "productsVi": ["Trực thăng đa dụng & hải quân AW139/AW159", "Máy bay huấn luyện M-346", "Pháo hạm OTO Melara & radar phòng không"], "productsEn": ["AW139/AW159 naval & utility helicopters", "M-346 jet trainer", "OTO Melara naval guns & radars"], "members": "Leonardo S.p.A.", "evalVi": "Tập đoàn hàng không vũ trụ & quốc phòng hàng đầu Ý (Top 15 thế giới), nằm ngay cửa vào Nhà B Nam.", "evalEn": "Italy's flagship aerospace & defence prime (Global Top 15) right at the Hall B South entrance."}, {"id": "it-pavilion", "name": "Khu Ý — Fincantieri / ELT / ITA / RINA / Temix", "en": "Italy Pavilion — Fincantieri / ELT / ITA / RINA / Temix", "country": "IT", "flag": "🇮🇹", "countryVi": "Ý", "countryEn": "Italy", "booths": ["B180", "B183"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Hải quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": false, "productsVi": ["Tàu chiến & tàu tuần tra xa bờ (Fincantieri)", "Tác chiến điện tử (ELT Group)", "Đăng kiểm hải quân (RINA) & xuồng Novamarine"], "productsEn": ["Warships & OPVs (Fincantieri)", "Electronic warfare (ELT Group)", "Naval classification (RINA) & boats"], "members": "ITA, Fincantieri, ELT, Metasensing, RINA, ICS, Eldes, Novamarine, Zenita, Temix Group (B183)", "evalVi": "Khu quốc gia Ý quy mô lớn ngay cạnh Leonardo, đặc biệt mạnh về đóng tàu hải quân và tác chiến điện tử.", "evalEn": "Large Italian national cluster next to Leonardo, excelling in naval shipbuilding and EW."}, {"id": "pl-pgz", "name": "Khu Ba Lan — PGZ / Mesko / HSW / Rosomak / PIT-Radwar", "en": "Poland Pavilion — PGZ / Mesko / HSW / Rosomak / PIT-Radwar", "country": "PL", "flag": "🇵🇱", "countryVi": "Ba Lan", "countryEn": "Poland", "booths": ["A124", "B188"], "zone": "Nhà A", "cat": "Quốc phòng", "sectors": ["Lục quân", "Phòng không - Không quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": true, "productsVi": ["Tên lửa vác vai Piorun (Mesko)", "Pháo tự hành Krab & xe bọc thép Rosomak", "Radar cảnh giới (PIT-Radwar) & UAV (WB Group B188)"], "productsEn": ["Piorun MANPADS (Mesko)", "Krab howitzer & Rosomak APC", "Surveillance radar & WB Group UAVs (B188)"], "members": "PGZ, Mesko, Huta Stalowa Wola, Fabryka Broni, Rosomak, Dezamet, PIT-Radwar, ZM Tarnow, WB Group (B188)", "evalVi": "Tập đoàn CNQP quốc gia Ba Lan với danh mục đầy đủ từ tên lửa phòng không vác vai đến xe thiết giáp và UAV.", "evalEn": "Poland's national defence group covering MANPADS, armoured vehicles, radar, and UAVs."}, {"id": "cz-pavilion", "name": "Khu CH Séc — Colt CZ / Aero Vodochody / Excalibur / ERA / PBS", "en": "Czech Pavilion — Colt CZ / Aero Vodochody / Excalibur / ERA / PBS", "country": "CZ", "flag": "🇨🇿", "countryVi": "CH Séc", "countryEn": "Czechia", "booths": ["B36", "B42", "B56", "B73"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Lục quân", "Phòng không - Không quân", "Hệ thống công nghệ cao"], "scale": "Trụ cột", "featured": true, "productsVi": ["Súng bộ binh CZ Bren / Colt (B42)", "Máy bay huấn luyện L-39NG (Aero Vodochody B73)", "Radar thụ động VERA-NG (ERA B73)", "Xe bọc thép & pháo (Excalibur B56) & động cơ PBS (B36)"], "productsEn": ["CZ Bren / Colt firearms (B42)", "L-39NG jet trainer (Aero Vodochody B73)", "VERA-NG passive radar (ERA B73)", "Armoured vehicles (Excalibur B56) & PBS engines (B36)"], "members": "Czech Embassy, PBS Group, EVPU, Colt CZ, Excalibur Army, MSM, Aero Vodochody, ERA, Omnipol, Mesit", "evalVi": "Một trong những cụm quốc gia mạnh và toàn diện nhất Nhà B Bắc, rất phù hợp với nhu cầu huấn luyện bay, radar thụ động và lục quân.", "evalEn": "One of Hall B North's strongest national clusters, featuring jet trainers, passive radar, and land systems."}, {"id": "sk-mod", "name": "Khu Slovakia — BQP Slovakia / Konstrukta / ZTS / ZVS", "en": "Slovakia Pavilion — MoD Slovakia / Konstrukta / ZTS / ZVS", "country": "SK", "flag": "🇸🇰", "countryVi": "Slovakia", "countryEn": "Slovakia", "booths": ["B217"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân"], "scale": "Lớn", "featured": false, "productsVi": ["Pháo tự hành bánh lốp Zuzana 2", "Đạn pháo 155mm & 122mm (ZVS)", "Thiết bị rà phá bom mìn & súng bộ binh"], "productsEn": ["Zuzana 2 wheeled howitzer", "155mm & 122mm artillery shells (ZVS)", "Mine-clearing & small arms"], "members": "MoD Slovakia, Konstrukta Defence, ZTS, ZVS, Kovaco, Kolarms, SEC", "evalVi": "Gian hàng quốc gia diện tích lớn tại Nhà B Nam, thế mạnh đặc trưng về pháo tự hành và đạn pháo chuẩn NATO/Đông Âu.", "evalEn": "Large national pavilion in Hall B South specializing in wheeled artillery and ammunition."}, {"id": "by-beltech", "name": "Khu Belarus — Beltechexport / MZKT / LEMT / Integral", "en": "Belarus Pavilion — Beltechexport / MZKT / LEMT / Integral", "country": "BY", "flag": "🇧🇾", "countryVi": "Belarus", "countryEn": "Belarus", "booths": ["B163"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân", "Phòng không - Không quân"], "scale": "Lớn", "featured": false, "productsVi": ["Khung gầm xe đặc chủng hạng nặng MZKT", "Quang học & kính ngắm (LEMT)", "Nâng cấp xe tăng & hệ thống phòng không"], "productsEn": ["MZKT heavy tactical chassis", "LEMT optics & sights", "Armour & air defence modernization"], "members": "Beltechexport, MZKT JSC, LEMT, Integral, 140 Repair Plant", "evalVi": "Mạnh về khung gầm xe chở tên lửa/radar hạng nặng MZKT và gói nâng cấp khí tài hệ Liên Xô cũ.", "evalEn": "Strong in MZKT heavy missile/radar carrier chassis and legacy platform modernization."}, {"id": "cn-norinco", "name": "NORINCO (Tập đoàn Công nghiệp Phương Bắc Trung Quốc)", "en": "NORINCO", "country": "CN", "flag": "🇨🇳", "countryVi": "Trung Quốc", "countryEn": "China", "booths": ["B240"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân", "Phòng không - Không quân"], "scale": "Trụ cột", "featured": true, "productsVi": ["Xe tăng & xe thiết giáp bánh lốp/xích", "Pháo tự hành & đạn dẫn đường chính xác", "Hệ thống phòng không tầm ngắn & UAV"], "productsEn": ["MBTs & wheeled/tracked IFVs", "Self-propelled artillery & smart shells", "SHORAD & tactical UAVs"], "members": "China North Industries Corp (NORINCO)", "evalVi": "Tập đoàn công nghiệp quốc phòng lục quân hàng đầu Trung Quốc (Top 10 toàn cầu), gian hàng nổi bật tại Nhà B Nam.", "evalEn": "China's leading land-systems defence prime (Global Top 10) with a prominent Hall B South booth."}, {"id": "in-brahmos", "name": "BrahMos Aerospace (Ấn Độ – Nga)", "en": "BrahMos Aerospace", "country": "IN", "flag": "🇮🇳", "countryVi": "Ấn Độ", "countryEn": "India", "booths": ["B01"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Hải quân", "Phòng không - Không quân", "Lục quân"], "scale": "Lớn", "featured": true, "productsVi": ["Tên lửa hành trình siêu thanh BrahMos", "Phiên bản phóng từ tàu chiến, bờ biển và máy bay"], "productsEn": ["BrahMos supersonic cruise missile", "Ship, coastal, and air-launched variants"], "members": "BrahMos Aerospace (DRDO India / NPO Mashinostroyenia)", "evalVi": "Nằm ngay vị trí đầu tiên lối vào Nhà B Bắc (B01), tâm điểm chú ý về tên lửa hành trình siêu thanh phòng thủ bờ biển.", "evalEn": "Prime first booth at Hall B North entrance (B01), showcasing supersonic coastal & naval cruise missiles."}, {"id": "in-bel-lt", "name": "Bharat Electronics (BEL) & Larsen & Toubro (L&T)", "en": "Bharat Electronics (BEL) & Larsen & Toubro (L&T)", "country": "IN", "flag": "🇮🇳", "countryVi": "Ấn Độ", "countryEn": "India", "booths": ["B30", "B157"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Hệ thống công nghệ cao", "Hải quân", "Lục quân"], "scale": "Lớn", "featured": false, "productsVi": ["Radar, sonar & tác chiến điện tử (BEL B30)", "Đóng tàu tuần tra cao tốc & pháo (L&T B157)", "Hệ thống chỉ huy kiểm soát"], "productsEn": ["Radar, sonar & EW (BEL B30)", "High-speed patrol vessels & artillery (L&T B157)", "Command & control systems"], "members": "Bharat Electronics Ltd (B30), Larsen & Toubro (B157), HBL Engineering (B422)", "evalVi": "Hai trụ cột điện tử quốc phòng và đóng tàu/kỹ thuật nặng hàng đầu của Ấn Độ.", "evalEn": "India's two flagship primes in defence electronics and naval/heavy engineering."}, {"id": "in-space-uav", "name": "Dhruva Space & Kawa UAV / Hoverit", "en": "Dhruva Space & Kawa UAV / Hoverit", "country": "IN", "flag": "🇮🇳", "countryVi": "Ấn Độ", "countryEn": "India", "booths": ["B386", "B382"], "zone": "Nhà B (Nam)", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao"], "scale": "Trung bình", "featured": false, "productsVi": ["Vệ tinh nhỏ & trạm mặt đất (Dhruva Space)", "UAV trinh sát & ứng dụng đặc thù (Kawa UAV)"], "productsEn": ["Small satellites & ground stations (Dhruva)", "Tactical & specialized UAVs (Kawa)"], "members": "Dhruva Space (B386), Kawa UAV / Hoverit (B382)", "evalVi": "Nhóm doanh nghiệp công nghệ không gian và UAV thế hệ mới từ Ấn Độ.", "evalEn": "Next-gen Indian space-tech and UAV innovators in East Hall B South."}, {"id": "jp-pavilion", "name": "Khu Nhật Bản (ATLA / IHI / Toshiba / Hytec Inter / Yanmar)", "en": "Japan Pavilion (ATLA / IHI / Toshiba / Hytec Inter / Yanmar)", "country": "JP", "flag": "🇯🇵", "countryVi": "Nhật Bản", "countryEn": "Japan", "booths": ["A30", "B342"], "zone": "Nhà A", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Hải quân", "Phòng không - Không quân"], "scale": "Lớn", "featured": true, "productsVi": ["Động cơ hàng không & tàu biển (IHI, Yanmar)", "Radar & hệ thống cảm biến (Toshiba)", "Truyền dẫn không dây quân sự (Hytec Inter B342)", "Công nghệ quốc phòng (ATLA)"], "productsEn": ["Aero & marine engines (IHI, Yanmar)", "Radar & sensors (Toshiba)", "Tactical wireless links (Hytec Inter B342)", "Defence R&D (ATLA)"], "members": "ATLA, IHI, Toshiba, Mitsufuji, Hytec Inter (A30 & B342), Yanmar, Sky Perfect JSAT", "evalVi": "Khu gian hàng chính thức của Cơ quan Mua sắm, Công nghệ & Hậu cần Quốc phòng Nhật Bản (ATLA) cùng các tập đoàn công nghệ nguồn.", "evalEn": "Official Japan ATLA pavilion featuring core propulsion, radar, and communications leaders."}, {"id": "kr-hyundai", "name": "Tập đoàn Hyundai & KOTRA & Nhóm Doanh nghiệp Hàn Quốc", "en": "Hyundai Corporation Group / KOTRA / Korea Tech", "country": "KR", "flag": "🇰🇷", "countryVi": "Hàn Quốc", "countryEn": "South Korea", "booths": ["B241", "B320", "B95", "B103", "B138"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Hải quân", "Lục quân", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": true, "productsVi": ["Đóng tàu hải quân & công nghiệp nặng (Hyundai B241)", "Cảm biến hồng ngoại & quang học (I3System B138, Green Optics B103)", "Pin quân sự chuyên dụng (Vitzrocell B95)", "Xúc tiến thương mại CNQP (KOTRA B320)"], "productsEn": ["Naval shipbuilding & heavy industry (Hyundai B241)", "IR sensors & optics (I3System, Green Optics)", "Military lithium batteries (Vitzrocell B95)", "Defence trade promotion (KOTRA B320)"], "members": "Hyundai Corp (B241), KOTRA (B320), Vitzrocell (B95), Green Optics (B103), I3System (B138), Argosdyne (B345), EUCAST (B420), KNS (B328)", "evalVi": "Cụm doanh nghiệp Hàn Quốc trải rộng Nhà B, mạnh về đóng tàu hải quân, cảm biến hồng ngoại và linh kiện quân sự.", "evalEn": "Broad South Korean presence across Hall B spanning naval shipbuilding, IR sensors, and military power."}, {"id": "sg-ste", "name": "ST Engineering (Singapore)", "en": "ST Engineering", "country": "SG", "flag": "🇸🇬", "countryVi": "Singapore", "countryEn": "Singapore", "booths": ["B85"], "zone": "Nhà B (Bắc)", "cat": "An ninh", "sectors": ["Lục quân", "An ninh công cộng", "Hệ thống công nghệ cao"], "scale": "Lớn", "featured": true, "productsVi": ["Xe thiết giáp bánh lốp Terrex & Bronco", "Giải pháp an ninh đô thị thông minh", "Vũ khí bộ binh, đạn dược & bảo dưỡng hàng không"], "productsEn": ["Terrex & Bronco armoured vehicles", "Smart urban security & cyber", "Small arms, munitions & aero MRO"], "members": "ST Engineering, TRD Systems (A56), Kaiser-SGI (B99)", "evalVi": "Tập đoàn quốc phòng & an ninh lớn nhất Đông Nam Á, mạnh về xe thiết giáp và giải pháp an ninh đô thị.", "evalEn": "Southeast Asia's largest defence & smart-security group, renowned for Terrex vehicles and urban security."}, {"id": "ir-mod", "name": "Bộ Quốc phòng Cộng hòa Hồi giáo Iran", "en": "Ministry of Defence of Iran", "country": "IR", "flag": "🇮🇷", "countryVi": "Iran", "countryEn": "Iran", "booths": ["B373"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Lục quân", "Hải quân"], "scale": "Lớn", "featured": false, "productsVi": ["UAV trinh sát & vũ trang", "Hệ thống phòng không & radar", "Vũ khí bộ binh & khí tài hải quân"], "productsEn": ["Recon & armed UAVs", "Air defence & radar", "Small arms & naval systems"], "members": "Ministry of Defence of Iran", "evalVi": "Gian hàng quốc gia diện tích rất lớn tại phía Đông Nhà B Nam.", "evalEn": "Large national defence pavilion in East Hall B South."}, {"id": "es-pavilion", "name": "Khu Tây Ban Nha — FEINDEF / Indra / EM&E / Instalaza / Satlantis", "en": "Spain Pavilion — FEINDEF / Indra / EM&E / Instalaza / Satlantis", "country": "ES", "flag": "🇪🇸", "countryVi": "Tây Ban Nha", "countryEn": "Spain", "booths": ["B134", "A05", "A35", "B129"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Hệ thống công nghệ cao", "Lục quân", "Phòng không - Không quân"], "scale": "Lớn", "featured": false, "productsVi": ["Radar & quản lý không lưu (Indra A35)", "Tháp pháo & quang điện tử (EM&E A05)", "Vũ khí chống tăng bộ binh (Instalaza B134)", "Camera vệ tinh siêu nét (Satlantis B129)"], "productsEn": ["Radar & ATM systems (Indra A35)", "Remote turrets & EO (EM&E A05)", "Infantry anti-armour (Instalaza B134)", "Earth observation optics (Satlantis B129)"], "members": "FEINDEF, Oesia, TEDAE, Instalaza (B134), EM&E Group (A05), Indra Group (A35), Satlantis (B129)", "evalVi": "Nhóm doanh nghiệp quốc phòng - không gian hiện đại của Tây Ban Nha.", "evalEn": "Modern Spanish defence electronics, turret, and space-optics cluster."}, {"id": "ca-pavilion", "name": "Khu Canada — General Dynamics / INKAS / Quantropi / SOTI", "en": "Canada Pavilion — GDMS / INKAS / Quantropi / SOTI", "country": "CA", "flag": "🇨🇦", "countryVi": "Canada", "countryEn": "Canada", "booths": ["B327"], "zone": "Nhà B (Nam)", "cat": "An ninh", "sectors": ["An ninh công cộng", "Lục quân", "Hệ thống công nghệ cao"], "scale": "Trung bình", "featured": false, "productsVi": ["Hệ thống nhiệm vụ quân sự (General Dynamics)", "Xe bọc thép chở tiền & VIP (INKAS)", "Mã hóa lượng tử (Quantropi) & quản lý thiết bị (SOTI)"], "productsEn": ["Mission systems (General Dynamics)", "Armoured VIP & tactical vehicles (INKAS)", "Quantum security (Quantropi) & MDM (SOTI)"], "members": "Trade Commissioner Service of Canada, GDMS-Canada, INKAS, Quantropi, SOTI, RSAT", "evalVi": "Khu gian hàng Canada chuyên sâu về xe bọc thép an ninh, hệ thống nhiệm vụ và mã hóa hậu lượng tử.", "evalEn": "Canadian pavilion focused on armoured security vehicles, mission systems, and quantum-safe cyber."}, {"id": "fi-iceye", "name": "ICEYE (Vệ tinh Radar SAR)", "en": "ICEYE (SAR Radar Satellites)", "country": "INT", "flag": "🌐", "countryVi": "Quốc tế", "countryEn": "International", "booths": ["B355"], "zone": "Nhà B (Nam)", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Hải quân"], "scale": "Trung bình", "featured": true, "productsVi": ["Chòm vệ tinh radar khẩu độ tổng hợp (SAR)", "Giám sát biển đảo & thời tiết xuyên mây 24/7", "Cung cấp ảnh tình báo không gian tức thì"], "productsEn": ["SAR radar satellite constellation", "All-weather 24/7 maritime & land ISR", "Rapid spaceborne intelligence"], "members": "ICEYE", "evalVi": "Đơn vị dẫn đầu thế giới về vệ tinh radar SAR chụp xuyên mây cả ngày lẫn đêm — rất đáng chú ý cho giám sát biển đảo.", "evalEn": "World leader in all-weather day/night SAR radar satellites for persistent maritime & land monitoring."}, {"id": "br-pavilion", "name": "Khu Brazil — ABIMDE / Avibras / Taurus / Mac Jee", "en": "Brazil Pavilion — ABIMDE / Avibras / Taurus / Mac Jee", "country": "BR", "flag": "🇧🇷", "countryVi": "Brazil", "countryEn": "Brazil", "booths": ["B266"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Pháo phản lực phóng loạt (Avibras)", "Súng bộ binh & cảnh sát (Taurus)", "Bom đạn hàng không & lục quân (Mac Jee)"], "productsEn": ["MLRS artillery rockets (Avibras)", "Small arms & police firearms (Taurus)", "Aerial & land munitions (Mac Jee)"], "members": "ABIMDE, Avibras, Taurus, Mac Jee", "evalVi": "Đại diện công nghiệp quốc phòng lớn nhất Nam Mỹ, mạnh về pháo phản lực và vũ khí bộ binh.", "evalEn": "South America's largest defence cluster specializing in MLRS and small arms."}, {"id": "la-mod", "name": "Bộ Quốc phòng Lào", "en": "Ministry of National Defence of Lao PDR", "country": "LA", "flag": "🇱🇦", "countryVi": "Lào", "countryEn": "Laos", "booths": ["LAO"], "zone": "KT-QP & Văn hóa", "cat": "Quốc phòng", "sectors": ["Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Sản phẩm kinh tế - quốc phòng Lào", "Hợp tác hữu nghị quốc phòng Việt – Lào"], "productsEn": ["Lao defence-economic products", "Vietnam – Laos defence cooperation"], "members": "Bộ Quốc phòng CHDCND Lào", "evalVi": "Khu trưng bày hữu nghị đặc biệt tại Không gian KT-QP & Văn hóa.", "evalEn": "Special friendship pavilion in the Defence-Economic & Cultural Zone."}, {"id": "pk-gids", "name": "Global Industrial & Defence Solutions (GIDS — Pakistan)", "en": "GIDS (Pakistan)", "country": "PK", "flag": "🇵🇰", "countryVi": "Pakistan", "countryEn": "Pakistan", "booths": ["B380"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Phòng không - Không quân", "Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["UAV chiến thuật & đạn dẫn đường", "Thiết bị phòng hóa & phòng không tầm ngắn"], "productsEn": ["Tactical UAVs & guided munitions", "CBRN & short-range air defence"], "members": "GIDS Pakistan", "evalVi": "Tập đoàn xuất khẩu quốc phòng lớn nhất Pakistan.", "evalEn": "Pakistan's largest state-owned defence export conglomerate."}, {"id": "bg-arsenal", "name": "Arsenal & EMCO & Opticoelectron (Bulgaria)", "en": "Arsenal / EMCO / Opticoelectron (Bulgaria)", "country": "BG", "flag": "🇧🇬", "countryVi": "Bulgaria", "countryEn": "Bulgaria", "booths": ["B91", "B46", "B109"], "zone": "Nhà B (Bắc)", "cat": "Quốc phòng", "sectors": ["Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Súng bộ binh, súng phóng lựu & đạn dược (Arsenal, EMCO)", "Kính nhìn đêm & quang học (Opticoelectron)"], "productsEn": ["Small arms, grenade launchers & ammo", "Night vision & optics (Opticoelectron)"], "members": "Arsenal (B91), EMCO Ltd (B46), Opticoelectron (B109)", "evalVi": "Nhóm nhà sản xuất vũ khí bộ binh, đạn dược và quang học truyền thống uy tín từ Bulgaria.", "evalEn": "Established Bulgarian small arms, ammunition, and night-vision optics cluster."}, {"id": "se-invisio", "name": "Invisio (Thụy Điển) & Global Safety", "en": "Invisio (Sweden) & Global Safety", "country": "SE", "flag": "🇸🇪", "countryVi": "Thụy Điển", "countryEn": "Sweden", "booths": ["B144", "B326"], "zone": "Nhà B (Bắc)", "cat": "An ninh", "sectors": ["An ninh công cộng", "Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Tai nghe chiến thuật chống ồn chủ động (Invisio)", "Trang bị bảo hộ & an toàn lực lượng (Global Safety)"], "productsEn": ["Tactical hearing protection & intercoms (Invisio)", "Protective & safety gear (Global Safety)"], "members": "Invisio (B144), Global Safety (B326)", "evalVi": "Thiết bị thông tin cá nhân và bảo vệ thính giác tiêu chuẩn cho lực lượng đặc nhiệm và an ninh.", "evalEn": "Standard-issue tactical comms headsets and protective gear for special forces."}, {"id": "mm-mdi", "name": "Myanmar Defence Industries", "en": "Myanmar Defence Industries", "country": "MM", "flag": "🇲🇲", "countryVi": "Myanmar", "countryEn": "Myanmar", "booths": ["B403"], "zone": "Nhà B (Nam)", "cat": "Quốc phòng", "sectors": ["Lục quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Vũ khí bộ binh & trang bị lục quân", "Đạn dược & vật tư quốc phòng"], "productsEn": ["Small arms & land equipment", "Ammunition & defence supplies"], "members": "Myanmar Defence Industries", "evalVi": "Gian hàng công nghiệp quốc phòng Myanmar tại phía Đông Nhà B Nam.", "evalEn": "Myanmar defence industry pavilion in East Hall B South."}, {"id": "my-filpal", "name": "Filpal & TEQ Armada (Malaysia)", "en": "Filpal & TEQ Armada (Malaysia)", "country": "MY", "flag": "🇲🇾", "countryVi": "Malaysia", "countryEn": "Malaysia", "booths": ["B140", "B192"], "zone": "Nhà B (Bắc)", "cat": "Công nghệ cao", "sectors": ["Hệ thống công nghệ cao", "Hải quân"], "scale": "Trung bình", "featured": false, "productsVi": ["Bộ lọc RF & linh kiện vi sóng radar (Filpal)", "Hậu cần & kỹ thuật hải quân (TEQ Armada)"], "productsEn": ["RF filters & radar microwave components (Filpal)", "Naval engineering & logistics (TEQ Armada)"], "members": "Filpal (B140), TEQ Armada Sdn Bhd (B192)", "evalVi": "Nhóm doanh nghiệp Malaysia chuyên linh kiện RF/vi sóng và kỹ thuật hàng hải.", "evalEn": "Malaysian RF/microwave defence electronics and maritime engineering firms."}]</script>
+<script>
+const COMPANIES = JSON.parse(document.getElementById('dir-data').textContent);
+const MAP_BASE_URL = 'https://duccoi56.github.io/';
+const OUTDOOR_IDS = new Set(['NT10','OUT_INFO1','OUT_STAGE','OUT_VIP','OUT_BCA','OUT_QDND','OUT_EXP','OUT_REG','OUT_SHUTTLE','OUT_PARK_VIP','OUT_PARK_VIS']);
+const ZONE_ORDER = ['Nhà A','Nhà B (Bắc)','Nhà B (Nam)','Dịch vụ Nhà B','KT-QP & Văn hóa','Ngoài trời'];
+
+const ZONE_EN = {
+  'Nhà A':'Hall A', 'Nhà B (Bắc)':'Hall B (North)', 'Nhà B (Nam)':'Hall B (South)',
+  'Dịch vụ Nhà B':'Hall B Services', 'KT-QP & Văn hóa':'KT-QP & Culture', 'Ngoài trời':'Outdoor'
+};
+const CAT_EN = { 'Quốc phòng':'Defence', 'An ninh':'Security', 'Công nghệ cao':'High-Tech', 'Lưỡng dụng':'Dual-Use' };
+const SCALE_EN = { 'Trụ cột':'Flagship', 'Lớn':'Major', 'Trung bình':'Notable' };
+const SEC_EN = {
+  'Lục quân':'Land Systems', 'Hải quân':'Naval Systems', 'Phòng không - Không quân':'Air & Air Defence',
+  'An ninh công cộng':'Public Security', 'Hệ thống công nghệ cao':'High-Tech Systems'
+};
+
+function safeGet(k, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch(_) { return fallback; }
+}
+function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} }
+
+let state = {
+  lang: safeGet('vde2026_dir_lang', 'vi') === 'en' ? 'en' : 'vi',
+  theme: ['light','dark','hc'].includes(safeGet('vde2026_dir_theme', 'light')) ? safeGet('vde2026_dir_theme', 'light') : 'light',
+  origin: ['INFO1','INFO2','INFO3'].includes(safeGet('vde2026_dir_origin', 'INFO3')) ? safeGet('vde2026_dir_origin', 'INFO3') : 'INFO3',
+  tab: 'cards',
+  q: '',
+  quick: null,
+  cat: '', sec: '', scale: '', zone: '', country: '',
+  saved: Array.isArray(safeGet('vde2026_dir_saved', [])) ? safeGet('vde2026_dir_saved', []) : [],
+  visited: Array.isArray(safeGet('vde2026_dir_visited', [])) ? safeGet('vde2026_dir_visited', []) : [],
+  notes: (typeof safeGet('vde2026_dir_notes', {}) === 'object' && safeGet('vde2026_dir_notes', {}) !== null) ? safeGet('vde2026_dir_notes', {}) : {},
+  compare: [],
+  acIdx: -1
+};
+
+function norm(str) {
+  return String(str || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/[^a-z0-9\s.-]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function isEn() { return state.lang === 'en'; }
+function trZone(z) { return isEn() ? (ZONE_EN[z] || z) : z; }
+function trCat(c) { return isEn() ? (CAT_EN[c] || c) : c; }
+function trScale(s) { return isEn() ? (SCALE_EN[s] || s) : s; }
+function trSec(s) { return isEn() ? (SEC_EN[s] || s) : s; }
+
+function buildMapUrl(boothId) {
+  const id = String(boothId || '').trim();
+  const isOut = OUTDOOR_IDS.has(id);
+  const from = isOut ? 'OUT_INFO1' : (['INFO1','INFO2','INFO3'].includes(state.origin) ? state.origin : 'INFO3');
+  const floor = isOut ? 'outdoor' : 'indoor';
+  const ui = isEn() ? 'en' : 'vi';
+  return `${MAP_BASE_URL}?from=${encodeURIComponent(from)}&to=${encodeURIComponent(id)}&floor=${floor}&ui=${ui}&lang=${ui}`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+}
+
+// =========================================================================
+// FILTERING & SEARCH
+// =========================================================================
+function getFiltered() {
+  const qn = norm(state.q);
+  return COMPANIES.filter(c => {
+    if (state.quick === 'vn-pillar' && !(c.country === 'VN' && c.scale === 'Trụ cột')) return false;
+    if (state.quick === 'intl-top' && !(c.country !== 'VN' && c.featured)) return false;
+    if (state.quick === 'security' && !(c.cat === 'An ninh' || c.sectors.includes('An ninh công cộng'))) return false;
+    if (state.quick === 'hightech' && !(c.cat === 'Công nghệ cao' || c.sectors.includes('Hệ thống công nghệ cao'))) return false;
+    if (state.quick === 'outdoor' && !c.booths.some(b => OUTDOOR_IDS.has(b))) return false;
+    if (state.cat && c.cat !== state.cat) return false;
+    if (state.sec && !c.sectors.includes(state.sec)) return false;
+    if (state.scale && c.scale !== state.scale) return false;
+    if (state.zone && c.zone !== state.zone) return false;
+    if (state.country && c.country !== state.country) return false;
+    if (qn) {
+      const hay = norm([c.name, c.en, c.booths.join(' '), c.countryVi, c.countryEn, c.zone, ZONE_EN[c.zone]||'',
+        c.cat, CAT_EN[c.cat]||'', c.sectors.join(' '), c.productsVi.join(' '), c.productsEn.join(' '), c.members].join(' '));
+      if (!hay.includes(qn)) return false;
+    }
+    return true;
+  });
+}
+
+// =========================================================================
+// RENDER UI
+// =========================================================================
+function applyTheme() {
+  document.body.classList.remove('theme-dark', 'theme-hc');
+  if (state.theme === 'dark') document.body.classList.add('theme-dark');
+  else if (state.theme === 'hc') document.body.classList.add('theme-hc');
+  document.getElementById('btn-theme').textContent = state.theme === 'light' ? '☀️' : (state.theme === 'dark' ? '🌙' : '🕶️');
+}
+
+function cycleTheme() {
+  const order = ['light','dark','hc'];
+  state.theme = order[(order.indexOf(state.theme) + 1) % 3];
+  safeSet('vde2026_dir_theme', state.theme);
+  applyTheme();
+  const names = isEn() ? {light:'Light Mode', dark:'Dark Mode', hc:'Outdoor High-Contrast'} : {light:'Chế độ Sáng', dark:'Chế độ Tối', hc:'Tương phản cao ngoài trời'};
+  showToast(names[state.theme]);
+}
+
+function toggleLang() {
+  state.lang = isEn() ? 'vi' : 'en';
+  safeSet('vde2026_dir_lang', state.lang);
+  document.documentElement.lang = state.lang;
+  renderAll();
+}
+
+function setOrigin(orig) {
+  state.origin = orig;
+  safeSet('vde2026_dir_origin', orig);
+  updateOriginUI();
+  renderMain();
+  showToast(isEn() ? `Map origin: Info ${orig.slice(-1)}` : `Xuất phát bản đồ: Quầy ${orig.slice(-1)}`);
+}
+
+function updateOriginUI() {
+  ['INFO1','INFO2','INFO3'].forEach(k => {
+    const el = document.getElementById('orig-' + k);
+    el.classList.toggle('active', state.origin === k);
+    el.textContent = isEn() ? `Info ${k.slice(-1)}` : `Quầy ${k.slice(-1)}`;
+  });
+}
+
+function renderHeaderAndLabels() {
+  const en = isEn();
+  document.title = en ? 'VDE 2026 Exhibitor Directory & Analysis' : 'Danh Bạ & Đánh Giá Doanh Nghiệp — VDE 2026';
+  document.getElementById('hdr-title').textContent = en ? 'VDE 2026 Exhibitor Directory' : 'Danh Bạ Doanh Nghiệp VDE 2026';
+  document.getElementById('hdr-sub').textContent = en ? 'Analysis • Smart Filters • Direct Map Link' : 'Đánh giá • Lọc đa chiều • Nối thẳng Bản đồ';
+  document.getElementById('btn-lang').textContent = en ? 'EN' : 'VI';
+  document.getElementById('q-input').placeholder = en ? 'Search company, booth (A151, B229...), products...' : 'Tìm công ty, mã gian (A151, B229...), sản phẩm...';
+  document.getElementById('lbl-filter').textContent = en ? 'Filter' : 'Lọc';
+  document.getElementById('lbl-origin').textContent = en ? '📍 Map start:' : '📍 Xuất phát bản đồ:';
+  document.getElementById('lbl-tab-cards').textContent = en ? 'Cards' : 'Thẻ';
+  document.getElementById('lbl-tab-table').textContent = en ? 'Table' : 'Bảng';
+  document.getElementById('lbl-tab-itin').textContent = en ? 'Itinerary' : 'Lộ trình';
+  document.getElementById('lbl-tab-stats').textContent = en ? 'Stats' : 'Thống kê';
+  document.getElementById('lbl-f-title').textContent = en ? '⚙️ Detailed Filters' : '⚙️ Bộ lọc chi tiết';
+  document.getElementById('lbl-f-cat').textContent = en ? 'Category' : 'Phân loại';
+  document.getElementById('lbl-f-sec').textContent = en ? 'Key Sector' : 'Lĩnh vực trọng tâm';
+  document.getElementById('lbl-f-scale').textContent = en ? 'Scale / Prominence' : 'Quy mô / Độ nổi bật';
+  document.getElementById('lbl-f-zone').textContent = en ? 'Exhibition Zone' : 'Khu vực trưng bày';
+  document.getElementById('lbl-f-country').textContent = en ? 'Country' : 'Quốc gia';
+  document.getElementById('btn-f-reset').textContent = en ? 'Reset' : 'Xóa lọc';
+  document.getElementById('btn-f-apply').textContent = en ? 'Show Results' : 'Xem kết quả';
+  document.getElementById('btn-open-cmp').textContent = en ? 'Compare' : 'So sánh';
+  updateOriginUI();
+}
+
+function renderQuickPills() {
+  const en = isEn();
+  const pills = [
+    { id:null, lbl: en ? '🌍 All' : '🌍 Tất cả' },
+    { id:'vn-pillar', lbl: en ? '🇻🇳 VN Pillars' : '🇻🇳 Trụ cột VN' },
+    { id:'intl-top', lbl: en ? '🏆 Top Global' : '🏆 Top Quốc tế' },
+    { id:'security', lbl: en ? '🛡️ Security / MPS' : '🛡️ An ninh / Công an' },
+    { id:'hightech', lbl: en ? '🛰️ AI / UAV / Tech' : '🛰️ AI / UAV / Công nghệ' },
+    { id:'outdoor', lbl: en ? '✈️ Outdoor' : '✈️ Ngoài trời' }
+  ];
+  document.getElementById('quick-pills').innerHTML = pills.map(p =>
+    `<button class="q-pill ${state.quick === p.id ? 'active' : ''}" onclick="setQuick(${p.id ? `'${p.id}'` : 'null'})">${p.lbl}</button>`
+  ).join('');
+}
+
+function setQuick(id) { state.quick = (state.quick === id) ? null : id; renderQuickPills(); renderActiveChips(); renderMain(); }
+
+function populateFilterSelects() {
+  const en = isEn();
+  const fill = (id, opts, cur) => {
+    document.getElementById(id).innerHTML = `<option value="">${en ? 'All' : 'Tất cả'}</option>` +
+      opts.map(([v, l]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`).join('');
+  };
+  fill('sel-cat', Object.keys(CAT_EN).map(k => [k, trCat(k)]), state.cat);
+  fill('sel-sec', Object.keys(SEC_EN).map(k => [k, trSec(k)]), state.sec);
+  fill('sel-scale', Object.keys(SCALE_EN).map(k => [k, trScale(k)]), state.scale);
+  fill('sel-zone', ZONE_ORDER.map(k => [k, trZone(k)]), state.zone);
+  const cMap = new Map();
+  COMPANIES.forEach(c => cMap.set(c.country, `${c.flag} ${en ? c.countryEn : c.countryVi}`));
+  fill('sel-country', Array.from(cMap.entries()).sort((a,b) => a[1].localeCompare(b[1])), state.country);
+}
+
+function renderActiveChips() {
+  const chips = [];
+  if (state.cat) chips.push(['cat', trCat(state.cat)]);
+  if (state.sec) chips.push(['sec', trSec(state.sec)]);
+  if (state.scale) chips.push(['scale', trScale(state.scale)]);
+  if (state.zone) chips.push(['zone', trZone(state.zone)]);
+  if (state.country) {
+    const sample = COMPANIES.find(c => c.country === state.country);
+    chips.push(['country', sample ? `${sample.flag} ${isEn() ? sample.countryEn : sample.countryVi}` : state.country]);
+  }
+  const cntEl = document.getElementById('filter-count');
+  cntEl.textContent = chips.length;
+  cntEl.style.display = chips.length ? 'inline-block' : 'none';
+  document.getElementById('active-chips').innerHTML = chips.map(([k, lbl]) =>
+    `<span class="a-chip" onclick="clearSingleFilter('${k}')">${lbl} ✕</span>`
+  ).join('');
+}
+
+function clearSingleFilter(k) { state[k] = ''; populateFilterSelects(); renderActiveChips(); renderMain(); }
+function applySelectFilters() {
+  state.cat = document.getElementById('sel-cat').value;
+  state.sec = document.getElementById('sel-sec').value;
+  state.scale = document.getElementById('sel-scale').value;
+  state.zone = document.getElementById('sel-zone').value;
+  state.country = document.getElementById('sel-country').value;
+  renderActiveChips(); renderMain();
+}
+function resetAllFilters() {
+  state.quick = null; state.cat = ''; state.sec = ''; state.scale = ''; state.zone = ''; state.country = '';
+  populateFilterSelects(); renderQuickPills(); renderActiveChips(); renderMain();
+}
+
+function scaleCls(s) { return s === 'Trụ cột' ? 'scale-pillar' : (s === 'Lớn' ? 'scale-large' : 'scale-med'); }
+
+function renderMain() {
+  const box = document.getElementById('main-view');
+  const en = isEn();
+  const list = getFiltered();
+
+  // Update itinerary counter
+  const ic = document.getElementById('itin-cnt');
+  ic.textContent = state.saved.length;
+  ic.style.display = state.saved.length ? 'inline-block' : 'none';
+
+  // Update compare bar
+  const cb = document.getElementById('compare-bar');
+  cb.classList.toggle('show', state.compare.length > 0);
+  document.getElementById('cmp-bar-text').textContent = en ? `Comparing ${state.compare.length}/3` : `Đang chọn so sánh ${state.compare.length}/3`;
+
+  if (state.tab === 'cards') {
+    const topBar = `<div class="result-bar">
+      <span>${en ? `Showing ${list.length} / ${COMPANIES.length} exhibitors` : `Hiển thị ${list.length} / ${COMPANIES.length} doanh nghiệp & cụm gian`}</span>
+      <button class="csv-btn" onclick="exportCSV(false)">⬇ CSV</button>
+    </div>`;
+    if (!list.length) {
+      box.innerHTML = topBar + `<div class="stat-card" style="text-align:center;padding:30px;">${en ? 'No matching exhibitors found.' : 'Không tìm thấy doanh nghiệp phù hợp.'}</div>`;
+      return;
+    }
+    box.innerHTML = topBar + `<div class="cards-grid">` + list.map(c => {
+      const isSav = state.saved.includes(c.id), isCmp = state.compare.includes(c.id);
+      const prods = (en ? c.productsEn : c.productsVi).slice(0, 3);
+      return `<div class="card ${c.featured ? 'featured' : ''}" onclick="openDetail('${c.id}')">
+        <div class="card-top">
+          <div class="booth-badges">
+            <span class="booth-tag">${c.booths[0]}</span>
+            ${c.booths.length > 1 ? `<span class="prod-tag">+${c.booths.length - 1}</span>` : ''}
+            <span style="font-size:15px;">${c.flag}</span>
+          </div>
+          <span class="scale-tag ${scaleCls(c.scale)}">${trScale(c.scale)}</span>
+        </div>
+        <div class="card-name">${en ? c.en : c.name}</div>
+        <div class="card-meta">${trZone(c.zone)} • ${trCat(c.cat)} • ${en ? c.countryEn : c.countryVi}</div>
+        <div class="prod-tags">${prods.map(p => `<span class="prod-tag">${p}</span>`).join('')}</div>
+        <div class="card-actions" onclick="event.stopPropagation()">
+          <a class="btn-map" href="${buildMapUrl(c.booths[0])}" target="_blank" rel="noopener">📍 ${en ? 'Directions' : 'Chỉ đường'}</a>
+          <button class="btn-sm ${isSav ? 'saved' : ''}" onclick="toggleSave('${c.id}')" title="Lưu lộ trình">${isSav ? '★' : '☆'}</button>
+          <button class="btn-sm ${isCmp ? 'cmp' : ''}" onclick="toggleCompare('${c.id}')" title="So sánh">⚖️</button>
+        </div>
+      </div>`;
+    }).join('') + `</div>`;
+  } else if (state.tab === 'table') {
+    const topBar = `<div class="result-bar">
+      <span>${en ? `${list.length} exhibitors` : `${list.length} doanh nghiệp`}</span>
+      <button class="csv-btn" onclick="exportCSV(false)">⬇ CSV</button>
+    </div>`;
+    box.innerHTML = topBar + `<div class="tbl-wrap"><table>
+      <thead><tr>
+        <th>${en ? 'Booth' : 'Gian'}</th>
+        <th>${en ? 'Exhibitor' : 'Doanh nghiệp'}</th>
+        <th>${en ? 'Zone' : 'Khu vực'}</th>
+        <th>${en ? 'Scale' : 'Quy mô'}</th>
+        <th>${en ? 'Map' : 'Bản đồ'}</th>
+      </tr></thead>
+      <tbody>${list.map(c => `<tr style="cursor:pointer" onclick="openDetail('${c.id}')">
+        <td><span class="booth-tag">${c.booths.join(', ')}</span></td>
+        <td><b>${c.flag} ${en ? c.en : c.name}</b><div style="font-size:11px;color:var(--muted);">${(en ? c.productsEn : c.productsVi)[0]}</div></td>
+        <td>${trZone(c.zone)}</td>
+        <td><span class="scale-tag ${scaleCls(c.scale)}">${trScale(c.scale)}</span></td>
+        <td onclick="event.stopPropagation()"><a class="btn-sm" style="text-decoration:none;" href="${buildMapUrl(c.booths[0])}" target="_blank" rel="noopener">📍</a></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } else if (state.tab === 'itin') {
+    const savedObjs = COMPANIES.filter(c => state.saved.includes(c.id));
+    const doneCnt = savedObjs.filter(c => state.visited.includes(c.id)).length;
+    const topBar = `<div class="result-bar">
+      <span>${en ? `Saved: ${savedObjs.length} • Visited: ${doneCnt}/${savedObjs.length}` : `Đã lưu: ${savedObjs.length} gian • Đã ghé: ${doneCnt}/${savedObjs.length}`}</span>
+      ${savedObjs.length ? `<button class="csv-btn" onclick="exportCSV(true)">⬇ CSV</button>` : ''}
+    </div>`;
+    if (!savedObjs.length) {
+      box.innerHTML = topBar + `<div class="stat-card" style="text-align:center;padding:28px;">
+        <div style="font-size:28px;margin-bottom:6px;">⭐</div>
+        <b>${en ? 'No saved booths yet' : 'Chưa có gian hàng nào trong lộ trình'}</b>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${en ? 'Tap ☆ on any exhibitor card to build your zone-by-zone visit route.' : 'Bấm biểu tượng ☆ trên thẻ công ty để gom lộ trình tham quan theo khu vực.'}</div>
+      </div>`;
+      return;
+    }
+    let html = topBar;
+    for (const z of ZONE_ORDER) {
+      const items = savedObjs.filter(c => c.zone === z);
+      if (!items.length) continue;
+      html += `<div class="itin-zone"><div class="itin-zone-hdr">📍 ${trZone(z)} (${items.length})</div><div class="cards-grid">` + items.map(c => {
+        const vis = state.visited.includes(c.id);
+        const note = (state.notes[c.id] || '').replace(/"/g, '&quot;');
+        return `<div class="card" style="${vis ? 'opacity:0.76;' : ''}" onclick="openDetail('${c.id}')">
+          <div class="card-top">
+            <div class="booth-badges"><span class="booth-tag">${c.booths[0]}</span><span>${c.flag}</span></div>
+            <button class="btn-sm ${vis ? 'cmp' : ''}" onclick="event.stopPropagation();toggleVisited('${c.id}')">${vis ? (en ? '✓ Visited' : '✓ Đã ghé') : (en ? 'Mark done' : 'Đánh dấu ghé')}</button>
+          </div>
+          <div class="card-name" style="${vis ? 'text-decoration:line-through;' : ''}">${en ? c.en : c.name}</div>
+          <input class="note-input" onclick="event.stopPropagation()" value="${note}" placeholder="${en ? 'Quick note (contact, follow-up...)' : 'Ghi chú nhanh (liên hệ, nội dung trao đổi...)'}" onchange="saveNote('${c.id}', this.value)" />
+          <div class="card-actions" onclick="event.stopPropagation()">
+            <a class="btn-map" href="${buildMapUrl(c.booths[0])}" target="_blank" rel="noopener">📍 ${en ? 'Directions' : 'Chỉ đường'}</a>
+            <button class="btn-sm saved" onclick="toggleSave('${c.id}')">✕</button>
+          </div>
+        </div>`;
+      }).join('') + `</div></div>`;
+    }
+    box.innerHTML = html;
+  } else if (state.tab === 'stats') {
+    const countBy = fn => {
+      const m = {};
+      COMPANIES.forEach(c => { const ks = [].concat(fn(c)); ks.forEach(k => m[k] = (m[k] || 0) + 1); });
+      return Object.entries(m).sort((a,b) => b[1] - a[1]);
+    };
+    const byCat = countBy(c => c.cat);
+    const byZone = countBy(c => c.zone);
+    const byCountry = countBy(c => c.country).slice(0, 10);
+    const renderBars = (entries, labelFn, filterKey) => {
+      const max = entries[0] ? entries[0][1] : 1;
+      return entries.map(([k, v]) => `<div class="bar-row" onclick="jumpFilter('${filterKey}','${k}')">
+        <div class="bar-lbl"><span>${labelFn(k)}</span><span>${v}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v*100/max)}%"></div></div>
+      </div>`).join('');
+    };
+    box.innerHTML = `<div class="result-bar"><span>${en ? 'Tap any bar to filter exhibitors' : 'Chạm vào từng cột để lọc nhanh danh sách'}</span></div>
+      <div class="stat-grid">
+        <div class="stat-card"><h3 class="stat-title">${en ? 'By Category' : 'Theo Phân loại'}</h3>${renderBars(byCat, trCat, 'cat')}</div>
+        <div class="stat-card"><h3 class="stat-title">${en ? 'By Exhibition Zone' : 'Theo Khu vực trưng bày'}</h3>${renderBars(byZone, trZone, 'zone')}</div>
+        <div class="stat-card"><h3 class="stat-title">${en ? 'Top Countries' : 'Top Quốc gia nổi bật'}</h3>${renderBars(byCountry, k => { const x = COMPANIES.find(c => c.country===k); return x ? `${x.flag} ${en ? x.countryEn : x.countryVi}` : k; }, 'country')}</div>
+      </div>`;
+  }
+}
+
+function jumpFilter(key, val) {
+  state.cat = ''; state.sec = ''; state.scale = ''; state.zone = ''; state.country = ''; state.quick = null;
+  state[key] = val;
+  state.tab = 'cards';
+  setTab('cards');
+  populateFilterSelects(); renderQuickPills(); renderActiveChips(); renderMain();
+}
+
+function setTab(t) {
+  state.tab = t;
+  ['cards','table','itin','stats'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === t));
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =========================================================================
+// SAVE / VISIT / NOTES / COMPARE / MODALS
+// =========================================================================
+function toggleSave(id) {
+  if (state.saved.includes(id)) state.saved = state.saved.filter(x => x !== id);
+  else state.saved.push(id);
+  safeSet('vde2026_dir_saved', state.saved);
+  renderMain();
+  if (document.getElementById('detail-modal').classList.contains('open')) openDetail(id);
+}
+function toggleVisited(id) {
+  if (state.visited.includes(id)) state.visited = state.visited.filter(x => x !== id);
+  else state.visited.push(id);
+  safeSet('vde2026_dir_visited', state.visited);
+  renderMain();
+}
+function saveNote(id, val) {
+  state.notes[id] = val;
+  safeSet('vde2026_dir_notes', state.notes);
+  showToast(isEn() ? 'Note saved' : 'Đã lưu ghi chú');
+}
+function toggleCompare(id) {
+  if (state.compare.includes(id)) state.compare = state.compare.filter(x => x !== id);
+  else {
+    if (state.compare.length >= 3) { showToast(isEn() ? 'Max 3 companies to compare' : 'Chỉ chọn tối đa 3 công ty'); return; }
+    state.compare.push(id);
+  }
+  renderMain();
+}
+function clearCompare() { state.compare = []; renderMain(); }
+
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+function openFilterDrawer() { populateFilterSelects(); openModal('filter-modal'); }
+
+function openDetail(id) {
+  const c = COMPANIES.find(x => x.id === id);
+  if (!c) return;
+  const en = isEn(), isSav = state.saved.includes(c.id);
+  const note = (state.notes[c.id] || '').replace(/"/g, '&quot;');
+  document.getElementById('detail-content').innerHTML = `
+    <div class="modal-hdr">
+      <div>
+        <div class="booth-badges" style="margin-bottom:6px;">
+          <span class="scale-tag ${scaleCls(c.scale)}">${trScale(c.scale)}</span>
+          <span class="prod-tag">${c.flag} ${en ? c.countryEn : c.countryVi}</span>
+          <span class="prod-tag">${trZone(c.zone)}</span>
+        </div>
+        <h3 style="margin:0;font-size:18px;line-height:1.25;">${en ? c.en : c.name}</h3>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${en ? c.name : c.en}</div>
+      </div>
+      <button class="close-circle" onclick="closeModal('detail-modal')">✕</button>
+    </div>
+    <div style="background:var(--primary-soft);border:1.5px solid var(--primary);border-radius:12px;padding:10px;margin-bottom:12px;font-size:13px;font-weight:700;line-height:1.45;">
+      💡 ${en ? c.evalEn : c.evalVi}
+    </div>
+    <div class="f-group">
+      <div class="f-label">${en ? 'Direct Map Links (from ' + state.origin + ')' : 'Chỉ đường thẳng tới từng gian trên Bản đồ'}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${c.booths.map(b => `<a class="btn-map" style="flex:0 0 auto;padding:0 14px;" href="${buildMapUrl(b)}" target="_blank" rel="noopener">📍 ${b}</a>`).join('')}
+      </div>
+    </div>
+    <div class="f-group">
+      <div class="f-label">${en ? 'Key Products & Capabilities' : 'Mặt hàng & Thế mạnh chủ đạo'}</div>
+      <div class="prod-tags">${(en ? c.productsEn : c.productsVi).map(p => `<span class="prod-tag">${p}</span>`).join('')}</div>
+    </div>
+    <div class="f-group">
+      <div class="f-label">${en ? 'Member Units / Partners' : 'Đơn vị thành viên / Đối tác cùng gian'}</div>
+      <div style="font-size:12.5px;line-height:1.45;color:var(--text);">${c.members}</div>
+    </div>
+    <div class="f-group">
+      <div class="f-label">${en ? 'Personal Note' : 'Ghi chú cá nhân'}</div>
+      <input class="note-input" value="${note}" placeholder="${en ? 'Add note...' : 'Nhập ghi chú nhanh...'}" onchange="saveNote('${c.id}', this.value)" />
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn-sm ${isSav ? 'saved' : ''}" style="flex:1;" onclick="toggleSave('${c.id}')">${isSav ? (en ? '★ Saved' : '★ Đã lưu lộ trình') : (en ? '☆ Save to Itinerary' : '☆ Lưu vào lộ trình')}</button>
+      <button class="btn-sm" onclick="closeModal('detail-modal')">${en ? 'Close' : 'Đóng'}</button>
+    </div>`;
+  openModal('detail-modal');
+}
+
+function openCompareModal() {
+  const objs = state.compare.map(id => COMPANIES.find(x => x.id === id)).filter(Boolean);
+  if (!objs.length) return;
+  const en = isEn();
+  document.getElementById('compare-content').innerHTML = `
+    <div class="modal-hdr">
+      <h3 style="margin:0;font-size:17px;">⚖️ ${en ? 'Side-by-Side Comparison' : 'So sánh Doanh nghiệp'}</h3>
+      <button class="close-circle" onclick="closeModal('compare-modal')">✕</button>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>${en ? 'Criteria' : 'Tiêu chí'}</th>${objs.map(c => `<th>${c.flag} ${en ? c.en : c.name}</th>`).join('')}</tr></thead>
+      <tbody>
+        <tr><td><b>${en ? 'Booths' : 'Mã gian'}</b></td>${objs.map(c => `<td>${c.booths.map(b => `<a class="booth-tag" style="text-decoration:none;display:inline-block;margin:2px;" href="${buildMapUrl(b)}" target="_blank" rel="noopener">📍 ${b}</a>`).join('')}</td>`).join('')}</tr>
+        <tr><td><b>${en ? 'Zone' : 'Khu vực'}</b></td>${objs.map(c => `<td>${trZone(c.zone)}</td>`).join('')}</tr>
+        <tr><td><b>${en ? 'Scale' : 'Quy mô'}</b></td>${objs.map(c => `<td>${trScale(c.scale)}</td>`).join('')}</tr>
+        <tr><td><b>${en ? 'Category' : 'Phân loại'}</b></td>${objs.map(c => `<td>${trCat(c.cat)}</td>`).join('')}</tr>
+        <tr><td><b>${en ? 'Key Products' : 'Mặt hàng chủ đạo'}</b></td>${objs.map(c => `<td>${(en ? c.productsEn : c.productsVi).join(' • ')}</td>`).join('')}</tr>
+        <tr><td><b>${en ? 'Evaluation' : 'Đánh giá'}</b></td>${objs.map(c => `<td>${en ? c.evalEn : c.evalVi}</td>`).join('')}</tr>
+      </tbody>
+    </table></div>`;
+  openModal('compare-modal');
+}
+
+// =========================================================================
+// AUTOCOMPLETE (KEYBOARD + OUTSIDE CLICK)
+// =========================================================================
+const qInput = document.getElementById('q-input');
+const acMenu = document.getElementById('ac-menu');
+qInput.addEventListener('input', () => {
+  state.q = qInput.value;
+  document.getElementById('q-clear').style.display = state.q ? 'block' : 'none';
+  renderAC(); renderMain();
+});
+qInput.addEventListener('focus', () => { if (state.q.trim()) renderAC(); });
+qInput.addEventListener('keydown', e => {
+  const items = acMenu.querySelectorAll('.ac-item');
+  if (!acMenu.classList.contains('open') || !items.length) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); state.acIdx = (state.acIdx + 1) % items.length; updateACFocus(items); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); state.acIdx = (state.acIdx - 1 + items.length) % items.length; updateACFocus(items); }
+  else if (e.key === 'Enter' && state.acIdx >= 0) { e.preventDefault(); items[state.acIdx].click(); }
+  else if (e.key === 'Escape') { acMenu.classList.remove('open'); }
+});
+document.addEventListener('click', e => {
+  if (!document.getElementById('search-wrap').contains(e.target)) acMenu.classList.remove('open');
+});
+function updateACFocus(items) { items.forEach((el, i) => el.classList.toggle('active', i === state.acIdx)); }
+function renderAC() {
+  const qn = norm(state.q);
+  if (!qn) { acMenu.classList.remove('open'); return; }
+  const matches = getFiltered().slice(0, 6);
+  if (!matches.length) { acMenu.classList.remove('open'); return; }
+  state.acIdx = -1;
+  acMenu.innerHTML = matches.map(c => `<div class="ac-item" onclick="pickAC('${c.id}')">
+    <div><div class="ac-title">${c.flag} ${isEn() ? c.en : c.name}</div><div class="ac-sub">${trZone(c.zone)} • ${trCat(c.cat)}</div></div>
+    <span class="ac-code">${c.booths[0]}</span>
+  </div>`).join('');
+  acMenu.classList.add('open');
+}
+function pickAC(id) { acMenu.classList.remove('open'); openDetail(id); }
+function clearSearch() { qInput.value = ''; state.q = ''; document.getElementById('q-clear').style.display = 'none'; acMenu.classList.remove('open'); renderMain(); }
+
+// =========================================================================
+// SAFE CSV EXPORT (UTF-8 BOM + EXCEL FORMULA-INJECTION PROTECTION)
+// =========================================================================
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function exportCSV(itineraryOnly) {
+  const rows = itineraryOnly ? COMPANIES.filter(c => state.saved.includes(c.id)) : getFiltered();
+  const en = isEn();
+  const hdr = en
+    ? ['Booths','Company','Country','Zone','Category','Scale','Key Products','Evaluation','Note']
+    : ['Mã gian','Doanh nghiệp','Quốc gia','Khu vực','Phân loại','Quy mô','Mặt hàng chủ đạo','Đánh giá','Ghi chú'];
+  const lines = [hdr.map(csvCell).join(',')];
+  rows.forEach(c => lines.push([
+    c.booths.join('; '), en ? c.en : c.name, en ? c.countryEn : c.countryVi,
+    trZone(c.zone), trCat(c.cat), trScale(c.scale),
+    (en ? c.productsEn : c.productsVi).join('; '), en ? c.evalEn : c.evalVi, state.notes[c.id] || ''
+  ].map(csvCell).join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = itineraryOnly ? 'vde2026-itinerary.csv' : 'vde2026-exhibitors.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// =========================================================================
+// SMART ADD-TO-HOME-SCREEN PROMPT (IPHONE 13 PRO MAX / SAFARI / ANDROID)
+// =========================================================================
+let deferredPrompt = null;
+function isStandalone() {
+  return Boolean(window.navigator.standalone) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function isIOS() { return /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function isIOSSafari() { return isIOS() && /Safari/i.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|Line|TikTok|Zalo/i.test(navigator.userAgent); }
+function renderInstallBanner() {
+  const el = document.getElementById('install-banner'), txt = document.getElementById('inst-txt'), btn = document.getElementById('inst-btn');
+  if (isStandalone() || safeGet('vde2026_dir_inst_off', false)) { el.classList.remove('show'); return; }
+  const en = isEn();
+  if (deferredPrompt) {
+    txt.innerHTML = en ? '📲 <b>Install VDE 2026 Directory</b> for 100% offline access.' : '📲 <b>Cài Danh Bạ VDE 2026</b> thành App để tra cứu 100% Offline.';
+    btn.textContent = en ? 'Install' : 'Cài ngay'; btn.style.display = 'inline-block'; el.classList.add('show');
+  } else if (isIOSSafari()) {
+    txt.innerHTML = en ? '📲 <b>Add to Home Screen:</b> Tap <b>Share (⍐)</b> below → <b>Add to Home Screen</b>.' : '📲 <b>Thêm vào Màn hình chính:</b> Bấm <b>Chia sẻ (⍐)</b> bên dưới → <b>Thêm vào Màn hình chính</b>.';
+    btn.style.display = 'none'; el.classList.add('show');
+  } else if (isIOS()) {
+    txt.innerHTML = en ? '📲 Open in <b>Safari</b> to <b>Add to Home Screen</b>.' : '📲 Mở bằng <b>Safari</b> để <b>Thêm vào Màn hình chính</b>.';
+    btn.textContent = en ? 'Copy link' : 'Chép link'; btn.style.display = 'inline-block'; el.classList.add('show');
+  } else el.classList.remove('show');
+}
+function dismissInstall() { safeSet('vde2026_dir_inst_off', true); document.getElementById('install-banner').classList.remove('show'); }
+function onInstallAction() {
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; renderInstallBanner(); }
+  else {
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(()=>{});
+    showToast(isEn() ? 'Link copied!' : 'Đã chép đường dẫn!');
+  }
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; renderInstallBanner(); });
+
+function renderAll() {
+  applyTheme();
+  renderHeaderAndLabels();
+  populateFilterSelects();
+  renderQuickPills();
+  renderActiveChips();
+  renderInstallBanner();
+  renderMain();
+}
+
+renderAll();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>
