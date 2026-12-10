@@ -286,6 +286,27 @@
     background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 700; padding: 0 10px;
   }
 
+
+  /* Embedded optimizations & Active Route Return Bar */
+  body.embedded .origin-strip { display: none; }
+  #active-route-bar {
+    display: none;
+    margin: 8px 12px 0;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0057e7, #1d4ed8);
+    color: #fff;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,87,231,0.28);
+  }
+  #active-route-bar.show { display: flex; }
+  .arb-txt { font-size: 12px; font-weight: 800; line-height: 1.3; flex: 1; }
+  .arb-cta { background: rgba(255,255,255,0.2); border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 900; white-space: nowrap; }
+  .hdr-btn:active, .q-pill:active, .btn-map:active, .btn-sm:active, .nav-btn:active { transform: scale(0.96); }
+
   /* Toast */
   #toast {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bot) + 74px); z-index: 65;
@@ -335,6 +356,8 @@
     </div>
   </div>
 </header>
+
+<div id="active-route-bar" onclick="closeToMap()"><div class="arb-txt" id="arb-txt"></div><span class="arb-cta" id="arb-cta">🗺️ Bản đồ</span></div>
 
 <div id="install-banner" role="region" aria-label="Add to Home Screen">
   <div class="inst-txt" id="inst-txt"></div>
@@ -431,6 +454,11 @@ let state = {
   acIdx: -1
 };
 
+
+function escHtml(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
 function norm(str) {
   return String(str || '').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -445,9 +473,28 @@ function trSec(s) { return isEn() ? (SEC_EN[s] || s) : s; }
 
 
 const IS_EMBEDDED = (window.parent && window.parent !== window);
+let activeMapRoute = null;
 if (IS_EMBEDDED) {
+  document.body.classList.add('embedded');
   const bm = document.getElementById('btn-back-map');
   if (bm) bm.style.display = 'inline-flex';
+}
+function renderActiveRouteBar() {
+  const bar = document.getElementById('active-route-bar');
+  if (!bar) return;
+  if (!IS_EMBEDDED || !activeMapRoute || !activeMapRoute.targetId) {
+    bar.classList.remove('show');
+    return;
+  }
+  const en = isEn();
+  const origLbl = activeMapRoute.originId && activeMapRoute.originId.startsWith('INFO')
+    ? (en ? `Info ${activeMapRoute.originId.slice(-1)}` : `Quầy ${activeMapRoute.originId.slice(-1)}`)
+    : (activeMapRoute.originId || (en ? 'Info 3' : 'Quầy 3'));
+  document.getElementById('arb-txt').textContent = en
+    ? `🧭 Active route: ${origLbl} → ${activeMapRoute.targetId}`
+    : `🧭 Đang chỉ đường: ${origLbl} → ${activeMapRoute.targetId}`;
+  document.getElementById('arb-cta').textContent = en ? 'View Map →' : 'Xem Bản đồ →';
+  bar.classList.add('show');
 }
 function closeToMap() {
   if (IS_EMBEDDED) {
@@ -469,6 +516,20 @@ function goMapBooth(boothId, ev) {
     location.href = buildMapUrl(id);
   }
 }
+function openProfileByBooth(boothId) {
+  if (!boothId) return;
+  const bid = String(boothId).trim().toUpperCase();
+  const found = COMPANIES.find(c => c.booths.some(b => b.toUpperCase() === bid));
+  if (found) {
+    openDetail(found.id);
+  } else {
+    state.q = bid;
+    qInput.value = bid;
+    document.getElementById('q-clear').style.display = 'block';
+    setTab('cards');
+    renderMain();
+  }
+}
 window.addEventListener('message', (e) => {
   const msg = e.data || {};
   if (msg.type === 'VDE_SYNC_STATE') {
@@ -484,7 +545,20 @@ window.addEventListener('message', (e) => {
       safeSet('vde2026_dir_origin', state.origin);
       changed = true;
     }
-    if (changed) renderAll();
+    if (typeof msg.highContrast === 'boolean') {
+      const targetTheme = msg.highContrast ? 'hc' : (state.theme === 'hc' ? 'light' : state.theme);
+      if (state.theme !== targetTheme) {
+        state.theme = targetTheme;
+        safeSet('vde2026_dir_theme', state.theme);
+        changed = true;
+      }
+    }
+    activeMapRoute = msg.activeRoute || null;
+    if (changed) document.addEventListener('keydown', e => { if (e.key === 'Escape') ['detail-modal','compare-modal','filter-modal'].forEach(closeModal); });
+renderAll();
+    else renderActiveRouteBar();
+  } else if (msg.type === 'VDE_OPEN_BOOTH' && msg.boothId) {
+    openProfileByBooth(msg.boothId);
   }
 });
 
@@ -544,6 +618,7 @@ function cycleTheme() {
   state.theme = order[(order.indexOf(state.theme) + 1) % 3];
   safeSet('vde2026_dir_theme', state.theme);
   applyTheme();
+  if (IS_EMBEDDED) window.parent.postMessage({ type: 'VDE_SYNC_HC', highContrast: state.theme === 'hc' }, '*');
   const names = isEn() ? {light:'Light Mode', dark:'Dark Mode', hc:'Outdoor High-Contrast'} : {light:'Chế độ Sáng', dark:'Chế độ Tối', hc:'Tương phản cao ngoài trời'};
   showToast(names[state.theme]);
 }
@@ -552,14 +627,14 @@ function toggleLang() {
   state.lang = isEn() ? 'vi' : 'en';
   safeSet('vde2026_dir_lang', state.lang);
   document.documentElement.lang = state.lang;
-  renderAll();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ['detail-modal','compare-modal','filter-modal'].forEach(closeModal); });
+renderAll();
   if (IS_EMBEDDED) window.parent.postMessage({ type: 'VDE_SYNC_UI', ui: state.lang }, '*');
 }
 
 function setOrigin(orig) {
   state.origin = orig;
   safeSet('vde2026_dir_origin', orig);
-  const bm = document.getElementById('btn-back-map'); if (bm) bm.textContent = en ? '🗺️ Map' : '🗺️ Bản đồ';
   updateOriginUI();
   renderMain();
   if (IS_EMBEDDED) window.parent.postMessage({ type: 'VDE_SYNC_ORIGIN', origin: orig }, '*');
@@ -754,7 +829,7 @@ function renderMain() {
       if (!items.length) continue;
       html += `<div class="itin-zone"><div class="itin-zone-hdr">📍 ${trZone(z)} (${items.length})</div><div class="cards-grid">` + items.map(c => {
         const vis = state.visited.includes(c.id);
-        const note = (state.notes[c.id] || '').replace(/"/g, '&quot;');
+        const note = escHtml(state.notes[c.id] || '');
         return `<div class="card" style="${vis ? 'opacity:0.76;' : ''}" onclick="openDetail('${c.id}')">
           <div class="card-top">
             <div class="booth-badges"><span class="booth-tag">${c.booths[0]}</span><span>${c.flag}</span></div>
@@ -799,8 +874,9 @@ function jumpFilter(key, val) {
   state.cat = ''; state.sec = ''; state.scale = ''; state.zone = ''; state.country = ''; state.quick = null;
   state[key] = val;
   state.tab = 'cards';
-  setTab('cards');
+  ['cards','table','itin','stats'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === 'cards'));
   populateFilterSelects(); renderQuickPills(); renderActiveChips(); renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function setTab(t) {
@@ -849,7 +925,7 @@ function openDetail(id) {
   const c = COMPANIES.find(x => x.id === id);
   if (!c) return;
   const en = isEn(), isSav = state.saved.includes(c.id);
-  const note = (state.notes[c.id] || '').replace(/"/g, '&quot;');
+  const note = escHtml(state.notes[c.id] || '');
   document.getElementById('detail-content').innerHTML = `
     <div class="modal-hdr">
       <div>
@@ -1021,9 +1097,11 @@ function renderAll() {
   renderQuickPills();
   renderActiveChips();
   renderInstallBanner();
+  renderActiveRouteBar();
   renderMain();
 }
 
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ['detail-modal','compare-modal','filter-modal'].forEach(closeModal); });
 renderAll();
 if (!IS_EMBEDDED && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
 </script>

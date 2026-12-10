@@ -78,33 +78,49 @@
   }
 
 
-  /* Integrated Directory Full-Screen Overlay */
-  .top-dir-btn {
-    border: 1px solid rgba(251, 191, 36, 0.55);
+  /* Integrated Directory Full-Screen Overlay (Native iOS Slide-up Sheet) */
+  .icon-btn.dir-thumb {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #0f172a;
-    border-radius: 11px;
-    padding: 5.5px 8px;
-    font-size: 11px;
+    border-color: #f59e0b;
+    padding: 0 9px;
+    font-size: 12px;
     font-weight: 900;
-    cursor: pointer;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+  }
+  .info-btn:active, .icon-btn:active, .chip:active, .fab:active, .guide-btn:active, .lang-pill:active {
+    transform: scale(0.96);
   }
   #dir-overlay {
     position: fixed;
     inset: 0;
+    height: 100dvh;
     z-index: 80;
     background: #0b192c;
-    display: none;
+    display: flex;
     flex-direction: column;
+    transform: translate3d(0, 100%, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
+    will-change: transform;
   }
-  #dir-overlay.open { display: flex; }
+  #dir-overlay.open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+  }
   #dir-frame {
     width: 100%;
     height: 100%;
     border: none;
     background: #f1f5f9;
+  }
+  .route-hdr-btns { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .route-reset-btn {
+    height: 28px; padding: 0 8px; border-radius: 99px; border: 1px solid #bfdbfe;
+    background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
 
   /* Top Floating Bar */
@@ -413,7 +429,6 @@
 <div class="top-bar">
   <div class="brand-pill"><span class="brand-dot"></span><span id="top-origin-badge">VDE 2026 • Quầy 3</span></div>
   <div class="top-right-group">
-    <button class="top-dir-btn" id="btn-open-dir" onclick="openDirectory()" title="Danh bạ & Đánh giá Doanh nghiệp">🏢 Danh bạ</button>
     <button class="top-ui-btn" id="btn-ui-lang" onclick="toggleUILang()" title="Switch VI / EN">VI</button>
     <button class="top-sched-btn" id="btn-sched" onclick="openSchedule()" title="Lịch sự kiện 10–13/12/2026">📅</button>
     <div class="seg-floor" role="tablist">
@@ -473,6 +488,7 @@
                  placeholder="Nhập mã gian (A75, B342, 3.1...) hoặc tên" />
           <button id="btn-clear" style="border:none;background:none;font-size:16px;color:#64748b;display:none;cursor:pointer;" onclick="clearSearch()">✕</button>
         </div>
+        <button class="icon-btn dir-thumb" id="btn-open-dir" onclick="openDirectory()" title="Danh bạ & Đánh giá Doanh nghiệp">🏢 Danh bạ</button>
         <button class="icon-btn" id="btn-pad" onclick="toggleNumpad()" title="Bàn phím nhập mã nhanh">123</button>
         <button class="icon-btn primary" id="btn-qr" onclick="openQR()" title="Chia sẻ mã QR">QR</button>
       </div>
@@ -780,7 +796,7 @@ const UI_TEXT = {
     padClear: 'Xóa', padGo: 'Đi →',
     allCountries: '🌍 Tất cả', clearFilter: 'Bỏ lọc ✕', boothsUnit: 'gian',
     recent: 'Gần đây:', turns: 'rẽ', minUnit: 'p',
-    showGuest: '👁️ Đưa khách xem', close: 'Đóng', copyLink: 'Sao chép link',
+    showGuest: '👁️ Đưa khách xem', profileBtn: 'ℹ️ Hồ sơ', newGuest: '🔄 Lượt mới', close: 'Đóng', copyLink: 'Sao chép link',
     qrTitle: 'Quét QR nhận chỉ đường', copied: 'Đã sao chép đường dẫn chỉ đường!',
     notFound: q => `Không tìm thấy "${q}". Thử mã gian (A75, B342, 3.1...) hoặc tên quốc gia.`,
     utils: [
@@ -803,7 +819,7 @@ const UI_TEXT = {
     padClear: 'Clear', padGo: 'Go →',
     allCountries: '🌍 All', clearFilter: 'Clear ✕', boothsUnit: 'booths',
     recent: 'Recent:', turns: 'turns', minUnit: 'min',
-    showGuest: '👁️ Show Guest', close: 'Close', copyLink: 'Copy link',
+    showGuest: '👁️ Show Guest', profileBtn: 'ℹ️ Profile', newGuest: '🔄 Reset', close: 'Close', copyLink: 'Copy link',
     qrTitle: 'Scan QR for Directions', copied: 'Route link copied!',
     notFound: q => `No booth found for "${q}". Try a code (A75, B342, 3.1...) or country.`,
     utils: [
@@ -919,35 +935,108 @@ window.addEventListener('appinstalled', () => {
 
 
 // =========================================================================
-// INTEGRATED DIRECTORY OVERLAY BRIDGE (ZERO-RELOAD, ZERO-404, 100% OFFLINE)
+// INTEGRATED DIRECTORY OVERLAY BRIDGE (2-WAY, SMART ROUTE FRAMING, 100% OFFLINE)
 // =========================================================================
+const DIR_BOOTHS = new Set(["A05", "A07", "A100", "A103", "A105", "A107", "A111", "A117", "A124", "A151", "A169", "A178", "A187", "A231", "A24", "A295", "A30", "A301", "A307", "A312", "A335", "A344", "A35", "A353", "A55", "A62", "A63", "A67", "A72", "A75", "A76", "A80", "A83", "A91", "A95", "A98", "A99", "B01", "B07", "B103", "B109", "B129", "B134", "B138", "B140", "B144", "B15", "B151", "B157", "B163", "B169", "B180", "B183", "B188", "B192", "B217", "B229", "B24", "B240", "B241", "B266", "B277", "B289", "B30", "B307", "B313", "B320", "B326", "B327", "B342", "B349", "B355", "B36", "B363", "B373", "B380", "B382", "B386", "B403", "B42", "B428", "B46", "B50", "B56", "B64", "B73", "B81", "B85", "B91", "B95", "CTUAV", "LAO", "NT10", "OUT_BCA", "OUT_QDND", "TANCANG_KTQP", "VIETTEL_KTQP"]);
 let dirLoaded = false;
+let pendingDirBooth = null;
+
 function syncDirFrame() {
   const fr = document.getElementById('dir-frame');
   if (!fr || !fr.contentWindow || !dirLoaded) return;
   fr.contentWindow.postMessage({
     type: 'VDE_SYNC_STATE',
     ui: state.uiLang,
-    origin: ['INFO1','INFO2','INFO3'].includes(state.originId) ? state.originId : 'INFO3'
+    origin: ['INFO1','INFO2','INFO3'].includes(state.originId) ? state.originId : 'INFO3',
+    highContrast: document.body.classList.contains('high-contrast'),
+    activeRoute: state.targetId ? { originId: state.originId, targetId: state.targetId } : null
   }, '*');
 }
-function openDirectory() {
+
+function openDirectory(targetBoothId = null) {
   const ov = document.getElementById('dir-overlay');
   const fr = document.getElementById('dir-frame');
+  pendingDirBooth = targetBoothId || null;
   if (!dirLoaded) {
-    fr.onload = () => { dirLoaded = true; syncDirFrame(); };
+    fr.onload = () => {
+      dirLoaded = true;
+      syncDirFrame();
+      if (pendingDirBooth) {
+        fr.contentWindow.postMessage({ type: 'VDE_OPEN_BOOTH', boothId: pendingDirBooth }, '*');
+        pendingDirBooth = null;
+      }
+    };
     fr.src = './directory.html';
   } else {
     syncDirFrame();
+    if (pendingDirBooth) {
+      fr.contentWindow.postMessage({ type: 'VDE_OPEN_BOOTH', boothId: pendingDirBooth }, '*');
+      pendingDirBooth = null;
+    }
   }
   ov.classList.add('open');
   ov.setAttribute('aria-hidden', 'false');
 }
+
 function closeDirectory() {
   const ov = document.getElementById('dir-overlay');
   ov.classList.remove('open');
   ov.setAttribute('aria-hidden', 'true');
 }
+
+// Smart framing used ONLY when jumping from Directory -> Map so both Origin & Destination are visible
+function fitRouteBounds(route) {
+  if (!route || !route.points || route.points.length < 2) return;
+  const vp = document.getElementById('map-viewport');
+  const vw = vp.clientWidth;
+  const topSafe = 96;
+  const vh = Math.max(200, vp.clientHeight * 0.50 - topSafe);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const p of route.points) {
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
+  const pad = 120;
+  const bw = Math.max(240, (maxX - minX) + pad * 2);
+  const bh = Math.max(160, (maxY - minY) + pad * 2);
+  const scale = Math.max(0.22, Math.min(1.85, Math.min(vw / bw, vh / bh)));
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  state.transform = {
+    scale,
+    x: vw / 2 - cx * scale,
+    y: topSafe + vh / 2 - cy * scale
+  };
+  applyTransform();
+}
+
+function resetNewGuest() {
+  stopSpeak();
+  state.targetId = null;
+  state.activeCompany = null;
+  state.lastRoute = null;
+  state.selectedCountry = null;
+  state.settingOrigin = false;
+  if (state.floor !== 'indoor') setFloor('indoor');
+  state.originId = 'INFO3';
+  searchInput.value = '';
+  document.getElementById('btn-clear').style.display = 'none';
+  document.getElementById('suggestions').innerHTML = '';
+  document.getElementById('route-panel').innerHTML = '';
+  document.getElementById('country-results').innerHTML = '';
+  updateOriginUI();
+  renderCountryBar();
+  updateChipsVisibility(true);
+  renderMap();
+  fitMap();
+  setSheetSnap('low');
+  syncUrl();
+  syncDirFrame();
+  syncDirFrame();
+}
+
 window.addEventListener('message', (e) => {
   const msg = e.data || {};
   if (msg.type === 'VDE_CLOSE_DIR') {
@@ -956,6 +1045,9 @@ window.addEventListener('message', (e) => {
     if (state.uiLang !== msg.ui) setUILang(msg.ui);
   } else if (msg.type === 'VDE_SYNC_ORIGIN' && getBoothById(msg.origin)) {
     setOrigin(msg.origin);
+  } else if (msg.type === 'VDE_SYNC_HC' && typeof msg.highContrast === 'boolean') {
+    document.body.classList.toggle('high-contrast', msg.highContrast);
+    document.getElementById('fab-contrast').classList.toggle('active', msg.highContrast);
   } else if (msg.type === 'VDE_ROUTE' && msg.boothId) {
     closeDirectory();
     if (msg.ui && (msg.ui === 'vi' || msg.ui === 'en') && state.uiLang !== msg.ui) {
@@ -969,6 +1061,7 @@ window.addEventListener('message', (e) => {
         updateOriginUI();
       }
       selectTarget(targetB.id);
+      if (state.lastRoute) fitRouteBounds(state.lastRoute);
     }
   }
 });
@@ -1249,7 +1342,7 @@ function getRelativeStartDir(route) {
 function buildReceptionSentence(langCode, origBooth, tgtBooth, route) {
   const L = LANGS[langCode] || LANGS.vi;
   if (!route || !route.steps || !route.steps.length) return L.sameSpot;
-  const origTxt = origBooth && origBooth.isInfo ? L.infoName(origBooth.isInfo) : L.fromBooth(origBooth ? origBooth.id : 'INFO1');
+  const origTxt = origBooth && origBooth.isInfo ? L.infoName(origBooth.isInfo) : L.fromBooth(origBooth ? origBooth.id : 'INFO3');
   const relDir = L.rel[getRelativeStartDir(route)];
   const walkMin = Math.max(1, Math.round(route.meters / 65));
   const tgtName = langCode === 'vi' ? tgtBooth.name : (tgtBooth.en || tgtBooth.name);
@@ -1461,6 +1554,7 @@ function cycleRotation() {
 function toggleContrast() {
   document.body.classList.toggle('high-contrast');
   document.getElementById('fab-contrast').classList.toggle('active');
+  syncDirFrame();
 }
 
 (function initIOSGestures() {
@@ -1745,6 +1839,7 @@ function clearRoute() {
   renderMap();
   setSheetSnap('low');
   syncUrl();
+  syncDirFrame();
 }
 
 function selectCompany(comp) {
@@ -1763,7 +1858,7 @@ function selectCompany(comp) {
 
 function routeNearestWC() {
   if (state.floor !== 'indoor') setFloor('indoor');
-  const orig = getBoothById(state.originId) || getBoothById('INFO1');
+  const orig = getBoothById(state.originId) || getBoothById('INFO3');
   let best = null, bestScore = Infinity;
   for (const w of DATA.indoor.booths.filter(b => b.isWC)) {
     const r = findRouteToBooth('indoor', orig, w);
@@ -1791,6 +1886,7 @@ function computeAndRenderRoute() {
   renderMap();
   renderRoutePanel();
   syncUrl();
+  syncDirFrame();
 }
 
 function langBarHtml() {
@@ -1833,7 +1929,10 @@ function renderRoutePanel() {
           <div class="route-dest">${tgt.id} — ${state.uiLang === 'en' ? (tgt.en || tgt.name) : tgt.name}</div>
           <div style="font-size:11.5px;color:#64748b;">${translateZone(tgt.zone, state.uiLang)} • ${state.uiLang === 'en' ? tgt.name : tgt.en}</div>
         </div>
-        <button class="route-close" onclick="clearRoute()" title="Xóa lộ trình / Tìm lượt mới">✕</button>
+        <div class="route-hdr-btns">
+          <button class="route-reset-btn" onclick="resetNewGuest()" title="Xóa tuyến & về Quầy 3">${T().newGuest}</button>
+          <button class="route-close" onclick="clearRoute()" title="Đóng lộ trình">✕</button>
+        </div>
       </div>
       <div class="route-metrics">
         <span class="badge turns">↪ ${r.turns} ${T().turns}</span>
@@ -1848,6 +1947,7 @@ function renderRoutePanel() {
         <div class="guide-actions">
           <button class="guide-btn primary" onclick="openGuestView()">${T().showGuest}</button>
           <button class="guide-btn" id="route-speak-btn" onclick="toggleSpeak()">🔊 Nghe / Listen</button>
+          ${DIR_BOOTHS.has(tgt.id) ? `<button class="guide-btn" style="flex:0.78;" onclick="openDirectory('${tgt.id}')">${T().profileBtn}</button>` : ''}
         </div>
       </div>
     </div>

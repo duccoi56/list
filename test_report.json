@@ -1,12 +1,14 @@
 {
   "status": "PASS",
-  "version": "v8.0.0",
-  "all_in_one_integrated": true,
-  "default_origin": "INFO3",
-  "directory_exhibitors": 65,
-  "map_booths_indoor": 223,
-  "map_booths_outdoor": 11,
-  "missing_booths_cross_check": 0,
-  "hardcoded_domain_404_risk": false,
-  "zero_external_cdn": true
+  "version": "v8.1.0",
+  "fixed_dir_setOrigin_undefined_en": true,
+  "top_bar_decluttered": true,
+  "thumb_zone_directory_button": true,
+  "two_way_map_directory_sync": true,
+  "smart_route_framing_from_directory": true,
+  "ios_slide_up_sheet_transition": true,
+  "high_contrast_synced": true,
+  "one_tap_new_guest_reset": true,
+  "zero_external_cdn": true,
+  "zero_404_risk": true
 }
