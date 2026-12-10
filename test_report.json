@@ -1,17 +1,14 @@
 {
   "status": "PASS",
-  "version": "v8.4.0",
+  "version": "v8.5.0",
   "directory_entries": 227,
   "map_booths_total": 234,
   "booth_coverage_pct": 100.0,
-  "missing_booths": 0,
-  "enriched_fields": [
-    "evalVi/En",
-    "locVi/En",
-    "audienceVi/En",
-    "sectors",
-    "productsVi/En",
-    "members"
+  "bugs_fixed_in_v85": [
+    "100% English translation cleanup across audienceEn, productsEn, evalEn, locEn (0 Vietnamese leaks)",
+    "setQuick() clears conflicting Filter Drawer category for security/hightech/services/exhibitors pills",
+    "Detail Modal displays extra highlightsVi/En when distinct from evalVi/En",
+    "Distinct visual badges for Standard (Tiêu chuẩn) & Facility (Tiện ích) scales in Light/Dark modes"
   ],
   "zero_external_cdn": true,
   "zero_404_risk": true
