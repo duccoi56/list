@@ -307,6 +307,61 @@
   .arb-cta { background: rgba(255,255,255,0.2); border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 900; white-space: nowrap; }
   .hdr-btn:active, .q-pill:active, .btn-map:active, .btn-sm:active, .nav-btn:active { transform: scale(0.96); }
 
+
+  /* v8.2 Typography, Category Badges & iOS Compact Embedded Header */
+  .back-ios-btn {
+    display: none;
+    height: 34px;
+    padding: 0 11px 0 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    background: rgba(37, 99, 235, 0.25);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .back-ios-btn:active { transform: scale(0.96); }
+  body.embedded .back-ios-btn { display: inline-flex; }
+  body.embedded .brand-icon,
+  body.embedded .brand-sub { display: none; }
+  body.embedded .app-header { padding: calc(var(--safe-top) + 4px) 12px 8px; }
+  body.embedded .brand { flex: 1; justify-content: center; text-align: center; }
+  body.embedded .brand-title { font-size: 15px; font-weight: 700; }
+
+  .card { gap: 7px; padding: 13px; }
+  .card-name { font-size: 15.5px; font-weight: 700; line-height: 1.32; letter-spacing: -0.01em; }
+  .card-meta { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .booth-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; padding: 3px 8px; }
+  .scale-tag { font-size: 11px; font-weight: 700; padding: 2.5px 8px; }
+  .prod-tag { font-size: 12px; font-weight: 600; padding: 3.5px 8px; line-height: 1.25; }
+  .btn-map { font-size: 13px; font-weight: 700; letter-spacing: 0.15px; }
+  .q-pill { font-size: 12.5px; font-weight: 700; padding: 6.5px 12px; }
+
+  /* Distinct Category Badges & Left Accents */
+  .cat-badge {
+    font-size: 11px; font-weight: 700; padding: 2.5px 8px; border-radius: 99px; white-space: nowrap;
+  }
+  .cat-def { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .cat-sec { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+  .cat-tech { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+  .cat-dual { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  body.theme-dark .cat-def { background: #1e3a8a; color: #bfdbfe; border-color: #3b82f6; }
+  body.theme-dark .cat-sec { background: #881337; color: #fecdd3; border-color: #f43f5e; }
+  body.theme-dark .cat-tech { background: #4c1d95; color: #ddd6fe; border-color: #8b5cf6; }
+  body.theme-dark .cat-dual { background: #064e3b; color: #a7f3d0; border-color: #10b981; }
+  body.theme-hc .cat-badge { background: #fef08a; color: #000000; border: 1.5px solid #000000; }
+
+  .card.cat-border-def { border-left: 4px solid #2563eb; }
+  .card.cat-border-sec { border-left: 4px solid #e11d48; }
+  .card.cat-border-tech { border-left: 4px solid #7c3aed; }
+  .card.cat-border-dual { border-left: 4px solid #059669; }
+
   /* Toast */
   #toast {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bot) + 74px); z-index: 65;
@@ -321,15 +376,15 @@
 
 <header class="app-header">
   <div class="header-row1">
+    <button class="back-ios-btn" id="btn-back-map" onclick="closeToMap()">‹ Bản đồ</button>
     <div class="brand">
-      <img src="./icons/icon-180.png" alt="VDE 2026" />
+      <img class="brand-icon" src="./icons/icon-180.png" alt="VDE 2026" />
       <div style="min-width:0;">
         <div class="brand-title" id="hdr-title">Danh Bạ Doanh Nghiệp VDE 2026</div>
         <div class="brand-sub" id="hdr-sub">Đánh giá • Lọc đa chiều • Nối thẳng Bản đồ</div>
       </div>
     </div>
     <div class="hdr-actions">
-      <button class="hdr-btn" id="btn-back-map" style="background:#059669;border-color:#34d399;display:none;" onclick="closeToMap()">🗺️ Bản đồ</button>
       <button class="hdr-btn accent" id="btn-lang" onclick="toggleLang()">VI</button>
       <button class="hdr-btn" id="btn-theme" onclick="cycleTheme()" title="Sáng / Tối / Ngoài trời">☀️</button>
     </div>
@@ -476,8 +531,7 @@ const IS_EMBEDDED = (window.parent && window.parent !== window);
 let activeMapRoute = null;
 if (IS_EMBEDDED) {
   document.body.classList.add('embedded');
-  const bm = document.getElementById('btn-back-map');
-  if (bm) bm.style.display = 'inline-flex';
+
 }
 function renderActiveRouteBar() {
   const bar = document.getElementById('active-route-bar');
@@ -554,8 +608,7 @@ window.addEventListener('message', (e) => {
       }
     }
     activeMapRoute = msg.activeRoute || null;
-    if (changed) document.addEventListener('keydown', e => { if (e.key === 'Escape') ['detail-modal','compare-modal','filter-modal'].forEach(closeModal); });
-renderAll();
+    if (changed) renderAll();
     else renderActiveRouteBar();
   } else if (msg.type === 'VDE_OPEN_BOOTH' && msg.boothId) {
     openProfileByBooth(msg.boothId);
@@ -588,6 +641,9 @@ function getFiltered() {
     if (state.quick === 'intl-top' && !(c.country !== 'VN' && c.featured)) return false;
     if (state.quick === 'security' && !(c.cat === 'An ninh' || c.sectors.includes('An ninh công cộng'))) return false;
     if (state.quick === 'hightech' && !(c.cat === 'Công nghệ cao' || c.sectors.includes('Hệ thống công nghệ cao'))) return false;
+    if (state.quick === 'hall-a' && c.zone !== 'Nhà A') return false;
+    if (state.quick === 'hall-bn' && c.zone !== 'Nhà B (Bắc)') return false;
+    if (state.quick === 'hall-bs' && c.zone !== 'Nhà B (Nam)') return false;
     if (state.quick === 'outdoor' && !c.booths.some(b => OUTDOOR_IDS.has(b))) return false;
     if (state.cat && c.cat !== state.cat) return false;
     if (state.sec && !c.sectors.includes(state.sec)) return false;
@@ -627,8 +683,7 @@ function toggleLang() {
   state.lang = isEn() ? 'vi' : 'en';
   safeSet('vde2026_dir_lang', state.lang);
   document.documentElement.lang = state.lang;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') ['detail-modal','compare-modal','filter-modal'].forEach(closeModal); });
-renderAll();
+  renderAll();
   if (IS_EMBEDDED) window.parent.postMessage({ type: 'VDE_SYNC_UI', ui: state.lang }, '*');
 }
 
@@ -652,7 +707,7 @@ function updateOriginUI() {
 function renderHeaderAndLabels() {
   const en = isEn();
   document.title = en ? 'VDE 2026 Exhibitor Directory & Analysis' : 'Danh Bạ & Đánh Giá Doanh Nghiệp — VDE 2026';
-  document.getElementById('hdr-title').textContent = en ? 'VDE 2026 Exhibitor Directory' : 'Danh Bạ Doanh Nghiệp VDE 2026';
+  document.getElementById('hdr-title').textContent = IS_EMBEDDED ? (en ? 'VDE 2026 Directory' : 'Danh Bạ VDE 2026') : (en ? 'VDE 2026 Exhibitor Directory' : 'Danh Bạ Doanh Nghiệp VDE 2026');
   document.getElementById('hdr-sub').textContent = en ? 'Analysis • Smart Filters • Direct Map Link' : 'Đánh giá • Lọc đa chiều • Nối thẳng Bản đồ';
   document.getElementById('btn-lang').textContent = en ? 'EN' : 'VI';
   document.getElementById('q-input').placeholder = en ? 'Search company, booth (A151, B229...), products...' : 'Tìm công ty, mã gian (A151, B229...), sản phẩm...';
@@ -671,7 +726,7 @@ function renderHeaderAndLabels() {
   document.getElementById('btn-f-reset').textContent = en ? 'Reset' : 'Xóa lọc';
   document.getElementById('btn-f-apply').textContent = en ? 'Show Results' : 'Xem kết quả';
   document.getElementById('btn-open-cmp').textContent = en ? 'Compare' : 'So sánh';
-  const bm = document.getElementById('btn-back-map'); if (bm) bm.textContent = en ? '🗺️ Map' : '🗺️ Bản đồ';
+  const bm = document.getElementById('btn-back-map'); if (bm) bm.textContent = en ? '‹ Map' : '‹ Bản đồ';
   updateOriginUI();
 }
 
@@ -681,8 +736,11 @@ function renderQuickPills() {
     { id:null, lbl: en ? '🌍 All' : '🌍 Tất cả' },
     { id:'vn-pillar', lbl: en ? '🇻🇳 VN Pillars' : '🇻🇳 Trụ cột VN' },
     { id:'intl-top', lbl: en ? '🏆 Top Global' : '🏆 Top Quốc tế' },
-    { id:'security', lbl: en ? '🛡️ Security / MPS' : '🛡️ An ninh / Công an' },
-    { id:'hightech', lbl: en ? '🛰️ AI / UAV / Tech' : '🛰️ AI / UAV / Công nghệ' },
+    { id:'hall-a', lbl: en ? '🏛️ Hall A' : '🏛️ Nhà A' },
+    { id:'hall-bn', lbl: en ? '🏢 Hall B (N)' : '🏢 Nhà B Bắc' },
+    { id:'hall-bs', lbl: en ? '🏢 Hall B (S)' : '🏢 Nhà B Nam' },
+    { id:'security', lbl: en ? '🛡️ Security' : '🛡️ An ninh' },
+    { id:'hightech', lbl: en ? '🛰️ AI / UAV' : '🛰️ AI / UAV' },
     { id:'outdoor', lbl: en ? '✈️ Outdoor' : '✈️ Ngoài trời' }
   ];
   document.getElementById('quick-pills').innerHTML = pills.map(p =>
@@ -739,6 +797,10 @@ function resetAllFilters() {
   populateFilterSelects(); renderQuickPills(); renderActiveChips(); renderMain();
 }
 
+
+function catCls(c) { return c === 'An ninh' ? 'cat-sec' : (c === 'Công nghệ cao' ? 'cat-tech' : (c === 'Lưỡng dụng' ? 'cat-dual' : 'cat-def')); }
+function catBorderCls(c) { return c === 'An ninh' ? 'cat-border-sec' : (c === 'Công nghệ cao' ? 'cat-border-tech' : (c === 'Lưỡng dụng' ? 'cat-border-dual' : 'cat-border-def')); }
+
 function scaleCls(s) { return s === 'Trụ cột' ? 'scale-pillar' : (s === 'Lớn' ? 'scale-large' : 'scale-med'); }
 
 function renderMain() {
@@ -768,20 +830,21 @@ function renderMain() {
     box.innerHTML = topBar + `<div class="cards-grid">` + list.map(c => {
       const isSav = state.saved.includes(c.id), isCmp = state.compare.includes(c.id);
       const prods = (en ? c.productsEn : c.productsVi).slice(0, 3);
-      return `<div class="card ${c.featured ? 'featured' : ''}" onclick="openDetail('${c.id}')">
+      return `<div class="card ${catBorderCls(c.cat)}" onclick="openDetail('${c.id}')">
         <div class="card-top">
           <div class="booth-badges">
             <span class="booth-tag">${c.booths[0]}</span>
-            ${c.booths.length > 1 ? `<span class="prod-tag">+${c.booths.length - 1}</span>` : ''}
+            ${c.booths.length > 1 ? `<span class="prod-tag" style="font-size:11px;padding:2px 6px;">+${c.booths.length - 1}</span>` : ''}
             <span style="font-size:15px;">${c.flag}</span>
+            <span class="cat-badge ${catCls(c.cat)}">${trCat(c.cat)}</span>
           </div>
           <span class="scale-tag ${scaleCls(c.scale)}">${trScale(c.scale)}</span>
         </div>
         <div class="card-name">${en ? c.en : c.name}</div>
-        <div class="card-meta">${trZone(c.zone)} • ${trCat(c.cat)} • ${en ? c.countryEn : c.countryVi}</div>
-        <div class="prod-tags">${prods.map(p => `<span class="prod-tag">${p}</span>`).join('')}</div>
+        <div class="card-meta">${trZone(c.zone)} • ${en ? c.countryEn : c.countryVi}</div>
+        <div class="prod-tags">${prods.slice(0, 2).map(p => `<span class="prod-tag">${p}</span>`).join('')}</div>
         <div class="card-actions" onclick="event.stopPropagation()">
-          <a class="btn-map" href="${buildMapUrl(c.booths[0])}" onclick="goMapBooth('${c.booths[0]}', event)">📍 ${en ? 'Directions' : 'Chỉ đường'}</a>
+          <a class="btn-map" href="${buildMapUrl(c.booths[0])}" onclick="goMapBooth('${c.booths[0]}', event)">📍 ${en ? 'Route' : 'Chỉ đường'} ${c.booths[0]}</a>
           <button class="btn-sm ${isSav ? 'saved' : ''}" onclick="toggleSave('${c.id}')" title="Lưu lộ trình">${isSav ? '★' : '☆'}</button>
           <button class="btn-sm ${isCmp ? 'cmp' : ''}" onclick="toggleCompare('${c.id}')" title="So sánh">⚖️</button>
         </div>
@@ -794,18 +857,27 @@ function renderMain() {
     </div>`;
     box.innerHTML = topBar + `<div class="tbl-wrap"><table>
       <thead><tr>
-        <th>${en ? 'Booth' : 'Gian'}</th>
-        <th>${en ? 'Exhibitor' : 'Doanh nghiệp'}</th>
-        <th>${en ? 'Zone' : 'Khu vực'}</th>
-        <th>${en ? 'Scale' : 'Quy mô'}</th>
-        <th>${en ? 'Map' : 'Bản đồ'}</th>
+        <th style="width:90px;">${en ? 'Booth' : 'Gian / Khu'}</th>
+        <th>${en ? 'Exhibitor & Key Product' : 'Doanh nghiệp & Mặt hàng'}</th>
+        <th style="width:46px;text-align:center;">${en ? 'Go' : 'Đi'}</th>
       </tr></thead>
       <tbody>${list.map(c => `<tr style="cursor:pointer" onclick="openDetail('${c.id}')">
-        <td><span class="booth-tag">${c.booths.join(', ')}</span></td>
-        <td><b>${c.flag} ${en ? c.en : c.name}</b><div style="font-size:11px;color:var(--muted);">${(en ? c.productsEn : c.productsVi)[0]}</div></td>
-        <td>${trZone(c.zone)}</td>
-        <td><span class="scale-tag ${scaleCls(c.scale)}">${trScale(c.scale)}</span></td>
-        <td onclick="event.stopPropagation()"><a class="btn-sm" style="text-decoration:none;" href="${buildMapUrl(c.booths[0])}" onclick="goMapBooth('${c.booths[0]}', event)">📍</a></td>
+        <td style="vertical-align:top;">
+          <span class="booth-tag">${c.booths[0]}</span>
+          ${c.booths.length > 1 ? `<div style="font-size:10.5px;color:var(--muted);margin-top:2px;">+${c.booths.length - 1} ${en ? 'more' : 'gian'}</div>` : ''}
+          <div style="font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;">${trZone(c.zone)}</div>
+        </td>
+        <td style="vertical-align:top;">
+          <div style="font-weight:700;font-size:13.5px;line-height:1.28;">${c.flag} ${en ? c.en : c.name}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3;">${(en ? c.productsEn : c.productsVi)[0]}</div>
+          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">
+            <span class="cat-badge ${catCls(c.cat)}">${trCat(c.cat)}</span>
+            <span class="scale-tag ${scaleCls(c.scale)}">${trScale(c.scale)}</span>
+          </div>
+        </td>
+        <td style="text-align:center;vertical-align:middle;" onclick="event.stopPropagation()">
+          <a class="btn-sm" style="text-decoration:none;background:var(--primary);color:#fff;border-color:var(--primary);" href="${buildMapUrl(c.booths[0])}" onclick="goMapBooth('${c.booths[0]}', event)">📍</a>
+        </td>
       </tr>`).join('')}</tbody>
     </table></div>`;
   } else if (state.tab === 'itin') {

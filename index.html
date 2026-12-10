@@ -80,13 +80,20 @@
 
   /* Integrated Directory Full-Screen Overlay (Native iOS Slide-up Sheet) */
   .icon-btn.dir-thumb {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #0f172a;
-    border-color: #f59e0b;
-    padding: 0 9px;
-    font-size: 12px;
-    font-weight: 900;
-    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    background: #0f172a;
+    color: #ffffff;
+    border: 1.5px solid #1e3a8a;
+    padding: 0 11px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    -webkit-font-smoothing: antialiased;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
+  }
+  body.high-contrast .icon-btn.dir-thumb {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #000000;
   }
   .info-btn:active, .icon-btn:active, .chip:active, .fab:active, .guide-btn:active, .lang-pill:active {
     transform: scale(0.96);
@@ -488,7 +495,7 @@
                  placeholder="Nhập mã gian (A75, B342, 3.1...) hoặc tên" />
           <button id="btn-clear" style="border:none;background:none;font-size:16px;color:#64748b;display:none;cursor:pointer;" onclick="clearSearch()">✕</button>
         </div>
-        <button class="icon-btn dir-thumb" id="btn-open-dir" onclick="openDirectory()" title="Danh bạ & Đánh giá Doanh nghiệp">🏢 Danh bạ</button>
+        <button class="icon-btn dir-thumb" id="btn-open-dir" onclick="openDirectory()" title="Danh bạ & Đánh giá Doanh nghiệp">📋 Danh bạ</button>
         <button class="icon-btn" id="btn-pad" onclick="toggleNumpad()" title="Bàn phím nhập mã nhanh">123</button>
         <button class="icon-btn primary" id="btn-qr" onclick="openQR()" title="Chia sẻ mã QR">QR</button>
       </div>
@@ -790,7 +797,7 @@ function pushRecent(id) {
 // =========================================================================
 const UI_TEXT = {
   vi: {
-    schedBtn: '📅', dirBtn: '🏢 Danh bạ', indoor: 'Trong nhà', outdoor: 'Ngoài trời',
+    schedBtn: '📅', dirBtn: '📋 Danh bạ', indoor: 'Trong nhà', outdoor: 'Ngoài trời',
     info: n => `Quầy ${n}`, infoMap: n => `QUẦY ${n}`, other: '📍 Khác', tapMap: 'Chạm map',
     searchPh: 'Nhập mã gian (A75, B342, 3.1...) hoặc tên',
     padClear: 'Xóa', padGo: 'Đi →',
@@ -813,7 +820,7 @@ const UI_TEXT = {
     ]
   },
   en: {
-    schedBtn: '📅', dirBtn: '🏢 Directory', indoor: 'Indoor', outdoor: 'Outdoor',
+    schedBtn: '📅', dirBtn: '📋 Directory', indoor: 'Indoor', outdoor: 'Outdoor',
     info: n => `Info ${n}`, infoMap: n => `INFO ${n}`, other: '📍 Pick', tapMap: 'Tap map',
     searchPh: 'Booth code (A75, B342, 3.1...) or name',
     padClear: 'Clear', padGo: 'Go →',
@@ -1033,7 +1040,6 @@ function resetNewGuest() {
   fitMap();
   setSheetSnap('low');
   syncUrl();
-  syncDirFrame();
   syncDirFrame();
 }
 
