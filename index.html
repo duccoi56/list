@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="VDE 2026 Map" />
+<meta name="apple-mobile-web-app-title" content="VDE 2026" />
 <meta name="theme-color" content="#0b192c" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
@@ -236,7 +236,7 @@
 
   .search-row { display: flex; gap: 5px; align-items: center; }
   .search-box {
-    flex: 1; display: flex; align-items: center; gap: 6px;
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
     background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px;
     padding: 0 10px; height: 40px;
   }
@@ -995,15 +995,22 @@ function closeDirectory() {
 function fitRouteBounds(route) {
   if (!route || !route.points || route.points.length < 2) return;
   const vp = document.getElementById('map-viewport');
+  const g = DATA[state.floor];
   const vw = vp.clientWidth;
   const topSafe = 96;
   const vh = Math.max(200, vp.clientHeight * 0.50 - topSafe);
+  const cx0 = g.width / 2, cy0 = g.height / 2;
+  const rad = (state.rotation * Math.PI) / 180;
+  const cosR = Math.cos(rad), sinR = Math.sin(rad);
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const p of route.points) {
-    if (p.x < minX) minX = p.x;
-    if (p.x > maxX) maxX = p.x;
-    if (p.y < minY) minY = p.y;
-    if (p.y > maxY) maxY = p.y;
+    const dx = p.x - cx0, dy = p.y - cy0;
+    const rx = cx0 + dx * cosR - dy * sinR;
+    const ry = cy0 + dx * sinR + dy * cosR;
+    if (rx < minX) minX = rx;
+    if (rx > maxX) maxX = rx;
+    if (ry < minY) minY = ry;
+    if (ry > maxY) maxY = ry;
   }
   const pad = 120;
   const bw = Math.max(240, (maxX - minX) + pad * 2);
@@ -1200,6 +1207,7 @@ function renderScheduleContent() {
   }
 }
 
+function escHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function norm(str) {
   return (str || '').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -1777,6 +1785,7 @@ function setOrigin(id) {
   if (b.floor !== state.floor) setFloor(b.floor);
   state.originId = id;
   state.settingOrigin = false;
+  state.activeStepIdx = 0;
   updateOriginUI();
   if (state.targetId) computeAndRenderRoute();
   else renderMap();
@@ -1800,11 +1809,24 @@ function updateOriginUI() {
 function toggleSetOriginMode() { state.settingOrigin = !state.settingOrigin; updateOriginUI(); }
 
 function setFloor(fl) {
+  const changed = state.floor !== fl;
   state.floor = fl;
   document.getElementById('btn-floor-indoor').classList.toggle('active', fl === 'indoor');
   document.getElementById('btn-floor-outdoor').classList.toggle('active', fl === 'outdoor');
   if (fl === 'outdoor' && getBoothById(state.originId)?.floor !== 'outdoor') state.originId = 'OUT_INFO1';
   else if (fl === 'indoor' && getBoothById(state.originId)?.floor !== 'indoor') state.originId = 'INFO3';
+  if (changed && state.targetId && getBoothById(state.targetId)?.floor !== fl) {
+    stopSpeak();
+    state.targetId = null;
+    state.activeCompany = null;
+    state.lastRoute = null;
+    state.activeStepIdx = 0;
+    document.getElementById('route-panel').innerHTML = '';
+    updateChipsVisibility(true);
+    setSheetSnap('low');
+    syncUrl();
+    syncDirFrame();
+  }
   updateOriginUI(); renderCountryBar(); renderCountryResults(); renderMap(); fitMap();
 }
 
@@ -2048,7 +2070,7 @@ function renderSuggestions(q) {
   results.sort((a, b) => a.score - b.score);
   const top = results.slice(0, 15);
   if (!top.length) {
-    box.innerHTML = `<div style="padding:10px;color:#64748b;font-size:13px;">${T().notFound(searchInput.value)}</div>`;
+    box.innerHTML = `<div style="padding:10px;color:#64748b;font-size:13px;">${T().notFound(escHtml(searchInput.value))}</div>`;
     return;
   }
   const isEn = state.uiLang === 'en';
@@ -2104,12 +2126,15 @@ const QR = (() => {
     return res.slice(data.length);
   }
   const SPECS = [null,
-    { size:21, dataBytes:19,  ecPerBlock:7,  blocks:1, align:[] },
-    { size:25, dataBytes:34,  ecPerBlock:10, blocks:1, align:[6,18] },
-    { size:29, dataBytes:55,  ecPerBlock:15, blocks:1, align:[6,22] },
-    { size:33, dataBytes:80,  ecPerBlock:20, blocks:1, align:[6,26] },
-    { size:37, dataBytes:108, ecPerBlock:26, blocks:1, align:[6,30] },
-    { size:41, dataBytes:136, ecPerBlock:18, blocks:2, align:[6,34] },
+    { size:21, dataBytes:19,  ecPerBlock:7,  blocks:1, align:[],           verInfo:0 },
+    { size:25, dataBytes:34,  ecPerBlock:10, blocks:1, align:[6,18],       verInfo:0 },
+    { size:29, dataBytes:55,  ecPerBlock:15, blocks:1, align:[6,22],       verInfo:0 },
+    { size:33, dataBytes:80,  ecPerBlock:20, blocks:1, align:[6,26],       verInfo:0 },
+    { size:37, dataBytes:108, ecPerBlock:26, blocks:1, align:[6,30],       verInfo:0 },
+    { size:41, dataBytes:136, ecPerBlock:18, blocks:2, align:[6,34],       verInfo:0 },
+    { size:45, dataBytes:156, ecPerBlock:20, blocks:2, align:[6,22,38],    verInfo:0x07c94 },
+    { size:49, dataBytes:194, ecPerBlock:24, blocks:2, align:[6,24,42],    verInfo:0x085bc },
+    { size:53, dataBytes:232, ecPerBlock:30, blocks:2, align:[6,26,46],    verInfo:0x09a99 },
   ];
   function encode(text) {
     const bytes = new TextEncoder().encode(text);
@@ -2147,6 +2172,14 @@ const QR = (() => {
     setF(N - 8, 8, 1);
     for (let i = 0; i < 9; i++) { if (!func[8][i]) func[8][i] = 1; if (!func[i][8]) func[i][8] = 1; }
     for (let i = 0; i < 8; i++) { func[8][N - 1 - i] = 1; func[N - 1 - i][8] = 1; }
+    if (sp.verInfo) {
+      for (let i = 0; i < 18; i++) {
+        const bit = (sp.verInfo >> i) & 1;
+        const r = Math.floor(i / 3), c = N - 11 + (i % 3);
+        setF(r, c, bit);
+        setF(c, r, bit);
+      }
+    }
     const allBits = [];
     for (const byte of finalCw) for (let i = 7; i >= 0; i--) allBits.push((byte >> i) & 1);
     let bi = 0, up = true;
@@ -2228,6 +2261,7 @@ function copyShareUrl() {
   applyUILang(); renderInstallBanner(); renderMap(); fitMap();
   if (params.get('to') && getBoothById(params.get('to'))) selectTarget(params.get('to'));
   window.addEventListener('resize', () => { syncLowHeight(); fitMap(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeQR(); closeGuestView(); closeSchedule(); closeDirectory(); } });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
 })();
 </script>

@@ -550,7 +550,11 @@ function renderActiveRouteBar() {
   document.getElementById('arb-cta').textContent = en ? 'View Map →' : 'Xem Bản đồ →';
   bar.classList.add('show');
 }
+function closeAllModals() {
+  ['detail-modal','compare-modal','filter-modal'].forEach(closeModal);
+}
 function closeToMap() {
+  closeAllModals();
   if (IS_EMBEDDED) {
     window.parent.postMessage({ type: 'VDE_CLOSE_DIR' }, '*');
   } else {
@@ -559,6 +563,7 @@ function closeToMap() {
 }
 function goMapBooth(boothId, ev) {
   if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  closeAllModals();
   const id = String(boothId || '').trim();
   const isOut = OUTDOOR_IDS.has(id);
   const from = isOut ? 'OUT_INFO1' : (['INFO1','INFO2','INFO3'].includes(state.origin) ? state.origin : 'INFO3');
@@ -748,7 +753,7 @@ function renderQuickPills() {
   ).join('');
 }
 
-function setQuick(id) { state.quick = (state.quick === id) ? null : id; renderQuickPills(); renderActiveChips(); renderMain(); }
+function setQuick(id) { state.quick = (state.quick === id) ? null : id; if (['hall-a','hall-bn','hall-bs','outdoor'].includes(state.quick)) { state.zone = ''; populateFilterSelects(); } renderQuickPills(); renderActiveChips(); renderMain(); }
 
 function populateFilterSelects() {
   const en = isEn();
@@ -908,9 +913,9 @@ function renderMain() {
             <button class="btn-sm ${vis ? 'cmp' : ''}" onclick="event.stopPropagation();toggleVisited('${c.id}')">${vis ? (en ? '✓ Visited' : '✓ Đã ghé') : (en ? 'Mark done' : 'Đánh dấu ghé')}</button>
           </div>
           <div class="card-name" style="${vis ? 'text-decoration:line-through;' : ''}">${en ? c.en : c.name}</div>
-          <input class="note-input" onclick="event.stopPropagation()" value="${note}" placeholder="${en ? 'Quick note (contact, follow-up...)' : 'Ghi chú nhanh (liên hệ, nội dung trao đổi...)'}" onchange="saveNote('${c.id}', this.value)" />
+          <input class="note-input" onclick="event.stopPropagation()" value="${note}" placeholder="${en ? 'Quick note (contact, follow-up...)' : 'Ghi chú nhanh (liên hệ, nội dung trao đổi...)'}" oninput="onNoteInput('${c.id}', this.value)" onchange="saveNote('${c.id}', this.value)" />
           <div class="card-actions" onclick="event.stopPropagation()">
-            <a class="btn-map" href="${buildMapUrl(c.booths[0])}" onclick="goMapBooth('${c.booths[0]}', event)">📍 ${en ? 'Directions' : 'Chỉ đường'}</a>
+            <a class="btn-map" href="${buildMapUrl(c.booths[0])}" onclick="goMapBooth('${c.booths[0]}', event)">📍 ${en ? 'Route' : 'Chỉ đường'} ${c.booths[0]}</a>
             <button class="btn-sm saved" onclick="toggleSave('${c.id}')">✕</button>
           </div>
         </div>`;
@@ -944,6 +949,7 @@ function renderMain() {
 
 function jumpFilter(key, val) {
   state.cat = ''; state.sec = ''; state.scale = ''; state.zone = ''; state.country = ''; state.quick = null;
+  state.q = ''; qInput.value = ''; document.getElementById('q-clear').style.display = 'none'; acMenu.classList.remove('open');
   state[key] = val;
   state.tab = 'cards';
   ['cards','table','itin','stats'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === 'cards'));
@@ -974,10 +980,15 @@ function toggleVisited(id) {
   safeSet('vde2026_dir_visited', state.visited);
   renderMain();
 }
-function saveNote(id, val) {
+function saveNote(id, val, silent = false) {
   state.notes[id] = val;
   safeSet('vde2026_dir_notes', state.notes);
-  showToast(isEn() ? 'Note saved' : 'Đã lưu ghi chú');
+  if (!silent) showToast(isEn() ? 'Note saved' : 'Đã lưu ghi chú');
+}
+function onNoteInput(id, val) {
+  state.notes[id] = val;
+  clearTimeout(window._noteTimer);
+  window._noteTimer = setTimeout(() => safeSet('vde2026_dir_notes', state.notes), 260);
 }
 function toggleCompare(id) {
   if (state.compare.includes(id)) state.compare = state.compare.filter(x => x !== id);
@@ -1015,7 +1026,7 @@ function openDetail(id) {
       💡 ${en ? c.evalEn : c.evalVi}
     </div>
     <div class="f-group">
-      <div class="f-label">${en ? 'Direct Map Links (from ' + state.origin + ')' : 'Chỉ đường thẳng tới từng gian trên Bản đồ'}</div>
+      <div class="f-label">${en ? 'Direct Map Links (from Info ' + state.origin.slice(-1) + ')' : 'Chỉ đường thẳng tới từng gian trên Bản đồ'}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         ${c.booths.map(b => `<a class="btn-map" style="flex:0 0 auto;padding:0 14px;" href="${buildMapUrl(b)}" onclick="goMapBooth('${b}', event)">📍 ${b}</a>`).join('')}
       </div>
@@ -1030,7 +1041,7 @@ function openDetail(id) {
     </div>
     <div class="f-group">
       <div class="f-label">${en ? 'Personal Note' : 'Ghi chú cá nhân'}</div>
-      <input class="note-input" value="${note}" placeholder="${en ? 'Add note...' : 'Nhập ghi chú nhanh...'}" onchange="saveNote('${c.id}', this.value)" />
+      <input class="note-input" value="${note}" placeholder="${en ? 'Add note...' : 'Nhập ghi chú nhanh...'}" oninput="onNoteInput('${c.id}', this.value)" onchange="saveNote('${c.id}', this.value)" />
     </div>
     <div style="display:flex;gap:8px;margin-top:12px;">
       <button class="btn-sm ${isSav ? 'saved' : ''}" style="flex:1;" onclick="toggleSave('${c.id}')">${isSav ? (en ? '★ Saved' : '★ Đã lưu lộ trình') : (en ? '☆ Save to Itinerary' : '☆ Lưu vào lộ trình')}</button>
@@ -1156,7 +1167,8 @@ function dismissInstall() { safeSet('vde2026_dir_inst_off', true); document.getE
 function onInstallAction() {
   if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; renderInstallBanner(); }
   else {
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(()=>{});
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).catch(()=>{});
+    else { const ta = document.createElement('textarea'); ta.value = location.href; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(_){} document.body.removeChild(ta); }
     showToast(isEn() ? 'Link copied!' : 'Đã chép đường dẫn!');
   }
 }
