@@ -1,14 +1,15 @@
 {
   "status": "PASS",
-  "version": "v8.5.0",
+  "version": "v8.6.0",
   "directory_entries": 227,
+  "total_exhibited_products": 455,
   "map_booths_total": 234,
   "booth_coverage_pct": 100.0,
-  "bugs_fixed_in_v85": [
-    "100% English translation cleanup across audienceEn, productsEn, evalEn, locEn (0 Vietnamese leaks)",
-    "setQuick() clears conflicting Filter Drawer category for security/hightech/services/exhibitors pills",
-    "Detail Modal displays extra highlightsVi/En when distinct from evalVi/En",
-    "Distinct visual badges for Standard (Tiêu chuẩn) & Facility (Tiện ích) scales in Light/Dark modes"
+  "features_added_in_v86": [
+    "Structured exhibited product catalog for all 227 entries (with bespoke highlights & specs for flagship/major defence primes)",
+    "Per-product toggle button (Highlights & Key Specifications) + Master Expand/Collapse All button",
+    "Full-text search across product names, highlights, and technical specifications (VI/EN)",
+    "Route card button updated to '📦 Sản phẩm' / '📦 Products' for 1-tap product specs from Map"
   ],
   "zero_external_cdn": true,
   "zero_404_risk": true
