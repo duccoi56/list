@@ -1,12 +1,13 @@
 {
-  "name": "Danh Bạ & Đánh Giá Doanh Nghiệp VDE 2026",
-  "short_name": "VDE 2026 Dir",
-  "description": "Tra cứu, đánh giá doanh nghiệp và chỉ đường nhanh tại Triển lãm Quốc phòng Quốc tế Việt Nam 2026.",
+  "name": "Vietnam Defence Expo 2026 — Bản Đồ & Danh Bạ",
+  "short_name": "VDE 2026",
+  "description": "Ứng dụng Bản đồ chỉ đường & Danh bạ đánh giá doanh nghiệp Triển lãm Quốc phòng Quốc tế Việt Nam 2026 — 100% Offline cho iPhone 13 Pro Max.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0b192c",
   "theme_color": "#0b192c",
+  "lang": "vi",
   "icons": [
     {
       "src": "./icons/icon-180.png",

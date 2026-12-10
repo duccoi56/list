@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "version": "v8.0.0",
+  "all_in_one_integrated": true,
+  "default_origin": "INFO3",
+  "directory_exhibitors": 65,
+  "map_booths_indoor": 223,
+  "map_booths_outdoor": 11,
+  "missing_booths_cross_check": 0,
+  "hardcoded_domain_404_risk": false,
+  "zero_external_cdn": true
+}

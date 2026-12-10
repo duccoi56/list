@@ -1,13 +1,26 @@
-# Danh Bạ & Đánh Giá Doanh Nghiệp — Vietnam Defence Expo 2026 (PWA cho iPhone 13 Pro Max)
+# Chỉ Đường Vietnam Defence Expo 2026 (PWA Offline — iPhone 13 Pro Max)
 
-## Cách triển khai lên GitHub Pages
-1. Giải nén thư mục `vietnam-defence-expo-2026-directory/`.
-2. Tạo thư mục con `directory/` trên repo `duccoi56.github.io` (hoặc tạo repo riêng) rồi tải toàn bộ file (`index.html`, `manifest.webmanifest`, `sw.js`, `icons/`) lên.
-3. Truy cập đường dẫn (ví dụ `https://duccoi56.github.io/directory/`) bằng **Safari** trên iPhone 13 Pro Max.
-4. Bấm nút **Chia sẻ (⍐)** ở thanh dưới cùng → chọn **Thêm vào Màn hình chính (Add to Home Screen)**.
+Gói ứng dụng web chỉ đường tương tác tại **Quầy Thông Tin 1** cho Triển lãm Quốc phòng Quốc tế Việt Nam 2026 (Sân bay Gia Lâm, Hà Nội), hoạt động **100% offline**, không phụ thuộc CDN ngoài.
 
-## Tính năng nổi bật
-- 100% hoạt động **Offline** sau lần mở đầu tiên (không dùng CDN ngoài).
-- Nối thẳng nút **📍 Chỉ đường** sang ứng dụng Bản đồ (`https://duccoi56.github.io/`), mặc định xuất phát từ **Quầy 3 (`INFO3`)**.
-- Song ngữ **VI / EN**, 3 chế độ giao diện (**Sáng / Tối / Tương phản cao ngoài trời**).
-- Lọc đa chiều, tìm kiếm không dấu + Autocomplete, Lộ trình tham quan có ghi chú, So sánh tối đa 3 công ty, Thống kê tương tác và Xuất CSV.
+## Cấu trúc gói
+- `index.html`: Toàn bộ giao diện, sơ đồ SVG đúng tỉ lệ gốc (Trong nhà `1600×520` & Ngoài trời `1600×860`), thuật toán State-Space Dijkstra ưu tiên ít rẽ nhất, tìm kiếm song ngữ Việt–Anh và bộ tạo mã QR nội bộ.
+- `manifest.webmanifest`: Cấu hình cài đặt PWA trên iOS / Android.
+- `sw.js`: Service Worker tự động lưu cache toàn bộ tài nguyên để chạy khi mất mạng hoặc bật Chế độ máy bay.
+- `icons/`: Bộ biểu tượng PNG (`180px`, `192px`, `512px`) cho Màn hình chính iPhone.
+- `test_report.json`: Báo cáo kết quả kiểm thử tự động toàn bộ tuyến đường, tìm kiếm và tiêu chuẩn iOS/Offline.
+
+## Hướng dẫn chạy thử & triển khai
+### Cách 1: Chạy nhanh trên máy tính / mạng LAN nội bộ tại Quầy Thông Tin 1
+```bash
+python3 -m http.server 8080
+```
+Mở Safari trên iPhone 13 Pro Max và truy cập `http://<IP-máy-tính>:8080`.
+
+### Cách 2: Triển khai HTTPS (Khuyến nghị để bật PWA Offline & Quét QR chia sẻ cho khách)
+Tải toàn bộ thư mục giải nén lên **GitHub Pages**, **Netlify Drop**, hoặc **Cloudflare Pages** (miễn phí, có sẵn HTTPS).
+
+### Cách 3: Cài đặt thành App trên iPhone 13 Pro Max
+1. Mở đường dẫn ứng dụng bằng **Safari**.
+2. Chạm biểu tượng **Chia sẻ (Share)** ở thanh dưới cùng.
+3. Chọn **Thêm vào Màn hình chính (Add to Home Screen)** → **Thêm**.
+4. Mở ứng dụng từ màn hình chính: ứng dụng tự lưu toàn bộ dữ liệu để dùng mượt kể cả khi mạng 4G/5G tại triển lãm bị nghẽn.
