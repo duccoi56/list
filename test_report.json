@@ -1,17 +1,18 @@
 {
   "status": "PASS",
-  "version": "v8.3.0",
-  "total_bugs_fixed": 16,
-  "fixed_floor_switch_stale_route": true,
-  "fixed_modal_stuck_on_route_jump": true,
-  "fixed_qr_long_url_v7_to_v9": true,
-  "fixed_search_xss_escaping": true,
-  "fixed_ios_note_autosave_oninput": true,
-  "fixed_rotated_map_route_framing": true,
-  "fixed_quick_pill_zone_conflict": true,
-  "fixed_stats_jump_clears_search": true,
-  "fixed_narrow_iphone_search_overflow": true,
-  "fixed_escape_key_all_modals": true,
+  "version": "v8.4.0",
+  "directory_entries": 227,
+  "map_booths_total": 234,
+  "booth_coverage_pct": 100.0,
+  "missing_booths": 0,
+  "enriched_fields": [
+    "evalVi/En",
+    "locVi/En",
+    "audienceVi/En",
+    "sectors",
+    "productsVi/En",
+    "members"
+  ],
   "zero_external_cdn": true,
   "zero_404_risk": true
 }
