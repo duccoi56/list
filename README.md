@@ -1,13 +1,18 @@
-# Vietnam Defence Expo 2026 — Bản Đồ & Danh Bạ Doanh Nghiệp (v8.8.0 All-in-One PWA)
+# Chạm — Cẩm nang Chăn gối & Gắn kết (iOS PWA Edition v3.2.0)
 
-Ứng dụng web hợp nhất **Bản đồ chỉ đường tương tác** + **Danh bạ & Đánh giá 100% toàn bộ 234 gian hàng & 227 hồ sơ doanh nghiệp/khu vực** cho Triển lãm Quốc phòng Quốc tế Việt Nam 2026 (Sân bay Gia Lâm, Hà Nội), tối ưu cho **iPhone 13 Pro Max** và hoạt động **100% Offline**.
+Gói triển khai chuẩn **GitHub Pages + iOS Home Screen (PWA)**, hỗ trợ hoạt động offline, nhạc nền phòng thu và **tự động làm mới cache** mỗi khi bạn đẩy bản cập nhật mới lên GitHub.
 
-## Điểm nổi bật
-- **Bản đồ chính xác 100% (Trong nhà & Ngoài trời, song ngữ VI/EN):** Dẫn đường theo thuật toán State-Space Dijkstra ưu tiên ít rẽ nhất, hỗ trợ **7 ngôn ngữ lễ tân** (VI, EN, RU, ZH, JA, KO, FR), đọc giọng nói (TTS), màn hình *Đưa khách xem* và mã QR nội bộ (hỗ trợ URL dài tới 232 byte).
-- **Mặc định Quầy 3 (`INFO3`)** với nút đổi nhanh Quầy 1–2–3 và nút **🔄 Lượt mới** 1 chạm.
-- **Danh bạ doanh nghiệp tích hợp 2 chiều:** Mở ngay từ nút **📋 Danh bạ** trên Bản đồ, lọc đa chiều (Khu vực, Phân loại, Lĩnh vực, Quy mô, Quốc gia), tìm kiếm không dấu + Autocomplete, Lộ trình tham quan có ghi chú tự lưu, So sánh 3 công ty, Thống kê tương tác và Xuất CSV.
-- **Không phụ thuộc CDN ngoài, không lỗi 404:** Chạy mượt trên mọi repo/thư mục con của GitHub Pages.
+## Cách đưa lên GitHub Pages (2 phút)
+1. Giải nén tệp `cham-ios-github-pwa.zip`.
+2. Tạo một repository mới trên GitHub (ví dụ: `cham-app`), tải toàn bộ các tệp bên trong lên nhánh `main` (`index.html`, `manifest.json`, `sw.js`, `.nojekyll`, thư mục `icons/`).
+3. Vào **Settings → Pages → Build and deployment → Source: Deploy from a branch**, chọn nhánh `main` và thư mục `/ (root)` → bấm **Save**.
+4. Đợi ~1 phút để GitHub tạo đường dẫn `https://<username>.github.io/<repo>/`.
 
-## Cài đặt lên Màn hình chính iPhone 13 Pro Max
-1. Giải nén và đẩy toàn bộ file trong `vietnam-defence-expo-2026-navigator/` lên GitHub Pages.
-2. Mở bằng **Safari** trên iPhone 13 Pro Max → bấm **Chia sẻ (⍐)** → **Thêm vào Màn hình chính**.
+## Cách cài lên Màn hình chính iPhone (như App thật)
+1. Mở đường dẫn GitHub Pages bằng **Safari** trên iPhone.
+2. Chạm nút **Chia sẻ (Share)** ở giữa cạnh dưới → chọn **Thêm vào Màn hình chính (Add to Home Screen)**.
+3. Biểu tượng **Chạm** chuẩn iOS sẽ xuất hiện trên màn hình chính và chạy toàn màn hình không thanh địa chỉ.
+
+## Cơ chế tự làm mới khi bạn cập nhật
+- `sw.js` dùng chiến lược **Network-First** cho `index.html`: mỗi lần mở lại ứng dụng khi có mạng, iPhone tự kiểm tra và nạp bản mới nhất từ GitHub Pages.
+- Khi bạn cập nhật lớn, chỉ cần tăng chuỗi `CACHE_VERSION` trong `sw.js` (ví dụ `cham-pwa-v3.2.1`) hoặc bấm **Cá nhân → Cài đặt → Làm mới** ngay trong ứng dụng.
