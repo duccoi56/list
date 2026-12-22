@@ -1,5 +1,5 @@
-/* Chạm PWA Service Worker — Auto Cache-Busting on Every GitHub Update */
-const CACHE_VERSION = 'cham-pwa-v3.2.0';
+/* Chạm PWA Service Worker v5.2.0 — Hardened Cache & Offline Fallback */
+const CACHE_VERSION = 'cham-pwa-v5.2.1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,45 +26,56 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Network-First for HTML navigation so GitHub Pages updates always appear immediately
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isNav) {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put('./index.html', copy)).catch(() => {});
+            event.waitUntil(caches.open(CACHE_VERSION).then((c) => c.put('./index.html', copy)).catch(() => {}));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() =>
+          caches.match('./index.html').then((hit) =>
+            hit || new Response('<!doctype html><meta charset="utf-8"><title>Chạm — Ngoại tuyến</title><body style="font-family:sans-serif;padding:24px;text-align:center"><h2>Đang ngoại tuyến</h2><p>Vui lòng kết nối mạng và mở lại ứng dụng Chạm.</p></body>', {
+              status: 503,
+              headers: { 'Content-Type': 'text/html; charset=utf-8' }
+            })
+          )
+        )
     );
     return;
   }
 
-  // Stale-While-Revalidate for icons, manifest, and CDN scripts
+  // Only cache same-origin or valid CORS 200 responses (never opaque status-0 responses that bloat iOS quota)
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
+      const net = fetch(req)
         .then((res) => {
-          if (res && (res.status === 200 || res.type === 'opaque')) {
+          if (res && res.status === 200 && (res.type === 'basic' || res.type === 'cors')) {
             const copy = res.clone();
             caches.open(CACHE_VERSION).then((c) => c.put(req, copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
+        .catch(() => cached || Response.error());
+      if (cached) {
+        event.waitUntil(net.catch(() => {}));
+        return cached;
+      }
+      return net;
     })
   );
 });
