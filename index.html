@@ -410,7 +410,7 @@
       <!-- Result Count -->
       <div class="flex items-center justify-between px-1">
         <h2 class="text-[19px] font-semibold tracking-tight">Cẩm nang nổi bật</h2>
-        <span id="guide-count" class="text-xs font-medium text-[#8E8E93]">34 bài viết</span>
+        <span id="guide-count" class="text-xs font-medium text-[#8E8E93]">40 bài viết</span>
       </div>
 
       <!-- Guide Cards Grid -->
@@ -447,7 +447,7 @@
 
         <div class="ios-card rounded-[24px] p-5 space-y-4">
           <!-- Program Selector -->
-          <div class="p-1 rounded-[12px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-3 gap-1">
+          <div class="p-1 rounded-[12px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-1">
             <button type="button" data-challenge-prog="couple7" class="challenge-prog-btn h-9 rounded-[9px] text-xs font-semibold bg-white dark:bg-[#2C2C30] text-[#1D1D1F] dark:text-white shadow-sm transition-all">
               7 ngày hâm nóng
             </button>
@@ -456,6 +456,9 @@
             </button>
             <button type="button" data-challenge-prog="sensate4" class="challenge-prog-btn h-9 rounded-[9px] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] transition-all">
               Sensate Focus
+            </button>
+            <button type="button" data-challenge-prog="burnout14" class="challenge-prog-btn h-9 rounded-[9px] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] transition-all">
+              14 ngày gỡ kiệt sức
             </button>
           </div>
 
@@ -481,6 +484,7 @@
       <nav aria-label="Điều hướng nhanh Gỡ rối & Y khoa" class="jump-pill-bar rounded-full p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button type="button" data-jump-target="sec-ts-cases" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-semibold bg-[#A63A4E] text-white">9 Tình huống</button>
         <button type="button" data-jump-target="sec-ts-lube" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Chất bôi trơn</button>
+        <button type="button" data-jump-target="sec-ts-meds" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Thuốc &amp; Tránh thai</button>
         <button type="button" data-jump-target="sec-ts-selfcheck" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Sàng lọc nhanh</button>
         <button type="button" data-jump-target="sec-ts-glossary" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Từ điển A–Z</button>
       </nav>
@@ -521,6 +525,89 @@
           </div>
           <div id="lube-detail" class="rounded-[18px] p-4 bg-[#FAF5F6] dark:bg-[#241820] border border-black/[0.05] dark:border-white/[0.06] space-y-3">
             <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- V6.0 Đợt 1 (Phương án A): Bộ tra cứu Thuốc, Bệnh lý nền & 6 Biện pháp Tránh thai -->
+      <div id="sec-ts-meds" class="pt-3 space-y-3 scroll-mt-28">
+        <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
+                <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i>
+                Y khoa Lâm sàng · WHO / ACOG / ISSM
+              </span>
+              <h3 class="text-base sm:text-lg font-semibold mt-0.5">Thuốc, Bệnh lý nền &amp; Tránh thai</h3>
+              <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1 leading-relaxed">
+                Tra cứu nhanh các yếu tố y khoa thầm lặng ảnh hưởng đến ham muốn, độ ẩm hoặc khả năng cương, và so sánh 6 biện pháp tránh thai phổ biến tại Việt Nam.
+              </p>
+            </div>
+            <span id="med-hub-flag-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/20 text-[#A63A4E] dark:text-[#E07A8E] shrink-0">
+              0 mục đánh dấu
+            </span>
+          </div>
+
+          <div class="rounded-[15px] p-3.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-xs text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed flex items-start gap-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-[#B87D32] dark:text-[#E8B874] shrink-0 mt-0.5"></i>
+            <span>
+              <strong>Lưu ý an toàn y khoa:</strong> Tuyệt đối <strong>không tự ý ngưng hoặc giảm liều thuốc kê đơn</strong>. Bạn có thể đánh dấu mục liên quan để ứng dụng tự đưa vào <em>Bản Tóm tắt Đi khám</em> ở tab Cá nhân khi trao đổi cùng bác sĩ.
+            </span>
+          </div>
+
+          <!-- 2-Way Segmented Switch -->
+          <div class="p-1 rounded-[12px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-2 gap-1">
+            <button type="button" data-med-hub-mode="meds" class="med-hub-mode-btn h-9 rounded-[9px] text-xs font-semibold bg-white dark:bg-[#2C2C30] text-[#1D1D1F] dark:text-white shadow-sm transition-all">
+              Thuốc &amp; Bệnh lý nền (6)
+            </button>
+            <button type="button" data-med-hub-mode="contra" class="med-hub-mode-btn h-9 rounded-[9px] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] transition-all">
+              6 Biện pháp Tránh thai
+            </button>
+          </div>
+
+          <div id="med-hub-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- V6.0 Đợt 3: Tự kiểm tra 5 dấu hiệu Nội tiết Tuổi 40–55+ -->
+      <div id="sec-ts-midlife" class="pt-3 space-y-3 scroll-mt-28">
+        <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Tuổi 40–55+ · Tiền mãn kinh &amp; Mãn dục nam
+              </span>
+              <h3 class="text-base sm:text-lg font-semibold mt-0.5">Tự kiểm tra 5 dấu hiệu Nội tiết</h3>
+              <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1 leading-relaxed">
+                Đánh dấu các biểu hiện bạn đang gặp trong 2–3 tháng gần đây để nhận gợi ý bài đọc chuyên sâu và tự động ghép vào <strong>Bản Tóm tắt Đi khám</strong>.
+              </p>
+            </div>
+            <span id="midlife-count-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/20 text-[#A63A4E] dark:text-[#E07A8E] shrink-0">
+              0/5 dấu hiệu
+            </span>
+          </div>
+
+          <div id="midlife-checklist" class="space-y-2">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="midlife-result-box" class="rounded-[16px] p-3.5 bg-[#FDF5F6] dark:bg-[#2A1D21] border border-[#A63A4E]/20 text-xs text-[#5A4A4F] dark:text-[#D5C6CA] leading-relaxed">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" data-open-midlife-guide="w_mid1" class="h-8 px-3 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-xs font-medium text-[#1D1D1F] dark:text-[#F5ECEF] hover:bg-black/[0.09] transition-colors">
+              Đọc: Tiền mãn kinh &amp; GSM
+            </button>
+            <button type="button" data-open-midlife-guide="m_mid1" class="h-8 px-3 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-xs font-medium text-[#1D1D1F] dark:text-[#F5ECEF] hover:bg-black/[0.09] transition-colors">
+              Đọc: Mãn dục nam (LOH)
+            </button>
+            <button type="button" data-open-midlife-guide="c_mid1" class="h-8 px-3 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-xs font-medium text-[#1D1D1F] dark:text-[#F5ECEF] hover:bg-black/[0.09] transition-colors">
+              Đọc: Viết lại luật chơi 40–50+
+            </button>
           </div>
         </div>
       </div>
@@ -1346,6 +1433,48 @@
         </div>
       </div>
 
+      <!-- V6.0 Đợt 4: Cẩm nang Công cụ hỗ trợ & Chất liệu chuẩn Y khoa -->
+      <div id="sec-fc-tools" class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4 scroll-mt-28">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              Công cụ hỗ trợ chuẩn Y khoa
+            </span>
+            <h2 class="text-lg font-semibold mt-0.5">Chất liệu an toàn, Vệ sinh &amp; Mở lời</h2>
+            <p class="text-xs text-[#6E6E73] dark:text-[#B8A6AF] mt-1 leading-relaxed">
+              Công cụ hỗ trợ là "đồng đội" giúp giảm áp lực và tăng cảm giác cho cả hai — quan trọng nhất là chọn đúng chất liệu không xốp và đúng loại gel bôi trơn.
+            </p>
+          </div>
+          <span id="tool-ready-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/20 text-[#A63A4E] dark:text-[#E07A8E] shrink-0">
+            0/4 sẵn sàng
+          </span>
+        </div>
+
+        <div class="rounded-[15px] p-3.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-xs text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed flex items-start gap-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-[#B87D32] dark:text-[#E8B874] shrink-0 mt-0.5"></i>
+          <span>
+            <strong>Nguyên tắc an toàn y khoa:</strong> Luôn chọn chất liệu <strong>không xốp</strong> (Silicone y khoa, ABS, thủy tinh, thép 316L). Không dùng gel gốc Silicone trên công cụ Silicone, và ngừng dùng ngay nếu thấy rát, ngứa hoặc bề mặt bị nứt xước.
+          </span>
+        </div>
+
+        <div id="tool-guide-tabs" class="p-1 rounded-[12px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-3 gap-1" role="tablist" aria-label="Cẩm nang công cụ hỗ trợ">
+          <button type="button" data-tool-tab="materials" class="tool-tab-btn py-2 px-2 rounded-[9px] text-xs font-semibold bg-white dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm transition-all">
+            Chất liệu &amp; Gel
+          </button>
+          <button type="button" data-tool-tab="hygiene" class="tool-tab-btn py-2 px-2 rounded-[9px] text-xs font-medium text-[#6E6E73] dark:text-[#B8A6AF] transition-all">
+            Vệ sinh 3 bước
+          </button>
+          <button type="button" data-tool-tab="scripts" class="tool-tab-btn py-2 px-2 rounded-[9px] text-xs font-medium text-[#6E6E73] dark:text-[#B8A6AF] transition-all">
+            3 câu mở lời
+          </button>
+        </div>
+
+        <div id="tool-guide-content" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
       <!-- Safety & Consent Accordions -->
       <div id="sec-fc-safety" class="space-y-2.5 scroll-mt-28">
         <h2 class="text-[17px] font-semibold px-1">Nguyên tắc an toàn &amp; tôn trọng</h2>
@@ -1647,6 +1776,41 @@
         </div>
       </div>
 
+      
+      <!-- V6.0 Đợt 2: 12 Kịch bản Hẹn hò & Chuyển nhịp (15p / 45p / 2h) -->
+      <div id="sec-date-deck" class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
+              <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+              Hẹn hò &amp; Chuyển nhịp · 12 kịch bản
+            </span>
+            <h2 class="text-lg font-semibold mt-0.5">Rời khỏi nhịp việc nhà – công việc</h2>
+            <p class="text-xs text-[#6E6E73] dark:text-[#B8A6AF] mt-1 leading-relaxed">
+              Chọn khung thời gian bạn thực sự có hôm nay để gỡ "phanh" căng thẳng và chuyển dần sang nhịp gần gũi — không áp lực phải đi đến đích.
+            </p>
+          </div>
+          <span id="date-deck-done-badge" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#A63A4E]/10 text-[#A63A4E] dark:text-[#E07A8E]">0/12 đã thử</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="date-deck-filters" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Lọc thời lượng hẹn hò">
+            <button type="button" data-date-filter="all" class="date-filter-btn h-8 px-3 rounded-full text-xs font-semibold bg-[#A63A4E] text-white transition-all">Tất cả (12)</button>
+            <button type="button" data-date-filter="15" class="date-filter-btn h-8 px-3 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#C8BAC0] transition-all">15 phút</button>
+            <button type="button" data-date-filter="45" class="date-filter-btn h-8 px-3 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#C8BAC0] transition-all">45 phút</button>
+            <button type="button" data-date-filter="120" class="date-filter-btn h-8 px-3 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#C8BAC0] transition-all">2 tiếng</button>
+          </div>
+          <button id="date-deck-random-btn" type="button" class="h-8 px-3 rounded-full bg-[#FBF2F4] dark:bg-[#2F1D24] border border-[#A63A4E]/25 text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            Rút ngẫu nhiên
+          </button>
+        </div>
+
+        <div id="date-deck-list" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
       </div><!-- end interact:session_deck -->
 
       <div data-subpanel="interact:ymn" class="hidden space-y-5">
@@ -1696,6 +1860,54 @@
             <button id="ymn-match-code-btn" type="button"
               class="shrink-0 h-9 px-3.5 rounded-full bg-[#A63A4E] hover:bg-[#8E2E40] text-white text-xs font-semibold transition-colors">
               So khớp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- V6.0 Đợt 2: Thực đơn Gần gũi 3 Mức (Intimacy Menu) -->
+      <div id="sec-intimacy-menu" class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
+            <i data-lucide="battery-charging" class="w-3.5 h-3.5"></i>
+            Gỡ chênh lệch năng lượng
+          </span>
+          <h2 class="text-lg font-semibold mt-0.5">Thực đơn Gần gũi 3 Mức</h2>
+          <p class="text-xs text-[#6E6E73] dark:text-[#B8A6AF] mt-1 leading-relaxed">
+            Khi một người mệt còn người kia muốn gần nhau, hãy chọn đúng mức "pin" hôm nay để vẫn giữ hơi ấm mà không ai thấy áp lực.
+          </p>
+        </div>
+
+        <div id="menu-level-tabs" class="p-1 rounded-[14px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-3 gap-1" role="tablist" aria-label="Chọn mức năng lượng">
+          <button type="button" data-menu-level="low" class="menu-level-btn py-2 px-2 rounded-[10px] text-xs font-semibold bg-white dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm transition-all">
+            Pin yếu
+          </button>
+          <button type="button" data-menu-level="mid" class="menu-level-btn py-2 px-2 rounded-[10px] text-xs font-medium text-[#6E6E73] dark:text-[#B8A6AF] transition-all">
+            Pin vừa
+          </button>
+          <button type="button" data-menu-level="high" class="menu-level-btn py-2 px-2 rounded-[10px] text-xs font-medium text-[#6E6E73] dark:text-[#B8A6AF] transition-all">
+            Pin đầy
+          </button>
+        </div>
+
+        <div id="menu-level-banner" class="rounded-[16px] p-3.5 bg-[#FDF5F6] dark:bg-[#2A1D21] border border-[#A63A4E]/20 text-xs text-[#6E6E73] dark:text-[#D5C6CA] leading-relaxed">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="menu-items-list" class="space-y-2">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+          <span id="menu-selected-count" class="text-xs text-[#6E6E73] dark:text-[#B8A6AF]">Chưa chọn gợi ý nào cho tối nay</span>
+          <div class="flex items-center gap-2">
+            <button id="menu-clear-btn" type="button" class="h-9 px-3 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-xs font-medium text-[#6E6E73] dark:text-[#D5C6CA] hover:bg-black/[0.09] transition-colors">
+              Bỏ chọn
+            </button>
+            <button id="menu-copy-invite-btn" type="button" class="h-9 px-3.5 rounded-full bg-[#A63A4E] hover:bg-[#8E2E40] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Sao chép lời mời
             </button>
           </div>
         </div>
@@ -1806,7 +2018,7 @@
         <div class="flex items-center justify-between mb-3">
           <div>
             <p class="text-xs font-medium text-[#6E6E73] dark:text-[#98989F]">Tiến độ cẩm nang</p>
-            <p id="saved-stats-title" class="text-xl font-bold mt-0.5">0 / 34 bài đã đọc</p>
+            <p id="saved-stats-title" class="text-xl font-bold mt-0.5">0 / 40 bài đã đọc</p>
           </div>
           <div class="w-11 h-11 rounded-2xl bg-[#F7E7EA] dark:bg-[#A63A4E]/20 flex items-center justify-center">
             <i data-lucide="award" class="w-5 h-5 text-[#A63A4E] dark:text-[#E07A8E]"></i>
@@ -2095,7 +2307,7 @@
               </div>
               <div>
                 <p class="text-[15px] font-medium">Phiên bản &amp; Làm mới bộ nhớ đệm</p>
-                <p id="pwa-version-label" class="text-xs text-[#8E8E93]">Chạm v5.3.0 · 28 tư thế</p>
+                <p id="pwa-version-label" class="text-xs text-[#8E8E93]">Chạm v6.0.5 · 28 tư thế</p>
               </div>
             </div>
             <button id="force-refresh-pwa-btn" type="button" class="shrink-0 text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] px-3 py-1.5 rounded-full bg-[#A63A4E]/10 hover:bg-[#A63A4E]/15 transition-colors">
@@ -2510,7 +2722,13 @@
       c13: './assets/img/path_longterm.webp',
       m8: './assets/img/g_m6.webp',
       c14: './assets/img/g_c4.webp',
-      c15: './assets/img/ts_banner.webp'
+      c15: './assets/img/ts_banner.webp',
+      w_mid1: './assets/img/wellness.webp',
+      w_mid2: './assets/img/path_longterm.webp',
+      m_mid1: './assets/img/g_m6.webp',
+      m_mid2: './assets/img/technique.webp',
+      c_mid1: './assets/img/communication.webp',
+      c_mid2: './assets/img/aftercare.webp'
     };
 
     const BODYMAP_IMAGES = {
@@ -3203,7 +3421,13 @@
       {"id": "c13", "audience": "couples", "category": "mindset", "title": "Trí tuệ Cảm xúc & Giữ độ Mới mẻ (Erotic Intelligence)", "summary": "Nghịch lý lớn nhất của hôn nhân dài lâu: tình yêu cần sự gần gũi an toàn, còn khao khát lại cần một chút khoảng thở và tò mò.", "readTime": "5 phút đọc", "icon": "flame", "steps": [{"title": "Hiểu nghịch lý 'An toàn vs. Mới mẻ' (Esther Perel)", "desc": "Khi hai vợ chồng trở thành 'đồng đội chia việc nhà và nuôi con' 24/7, sự gắn bó rất bền nhưng ranh giới cá nhân mờ đi — khiến ngọn lửa tò mò tự nhiên dịu xuống. Khao khát cần không gian để ngắm nhìn bạn đời như một cá thể độc lập đầy sức sống."}, {"title": "Ngắm nhìn bạn đời trong 'yếu tố tỏa sáng' của họ", "desc": "Nhiều cặp đôi thấy rung động trở lại khi nhìn thấy bạn đời say mê làm điều họ giỏi (chơi thể thao, trò chuyện sôi nổi với bạn bè, chăm chút sở thích riêng) — lúc họ tự tin và rạng rỡ nhất."}, {"title": "Nuôi dưỡng 'sự mong đợi' trước khi bước vào phòng ngủ", "desc": "Khúc dạo đầu thực sự bắt đầu từ ánh nhìn buổi sáng, một tin nhắn ngắn buổi trưa hay sự chỉnh chu nhỏ trước buổi hẹn tối — tạo độ căng lãng mạn dịu dàng thay vì chờ tới 11 giờ đêm kiệt sức."}, {"title": "Tách bạch vai trò 'Bố Mẹ / Quản lý gia đình' và 'Người tình'", "desc": "Quy ước nhỏ: trong buổi Đêm hẹn hò 30 phút hoặc tối cuối tuần, tạm gác hoàn toàn chuyện hóa đơn, học hành của con và việc nhà sang sáng hôm sau."}], "dos": ["Khuyến khích nhau duy trì ít nhất một sở thích cá nhân riêng ngoài gia đình", "Giữ những cuộc trò chuyện tò mò về ước mơ, suy nghĩ mới của bạn đời như thuở mới quen", "Thỉnh thoảng thay đổi bối cảnh nhỏ (một buổi chiều ở nhà vắng, một đêm đổi không gian)"], "donts": ["Nghĩ rằng khoảng cách tự nhiên là dấu hiệu lạnh nhạt (khoảng thở lành mạnh giúp khao khát thở được)", "Chỉ nói chuyện với nhau xoay quanh lịch học của con và hóa đơn chi tiêu", "Mất dần sự chăm chút tối thiểu cho bản thân khi ở nhà"], "proTip": "Lửa cần oxy — đôi khi chỉ cần nhìn bạn đời bằng ánh mắt tò mò như thể bạn chưa biết hết mọi điều về họ, cảm hứng đã tự quay trở lại."},
       {"id": "m8", "audience": "men", "category": "mindset", "title": "Phục hồi Cảm giác Tự nhiên trước Nội dung Số (Phác đồ 4 tuần)", "summary": "Khi thói quen xem nội dung kích thích mạnh làm giảm nhạy cảm với xúc giác đời thực — lộ trình 4 tuần khoa học giúp tái lập độ nhạy.", "readTime": "5 phút đọc", "icon": "refresh-ccw", "steps": [{"title": "Hiểu cơ chế 'Trơ Dopamine & Lực nắm quá mạnh'", "desc": "Nội dung số cung cấp sự mới lạ liên tục (siêu kích thích) kết hợp thói quen kích thích nhanh, lực mạnh khiến não bộ và đầu dây thần kinh quen với ngưỡng cao bất thường — từ đó khó phản hồi trước nhịp chạm êm dịu tự nhiên của bạn đời."}, {"title": "Tuần 1–2: Ngắt kích thích số & nhận diện 'Cò kích hoạt' (Triggers)", "desc": "Đa số người tìm đến nội dung số không phải vì nhu cầu sinh lý mà vì stress, cô đơn, chán nản hoặc mất ngủ. Hãy thay thế bằng đi bộ nhanh, tắm nước mát hoặc để điện thoại sạc ngoài phòng ngủ."}, {"title": "Tuần 3: Tái huấn luyện xúc giác bằng nhịp chậm", "desc": "Tập trung hoàn toàn vào cảm giác làn da thật, hơi thở ấm, mùi hương và giao tiếp ánh mắt cùng bạn đời. Dùng thêm chất bôi trơn mượt để tái làm quen với áp lực dịu nhẹ tự nhiên."}, {"title": "Tuần 4: Kết nối lại khoái cảm với cảm xúc thật", "desc": "Thực hành 2 buổi Đêm hẹn hò 30 phút không áp lực hiệu suất. Khi thụ thể Dopamine cân bằng trở lại (thường rõ rệt sau 3–6 tuần), phản ứng sinh lý tự nhiên phục hồi rất mạnh mẽ."}], "dos": ["Sạc điện thoại ở bàn làm việc ngoài phòng ngủ vào ban đêm", "Ghi nhận lại những lúc stress/mất ngủ khiến bạn muốn tìm đến màn hình để xử lý gốc rễ", "Chia sẻ trung thực, không tự dằn vặt nếu bạn đời sẵn sàng đồng hành hỗ trợ"], "donts": ["Tự đổ lỗi gay gắt hoặc rơi vào cảm giác xấu hổ (xấu hổ lại làm tăng stress và tái phát thói quen)", "Kiểm tra độ cương liên tục mỗi ngày trong tuần đầu (gây lo âu hiệu suất)", "Cố dùng chất kích thích trôi nổi thay vì cho hệ thần kinh thời gian hồi phục tự nhiên"], "proTip": "Hệ thần kinh có tính khả biến (neuroplasticity) tuyệt vời — chỉ cần 4 tuần kiên trì giảm kích thích màn hình, cơ thể sẽ nhạy bén trở lại với hơi ấm đời thực."},
       {"id": "c14", "audience": "couples", "category": "communication", "title": "Không gian Riêng tư trong Gia đình Việt Nhiều Thế hệ", "summary": "Giải pháp tâm lý và thực tế cho các cặp vợ chồng sống chung với bố mẹ hoặc ngủ cùng con nhỏ để gỡ bỏ nút Phanh 'sợ bị nghe thấy'.", "readTime": "4 phút đọc", "icon": "door-closed", "steps": [{"title": "Gọi tên nút Phanh 'Cảnh giác âm thanh'", "desc": "Khi một nửa tâm trí luôn lắng nghe tiếng bước chân ngoài hành lang hoặc tiếng con trở mình, hệ thần kinh giao cảm giữ cơ thể ở trạng thái cảnh giác — trực tiếp chặn đứng hưng phấn và cực khoái."}, {"title": "Tạo 'Tấm rèm âm thanh' (Acoustic Masking) tinh tế", "desc": "Bật nhạc nền Piano Ánh Nến kết hợp trộn lớp tiếng Mưa Đêm ở mức 45–55%, hoặc bật quạt/máy lọc không khí tạo tiếng ồn trắng tự nhiên. Kiểm tra chốt cửa êm và thêm miếng đệm cao su nhỏ ở đầu giường để giảm tiếng cọt kẹt."}, {"title": "Tận dụng 'Khung giờ Vàng' ngoài đêm muộn", "desc": "Đừng tự trói buộc vào khung 11–12 giờ đêm khi cả nhà yên ắng nhất và hai bạn mệt nhất. Sáng cuối tuần, buổi trưa ngày nghỉ khi con đi học/về ngoại, hoặc một buổi hẹn trưa đổi không gian mang lại cảm giác tự do hơn rất nhiều."}, {"title": "Xây dựng ranh giới gõ cửa văn minh trong gia đình", "desc": "Thống nhất nhẹ nhàng thói quen gõ cửa trước khi vào phòng ngủ — đây là nếp sống tôn trọng cơ bản giúp cả hai vợ chồng cảm thấy thực sự có lãnh thổ riêng."}], "dos": ["Bật sẵn lớp tiếng Mưa Đêm + nhạc nhẹ trong ứng dụng Chạm làm rèm âm thanh tự nhiên", "Tập cho con nhỏ ngủ giường riêng/phòng riêng theo từng giai đoạn phù hợp", "Sắp xếp 1 buổi 'hẹn hò đổi gió' mỗi tháng nếu điều kiện ở nhà quá chật hẹp"], "donts": ["Vội vàng 'làm cho thật nhanh trong im lặng căng thẳng' vì sẽ làm mất hết cảm xúc kết nối", "Cáu gắt với bạn đời chỉ vì sự bất tiện khách quan của không gian sống", "Bỏ quên luôn những cử chỉ âu yếm kín đáo ban ngày khi có người nhà xung quanh"], "proTip": "Sự riêng tư không chỉ là bốn bức tường — đó là cảm giác an tâm rằng trong 30 phút này, hai bạn có toàn quyền thuộc về nhau mà không bị gián đoạn."},
-      {"id": "c15", "audience": "couples", "category": "communication", "title": "Hàn gắn Thân mật sau Rạn nứt & Tổn thương Niềm tin", "summary": "Lộ trình 4 giai đoạn chữa lành cảm xúc và ranh giới cơ thể một cách tôn trọng sau tranh cãi lớn hoặc tổn thương niềm tin.", "readTime": "5 phút đọc", "icon": "heart-crack", "steps": [{"title": "Giai đoạn 1: Công nhận tổn thương — Không dùng tình dục để 'lấp liếm'", "desc": "Cơ thể chỉ có thể mở lòng khi tâm trí cảm thấy an toàn. Việc ép gần gũi khi nỗi đau cảm xúc chưa được lắng nghe sẽ khiến người tổn thương cảm thấy bị bỏ rơi sâu hơn."}, {"title": "Giai đoạn 2: Thiết lập lại ranh giới & quyền kiểm soát nhịp độ", "desc": "Người bị tổn thương cần được trao quyền quyết định tốc độ tiến lại gần (từ nắm tay → ôm → hôn → gần gũi) và quyền nói 'dừng lại' bất cứ lúc nào mà không bị trách móc hay giận dỗi."}, {"title": "Giai đoạn 3: Trò chuyện chữa lành có cấu trúc", "desc": "Dành 20 phút mỗi tuần chia sẻ cảm xúc theo quy tắc: một người nói bằng 'Em/Anh cảm thấy…', người kia chỉ lắng nghe và nhắc lại ý hiểu mà không ngắt lời hay biện minh."}, {"title": "Giai đoạn 4: Tái xây dựng chạm an toàn bằng Sensate Focus", "desc": "Khi niềm tin bắt đầu ấm lại, bắt đầu từ các buổi chạm không áp lực (massage tay, vai) để cơ thể dần tách biệt quá khứ tổn thương khỏi hiện tại an toàn. Cân nhắc đồng hành cùng chuyên gia tâm lý cặp đôi nếu vết thương sâu."}], "dos": ["Kiên nhẫn ghi nhận rằng chữa lành niềm tin đi theo đường xoắn ốc, có ngày tốt và ngày chùng xuống", "Giữ lời hứa từ những việc nhỏ hằng ngày để chứng minh sự nhất quán bằng hành động", "Tìm đến chuyên gia tham vấn hôn nhân – gia đình khi hai người tự nói chuyện dễ rơi vào bế tắc"], "donts": ["Nói câu 'Chuyện qua rồi sao cứ nhắc mãi' khi vết thương cảm xúc vẫn đang cần được xoa dịu", "Dùng việc từ chối hoặc đòi hỏi gần gũi như một công cụ trừng phạt hay mặc cả", "Vội vàng kết luận hai người không thể hàn gắn chỉ vì những tuần đầu còn gượng gạo"], "proTip": "An toàn cảm xúc là mặt đất, còn sự thân mật là ngôi nhà — khi mặt đất được gia cố vững vàng bằng sự chân thành và kiên nhẫn, ngôi nhà mới có thể ấm áp trở lại."}
+      {"id": "c15", "audience": "couples", "category": "communication", "title": "Hàn gắn Thân mật sau Rạn nứt & Tổn thương Niềm tin", "summary": "Lộ trình 4 giai đoạn chữa lành cảm xúc và ranh giới cơ thể một cách tôn trọng sau tranh cãi lớn hoặc tổn thương niềm tin.", "readTime": "5 phút đọc", "icon": "heart-crack", "steps": [{"title": "Giai đoạn 1: Công nhận tổn thương — Không dùng tình dục để 'lấp liếm'", "desc": "Cơ thể chỉ có thể mở lòng khi tâm trí cảm thấy an toàn. Việc ép gần gũi khi nỗi đau cảm xúc chưa được lắng nghe sẽ khiến người tổn thương cảm thấy bị bỏ rơi sâu hơn."}, {"title": "Giai đoạn 2: Thiết lập lại ranh giới & quyền kiểm soát nhịp độ", "desc": "Người bị tổn thương cần được trao quyền quyết định tốc độ tiến lại gần (từ nắm tay → ôm → hôn → gần gũi) và quyền nói 'dừng lại' bất cứ lúc nào mà không bị trách móc hay giận dỗi."}, {"title": "Giai đoạn 3: Trò chuyện chữa lành có cấu trúc", "desc": "Dành 20 phút mỗi tuần chia sẻ cảm xúc theo quy tắc: một người nói bằng 'Em/Anh cảm thấy…', người kia chỉ lắng nghe và nhắc lại ý hiểu mà không ngắt lời hay biện minh."}, {"title": "Giai đoạn 4: Tái xây dựng chạm an toàn bằng Sensate Focus", "desc": "Khi niềm tin bắt đầu ấm lại, bắt đầu từ các buổi chạm không áp lực (massage tay, vai) để cơ thể dần tách biệt quá khứ tổn thương khỏi hiện tại an toàn. Cân nhắc đồng hành cùng chuyên gia tâm lý cặp đôi nếu vết thương sâu."}], "dos": ["Kiên nhẫn ghi nhận rằng chữa lành niềm tin đi theo đường xoắn ốc, có ngày tốt và ngày chùng xuống", "Giữ lời hứa từ những việc nhỏ hằng ngày để chứng minh sự nhất quán bằng hành động", "Tìm đến chuyên gia tham vấn hôn nhân – gia đình khi hai người tự nói chuyện dễ rơi vào bế tắc"], "donts": ["Nói câu 'Chuyện qua rồi sao cứ nhắc mãi' khi vết thương cảm xúc vẫn đang cần được xoa dịu", "Dùng việc từ chối hoặc đòi hỏi gần gũi như một công cụ trừng phạt hay mặc cả", "Vội vàng kết luận hai người không thể hàn gắn chỉ vì những tuần đầu còn gượng gạo"], "proTip": "An toàn cảm xúc là mặt đất, còn sự thân mật là ngôi nhà — khi mặt đất được gia cố vững vàng bằng sự chân thành và kiên nhẫn, ngôi nhà mới có thể ấm áp trở lại."},
+      {"id": "w_mid1", "audience": "women", "category": "wellness", "title": "Tiền mãn kinh & Khô rát GSM: Vì sao đến sớm từ tuổi 40?", "summary": "Hiểu đúng Hội chứng Niệu – Sinh dục thời kỳ mãn kinh (GSM) khi Estrogen dao động sớm, phân biệt gel dưỡng ẩm hằng ngày với gel bôi trơn lúc gần gũi.", "readTime": "5 phút đọc", "icon": "droplets", "steps": [{"title": "1. Nhận diện sớm Hội chứng GSM (không đợi đến khi hết kinh)", "desc": "Estrogen có thể dao động từ 4–8 năm trước kỳ kinh cuối (thường từ 40–45 tuổi). Niêm mạc âm đạo mỏng dần, pH tăng lên làm dễ khô rát, châm chích hoặc tiểu buốt nhẹ sau quan hệ — đây là thay đổi sinh học, không phải do bạn hết cảm xúc."}, {"title": "2. Phân biệt Gel dưỡng ẩm định kỳ và Gel bôi trơn lúc yêu", "desc": "Gel dưỡng ẩm âm đạo không nội tiết (chứa Hyaluronic Acid hoặc Polycarbophil) dùng 2–3 lần/tuần giúp cấp ẩm cho mô niêm mạc bền vững. Gel bôi trơn gốc nước hoặc silicone chuẩn pH dùng trực tiếp lúc gần gũi để giảm ma sát tức thì."}, {"title": "3. Lựa chọn Estrogen tại chỗ liều cực thấp theo chỉ định bác sĩ", "desc": "Theo khuyến cáo ACOG và Hiệp hội Mãn kinh (NAMS), kem hoặc viên đặt Estrogen tại chỗ liều thấp tác động trực tiếp tại niêm mạc và hấp thu toàn thân rất ít — giúp phục hồi độ đàn hồi rõ rệt sau 4–8 tuần nếu dưỡng ẩm thông thường chưa đủ."}], "dos": ["Dùng gel bôi trơn chuẩn pH (3.8–4.5, không hương liệu, không glycerin) ngay từ đầu khúc dạo đầu", "Duy trì sinh hoạt đều đặn hoặc tự kích thích nhẹ nhàng giúp tăng tưới máu và độ đàn hồi niêm mạc", "Khám phụ khoa định kỳ để loại trừ viêm nhiễm trước khi dùng sản phẩm hỗ trợ nội tiết tại chỗ"], "donts": ["Cố chịu đau rát vì nghĩ tuổi này ai cũng vậy — đau lặp lại sẽ làm co thắt cơ sàn chậu phản xạ", "Dùng dầu dừa, dầu ăn hoặc dung dịch vệ sinh có mùi/tẩy mạnh làm lệch hệ vi sinh âm đạo", "Tự ý mua thuốc nội tiết uống hoặc bôi trôi nổi không rõ liều lượng trên mạng"], "proTip": "Cảm giác khô rát tuổi 40+ phản hồi rất tốt khi được chăm sóc đúng cách. Đừng chờ đến khi sợ gần gũi mới tìm giải pháp — hãy coi dưỡng ẩm niêm mạc như kem dưỡng da hằng ngày."},
+      {"id": "w_mid2", "audience": "women", "category": "mindset", "title": "Bốc hỏa, Mất ngủ & Sương mù não tuổi 40+: Giữ ham muốn không tắt lịm", "summary": "Gỡ vòng xoáy thiếu ngủ – tăng cortisol – giảm ham muốn ở giai đoạn tiền mãn kinh bằng cách điều chỉnh môi trường ngủ và nhịp khởi động hai chiều.", "readTime": "4 phút đọc", "icon": "moon", "steps": [{"title": "1. Tách biệt 'mệt mỏi nội tiết' khỏi 'lạnh nhạt tình cảm'", "desc": "Các cơn bốc hỏa về đêm và giấc ngủ chập chờn làm tăng hormone stress Cortisol vào ban ngày. Khi não đang kiệt sức vì thiếu ngủ sâu, hệ thống 'phanh' tự động đóng lại để bảo vệ cơ thể — không phải vì bạn hết yêu chồng."}, {"title": "2. Tối ưu nhiệt độ phòng & đổi khung giờ gần gũi", "desc": "Nhiệt độ phòng mát (22–24°C), chăn mỏng thoáng khí và chọn khung giờ buổi sáng cuối tuần hoặc đầu tối thay vì 11 giờ đêm mệt lả giúp giảm hẳn cảm giác nóng bức khó chịu khi ôm ấp."}, {"title": "3. Nương theo Ham muốn Đáp ứng (Responsive Desire)", "desc": "Ở tuổi 40+, ham muốn tự phát ít xuất hiện hơn nhưng ham muốn đáp ứng vẫn rất trọn vẹn: bắt đầu bằng 10–15 phút chạm chậm, ánh đèn dịu và trò chuyện gần gũi sẽ giúp cơ thể tự bật công tắc hưng phấn."}], "dos": ["Chia sẻ thẳng với chồng về cơn bốc hỏa/mất ngủ để anh hiểu và cùng điều chỉnh nhiệt độ, khung giờ", "Hạn chế caffeine sau 14h và rượu bia buổi tối vì cả hai đều kích hoạt cơn nóng bừng về đêm", "Duy trì vận động sức bền hoặc đi bộ nhanh 30 phút/ngày giúp ổn định giấc ngủ và khí sắc"], "donts": ["Tự trách bản thân 'hết thời' khi thấy mình không còn chủ động nghĩ tới chuyện ấy như tuổi 25", "Cố gồng mình gần gũi khi đang vã mồ hôi đêm hoặc đau đầu vì thiếu ngủ kéo dài", "Bỏ qua tình trạng mất ngủ hoặc lo âu kéo dài trên 1 tháng mà không trao đổi với bác sĩ"], "proTip": "Một giấc ngủ sâu 7 tiếng và căn phòng mát mẻ đôi khi là 'chất xúc tác' mạnh hơn mọi kỹ thuật phòng ngủ ở tuổi 40+."},
+      {"id": "m_mid1", "audience": "men", "category": "wellness", "title": "Mãn dục nam (LOH) tuổi 40–55+: Phân biệt giảm Testosterone thật và Kiệt sức", "summary": "Hiểu đúng nhịp giảm Testosterone sinh lý (~1%/năm), cách xét nghiệm chuẩn y khoa lúc 7–10h sáng và cảnh báo tránh bẫy thuốc kích dục trôi nổi.", "readTime": "5 phút đọc", "icon": "activity", "steps": [{"title": "1. Phân biệt Suy giảm Testosterone thật (LOH) và Quá tải lối sống", "desc": "Sau tuổi 30–40, Testosterone giảm trung bình khoảng 1% mỗi năm. Tuy nhiên, phần lớn tình trạng tụt ham muốn, mệt mỏi và giảm cương ở tuổi 40–50 lại đến từ thiếu ngủ dưới 6 tiếng, mỡ nội tạng (vòng bụng >90cm), stress mạn tính và rượu bia."}, {"title": "2. Quy tắc xét nghiệm chuẩn y khoa (ISSM / EAU)", "desc": "Nếu có dấu hiệu giảm ham muốn kéo dài, mất cương buổi sáng và mệt mỏi nhiều tháng, hãy xét nghiệm Testosterone toàn phần lúc 7h–10h sáng (nhịn ăn, lặp lại 2 lần ở hai ngày khác nhau) thay vì đoán qua cảm tính."}, {"title": "3. Nền tảng tăng nội tiết tự nhiên trước khi nghĩ đến thuốc", "desc": "Giảm 5–7% cân nặng thừa, tập kháng lực (tạ/squat) 3 buổi/tuần và ngủ đủ 7–8 tiếng có thể giúp nâng mức Testosterone nội sinh đáng kể đồng thời cải thiện tuần hoàn máu vùng chậu."}], "dos": ["Kiểm tra tổng quát đường huyết, mỡ máu, huyết áp và tuyến giáp song song với nội tiết nam", "Tập luyện cơ lớn (chân, lưng, lõi) đều đặn và giữ giấc ngủ sâu trước 23h", "Trao đổi cởi mở với bác sĩ Nam khoa trước bất kỳ liệu pháp bổ sung nội tiết nào"], "donts": ["Tự ý mua hormone tiêm/bôi hoặc 'thực phẩm chức năng cấp tốc' trôi nổi — dễ ức chế tinh hoàn và hại tim mạch", "Dùng rượu bia để 'lấy khí thế' — cồn làm ức chế thần kinh và giảm cương rõ rệt ở tuổi trung niên", "Im lặng né tránh vợ vì tự ái, khiến vợ hiểu nhầm là bạn hết tình cảm"], "proTip": "Cương buổi sáng là 'nhiệt kế' miễn phí cho cả nội tiết lẫn mạch máu. Nếu dấu hiệu này biến mất liên tục trên 3 tháng, hãy coi đó là lời nhắc đi kiểm tra sức khỏe chủ động."},
+      {"id": "m_mid2", "audience": "men", "category": "technique", "title": "Độ cứng thay đổi sau tuổi 45: Cần chạm trực tiếp hơn & Nhịp hồi phục mới", "summary": "Giải mã vì sao cơ thể nam giới sau 45 tuổi cần kích thích vật lý trực tiếp nhiều hơn, thời gian trơ dài hơn và cách giữ phong độ tự nhiên không lo âu.", "readTime": "4 phút đọc", "icon": "shield-check", "steps": [{"title": "1. Chuyển từ 'cương bằng suy nghĩ' sang 'cương bằng chạm trực tiếp'", "desc": "Ở tuổi 20, chỉ cần hình ảnh hoặc ánh nhìn đã đủ kích hoạt cương nhanh. Sau tuổi 45, hệ mạch máu cần tín hiệu xúc giác trực tiếp, ấm áp từ tay hoặc miệng của bạn đời lâu hơn — đây là sinh lý bình thường, không phải suy yếu."}, {"title": "2. Thời gian trơ (Refractory Period) kéo dài là bình thường", "desc": "Khoảng nghỉ giữa hai lần gần gũi dài hơn nhiều so với thời trẻ. Đổi lại, nhiều nam giới tuổi 40–55 kiểm soát nhịp độ tốt hơn, kéo dài thời gian dạo đầu và mang lại trải nghiệm sâu sắc hơn cho vợ."}, {"title": "3. Dùng kỹ thuật đa kênh & kiểm tra mạch máu khi giảm đột ngột", "desc": "Kết hợp bàn tay, miệng, gel bôi trơn ấm và tư thế ít tốn sức giúp duy trì hưng phấn mà không cần 'gồng'. Nếu độ cứng giảm rõ rệt kèm đau ngực/khó thở khi gắng sức, cần khám tim mạch vì mạch máu dương vật nhỏ và báo hiệu sớm hơn mạch vành."}], "dos": ["Dành thêm 5–10 phút kích thích xúc giác trực tiếp thay vì vội vàng thâm nhập ngay", "Chia sẻ nhẹ với vợ cách chạm giúp bạn thấy hưng phấn và thư giãn nhất", "Giữ hơi thở bụng chậm (4–6) để tránh lo âu hiệu suất làm co mạch đột ngột"], "donts": ["Tự kiểm tra độ cứng liên tục trong đầu ('có mềm đi không?') — sự soi xét này lập tức tắt hưng phấn", "Tự uống thuốc cường dương khi đang dùng thuốc nhóm Nitrate điều trị đau thắt ngực (nguy cơ tụt huyết áp nguy hiểm)", "Coi một vài lần 'xìu giữa chừng' là thất bại — hãy chuyển sang ôm ấp, dùng tay/miệng để cuộc vui vẫn trọn vẹn"], "proTip": "Phong độ tuổi 45+ không nằm ở tốc độ lên nhịp trong 30 giây, mà ở sự bình tĩnh, ấm áp và khả năng làm chủ toàn bộ cuộc chơi bằng nhiều giác quan."},
+      {"id": "c_mid1", "audience": "couples", "category": "communication", "title": "Khi hai cơ thể cùng bước qua tuổi 40–50: Viết lại 'luật chơi' phòng ngủ", "summary": "Chuyển từ mô hình tự phát – tốc độ thời trẻ sang mô hình chủ động – êm ái – chất lượng cao, kèm 3 câu mở lời tinh tế không gây tự ái.", "readTime": "5 phút đọc", "icon": "heart-handshake", "steps": [{"title": "1. Cập nhật lại kỳ vọng từ 'tần suất' sang 'chất lượng'", "desc": "So sánh hiện tại với năm 25 tuổi chỉ tạo ra áp lực cho cả hai. Nhiều cặp đôi tuổi 45–60 báo cáo mức độ hài lòng cao hơn khi giảm bớt vội vã, tăng thời gian ôm ấp, trò chuyện và sử dụng trợ thủ như gel bôi trơn, gối kê."}, {"title": "2. Bình thường hóa 'trợ thủ công thái học'", "desc": "Đặt sẵn gel bôi trơn chuẩn pH ở đầu giường, dùng gối kê giảm áp lực khớp gối/thắt lưng và đổi khung giờ sang sáng hoặc chiều cuối tuần là dấu hiệu của cặp đôi hiểu cơ thể mình — không hề làm giảm sự lãng mạn."}, {"title": "3. Ba câu mở lời giữ thể diện cho cả vợ và chồng", "desc": "Thay vì im lặng đoán ý, hãy dùng câu bắt đầu bằng 'mình/em/anh': (1) 'Cơ thể mình dạo này cần khởi động chậm hơn một chút, mình thử thêm gel ấm nhé?' (2) 'Hôm nay anh muốn mình thử buổi sáng khi cả hai tỉnh táo nhất.' (3) 'Mình chỉ cần ôm và chạm chậm thế này là đã thấy rất gần rồi.'"}], "dos": ["Thống nhất rằng cả hai đều đang ở giai đoạn cơ thể thay đổi và là đồng đội của nhau", "Ưu tiên các tư thế ít áp lực lên khớp gối, hông và cột sống (nằm nghiêng, kê gối dưới hông)", "Duy trì cử chỉ thân mật ngoài phòng ngủ (nắm tay, ôm vai, khen ngợi) để giữ sợi dây cảm xúc"], "donts": ["Đổ lỗi cho nhau hoặc diễn giải sự thay đổi sinh lý của bạn đời thành 'hết hấp dẫn'", "Ngại ngùng cất giấu cảm giác đau, khô hoặc mệt rồi âm thầm né tránh gần gũi nhiều tháng", "Bỏ qua khúc dạo đầu dài hơn — đây chính là cầu nối giúp cả hai cơ thể bắt kịp nhịp nhau"], "proTip": "Gần gũi ở tuổi 40–55+ giống như thưởng thức một ấm trà ngon: cần nước đủ ấm, thời gian đủ chậm và sự thong thả để cảm nhận hết vị ngọt hậu."},
+      {"id": "c_mid2", "audience": "couples", "category": "aftercare", "title": "Lịch khám định kỳ & Chuẩn bị cuộc trò chuyện với bác sĩ tuổi trung niên", "summary": "Danh mục kiểm tra sức khỏe nền tảng cho Nam & Nữ tuổi 40–55+, cách dùng Bản Tóm tắt Đi khám để trao đổi gọn gàng và tránh sản phẩm trôi nổi.", "readTime": "4 phút đọc", "icon": "clipboard-check", "steps": [{"title": "1. Nhóm chỉ số nền tảng cần kiểm tra định kỳ 6–12 tháng/lần", "desc": "Với cả Nam và Nữ tuổi 40–55+: huyết áp, đường huyết đói (HbA1c), mỡ máu (Lipid), chức năng tuyến giáp (TSH) và công thức máu. Đây là các yếu tố thầm lặng ảnh hưởng trực tiếp tới năng lượng, giấc ngủ và tuần hoàn vùng chậu."}, {"title": "2. Kiểm tra chuyên biệt theo giới tính khi có triệu chứng", "desc": "Nữ giới: khám phụ khoa định kỳ, sàng lọc cổ tử cung/vú và trao đổi bác sĩ nếu khô rát GSM hoặc bốc hỏa ảnh hưởng giấc ngủ. Nam giới: khám Nam khoa/Tiết niệu khi giảm cương kéo dài, tiểu đêm nhiều hoặc xét nghiệm Testosterone buổi sáng khi có chỉ định."}, {"title": "3. Mang theo Bản Tóm tắt Đi khám từ ứng dụng", "desc": "Trong buổi khám thường chỉ có 10–15 phút. Hãy mở tab Cá nhân → Bản Tóm tắt Đi khám (đã gom sẵn thuốc đang dùng, dấu hiệu tuổi 40+ và mức độ thoải mái) để bác sĩ nắm ngay bức tranh tổng thể mà bạn không phải lúng túng nhớ lại."}], "dos": ["Liệt kê đầy đủ mọi loại thuốc đang uống (huyết áp, tiểu đường, trầm cảm, thực phẩm chức năng) khi đi khám", "Đi khám sớm khi triệu chứng kéo dài trên 2–3 tháng thay vì tự chịu đựng nhiều năm", "Ưu tiên cơ sở y tế chuyên khoa Sản – Phụ khoa, Nam khoa hoặc Nội tiết uy tín"], "donts": ["Mua các loại 'kẹo sâm', 'rượu ngâm', 'viên uống hồi xuân cấp tốc' không rõ nguồn gốc — nhiều mẫu kiểm nghiệm bị pha hoạt chất cấm gây hại tim gan", "Tự ý ngừng thuốc tim mạch, huyết áp hoặc tâm thần mà không hỏi bác sĩ kê đơn", "Ngại hỏi bác sĩ về đời sống vợ chồng — sức khỏe tình dục là một phần chính thống của y học"], "proTip": "Đi khám sức khỏe thân mật tuổi trung niên cũng văn minh và bình thường như đi khám mắt hay nha khoa định kỳ — xử lý sớm luôn nhẹ nhàng và hiệu quả nhất."}
     ];
 
     const CYCLE_PHASES = [
@@ -3927,8 +4151,400 @@
           { id: 'sf_5', day: 'Tuần 3', title: 'Chạm đồng thời & Đồng bộ nhịp thở', desc: 'Hai người chạm vào nhau cùng lúc thay vì luân phiên. Kết hợp nhịp thở 4–6 chung để cảm nhận sự hòa quyện tự nhiên mà vẫn giữ nguyên cam kết không áp lực thành tích.' },
           { id: 'sf_6', day: 'Tuần 4', title: 'Hòa quyện trọn vẹn theo tín hiệu thoải mái', desc: 'Tiến tới gần gũi tự nhiên khi cả hai thực sự thấy sẵn sàng và thư giãn. Nếu xuất hiện căng thẳng, quay lại bước ôm – thở 60 giây rồi mới tiếp tục.' }
         ]
+      },
+      burnout14: {
+        subtitle: 'Phác đồ 14 ngày xả căng thẳng hệ thần kinh (Nagoski) — gỡ "phanh" kiệt sức trước khi khôi phục ham muốn tự nhiên.',
+        steps: [
+          { id: 'br_1', day: 'Ngày 1', title: 'Đặt tên "chiếc phanh" lớn nhất tuần này', desc: 'Mỗi người viết ra hoặc nói 1 yếu tố đang rút cạn năng lượng nhất (thiếu ngủ, áp lực tài chính, việc nhà) để đối phương hiểu bạn không hề lạnh nhạt.' },
+          { id: 'br_2', day: 'Ngày 2', title: 'Hoàn tất chu trình căng thẳng · 15 phút vận động nhẹ', desc: 'Đi bộ nhanh, giãn cơ hoặc lắc lỏng vai gáy 15 phút sau giờ làm để cơ thể xả hormone cortisol tồn đọng thay vì mang lên giường.' },
+          { id: 'br_3', day: 'Ngày 3', title: 'Giấc ngủ bảo vệ ham muốn (+30 phút ngủ sớm)', desc: 'Nghiên cứu lâm sàng cho thấy thêm 1 giờ ngủ có thể tăng đáng kể ham muốn ngày hôm sau. Hôm nay cùng tắt màn hình sớm hơn 30 phút.' },
+          { id: 'br_4', day: 'Ngày 4', title: 'Chia lại 1 đầu việc gây quá tải', desc: 'Thỏa thuận gánh bớt cho nhau 1 việc cụ thể buổi tối (rửa bát, ru con, chuẩn bị đồ mai) để cả hai cùng có 20 phút rảnh thực sự.' },
+          { id: 'br_5', day: 'Ngày 5', title: 'Cái ôm 20 giây giải phóng căng thẳng', desc: 'Ôm trọn nhau đủ 20 giây đứng vững trên hai chân, thở ra dài hơn hít vào để gửi tín hiệu an toàn trực tiếp tới hệ thần kinh.' },
+          { id: 'br_6', day: 'Ngày 6', title: '3 phút thở 4–6 cùng nhau trước ngủ', desc: 'Nằm ngửa cạnh nhau, hít vào 4 giây – thở ra 6 giây (dùng Bộ đếm nhịp thở ở tab Kỹ năng) để kích hoạt hệ thần kinh phó giao cảm.' },
+          { id: 'br_7', day: 'Ngày 7', title: 'Chạm phi tình dục không áp lực (Mức Pin yếu)', desc: 'Chọn 1 hoạt động ở Thực đơn Pin yếu (mát-xa vai, vuốt tóc, gãi lưng 5 phút) với cam kết rõ ràng: hôm nay chỉ để thư giãn, không cần tiến xa.' },
+          { id: 'br_8', day: 'Ngày 8', title: 'Lời ghi nhận cụ thể cho sự cố gắng của nhau', desc: 'Cảm ơn đối phương về 1 việc âm thầm họ đã làm tuần này. Cảm giác được nhìn nhận giúp giảm oán giận ngầm — kẻ thù lớn nhất của sự gần gũi.' },
+          { id: 'br_9', day: 'Ngày 9', title: '15 phút trà ấm không bàn việc nhà – con cái', desc: 'Áp dụng kịch bản Trạm dừng 15 phút: ngồi sát nhau uống nước ấm và chỉ nói về cảm xúc, sở thích hoặc 1 kỷ niệm vui.' },
+          { id: 'br_10', day: 'Ngày 10', title: 'Dọn gọn "phanh thị giác" trong phòng ngủ', desc: 'Cất gọn laptop, hóa đơn, quần áo chưa gấp khỏi tầm mắt quanh giường ngủ để não bộ nhận diện đây là không gian nghỉ ngơi, không phải nơi làm việc.' },
+          { id: 'br_11', day: 'Ngày 11', title: 'Ôm da chạm da 10 phút dưới ánh đèn vàng', desc: 'Thử 1 mục ở Thực đơn Pin vừa: nằm ôm nhau trong chăn ấm, cảm nhận nhiệt độ cơ thể và hơi thở của nhau mà không vội đặt mục tiêu.' },
+          { id: 'br_12', day: 'Ngày 12', title: 'Tắm nước ấm & Phiên chạm chậm 20 phút', desc: 'Dành 20 phút chạm chậm vai, lưng, cánh tay, đùi ngoài với lực êm ái — dừng lại ngay nếu thấy mệt và ôm nhau nghỉ.' },
+          { id: 'br_13', day: 'Ngày 13', title: 'Hẹn khung giờ riêng tư hợp nhịp sinh học', desc: 'Thay vì cố gắng lúc 11 giờ đêm kiệt sức, hãy chủ động hẹn 1 khung giờ sáng hoặc chiều cuối tuần khi cả hai tỉnh táo nhất.' },
+          { id: 'br_14', day: 'Ngày 14', title: 'Phản chiếu 14 ngày & Chọn nhịp bền vững', desc: 'Cùng nhìn lại 2 tuần qua: hoạt động nào giúp hai bạn nhẹ đầu nhất? Giữ lại 2 thói quen dễ nhất để duy trì đều đặn mỗi tuần.' }
+        ]
       }
     };
+
+    const DATE_TRANSITION_DECK = [
+  {
+    "id": "dt_15_1",
+    "duration": "15",
+    "durationLabel": "15 phút",
+    "context": "Sau giờ tan làm",
+    "title": "Trạm dừng 15 phút đổi nhịp công việc",
+    "step1": "Thay quần áo thoải mái, rửa mặt nước ấm và cất điện thoại khỏi bàn ăn.",
+    "step2": "Ôm nhau 60 giây không nói chuyện để nhịp tim và vai gáy cùng thả lỏng.",
+    "step3": "Mỗi người chia sẻ đúng 1 điều làm mình mệt và 1 điều nhỏ thấy dễ chịu hôm nay.",
+    "invite": "Tối nay về nhà mình dành 15 phút cất điện thoại, ôm nhau nghỉ một nhịp rồi hẵng lo việc nhà nhé?"
+  },
+  {
+    "id": "dt_15_2",
+    "duration": "15",
+    "durationLabel": "15 phút",
+    "context": "Con đã ngủ",
+    "title": "Tách trà ấm ban công khi nhà yên ắng",
+    "step1": "Pha 1 ấm trà thảo mộc hoặc nước ấm gừng mật ong, tắt bớt đèn trắng chói.",
+    "step2": "Ngồi sát vai chạm vai ở ban công hoặc sofa, tạm gác mọi chuyện học hành – chi tiêu.",
+    "step3": "Nắm tay nhau kể 1 kỷ niệm vui hồi mới quen hoặc dự định nhỏ cuối tuần.",
+    "invite": "Con ngủ rồi, mình ra ngồi uống chung ly trà ấm 15 phút không nói chuyện việc nhà nhé."
+  },
+  {
+    "id": "dt_15_3",
+    "duration": "15",
+    "durationLabel": "15 phút",
+    "context": "Mệt mỏi cuối ngày",
+    "title": "Mát-xa cổ vai dưới 1 bản nhạc ánh nến",
+    "step1": "Bật 1 bản nhạc piano nhẹ trong ứng dụng và chuyển sang ánh đèn vàng dịu.",
+    "step2": "Luân phiên 5 phút mát-xa chậm vùng cổ, vai gáy với lực vừa êm ái.",
+    "step3": "Kết thúc bằng 2 phút tựa đầu vào nhau, thở chậm 4–6 mà không cần hứa hẹn gì thêm.",
+    "invite": "Hôm nay hai đứa đều mệt rồi, tối nay mình bật chút nhạc nhẹ rồi mát-xa vai cho nhau 15 phút nha."
+  },
+  {
+    "id": "dt_15_4",
+    "duration": "15",
+    "durationLabel": "15 phút",
+    "context": "Hâm nóng nhanh",
+    "title": "Nụ hôn chậm 2 phút không vội tiến xa",
+    "step1": "Đứng hoặc ngồi sát nhau trong không gian riêng, nhìn vào mắt nhau vài giây.",
+    "step2": "Hôn chậm môi, khóe miệng và vuốt nhẹ tóc/gáy trong 2 phút, chú ý hơi thở ấm.",
+    "step3": "Chủ động dừng lại ở mức dễ chịu để giữ sự háo hức tự nhiên cho lúc rảnh hơn.",
+    "invite": "Cho mình mượn 10 phút tối nay chỉ để ôm và hôn chậm một chút, không vội đi đâu cả nhé."
+  },
+  {
+    "id": "dt_45_1",
+    "duration": "45",
+    "durationLabel": "45 phút",
+    "context": "Ở nhà buổi tối",
+    "title": "Tắm nước ấm & Thoa dưỡng chậm rãi",
+    "step1": "Tắm nước ấm cùng nhau hoặc nối tiếp nhau dưới ánh đèn dịu, không mang điện thoại vào phòng.",
+    "step2": "Lau khô lưng, vai và thoa kem dưỡng hoặc dầu ấm cho nhau bằng lòng bàn tay áp sát.",
+    "step3": "Nằm nghỉ trong chăn sạch, để cơ thể tự quyết định muốn ngủ ngon hay gần gũi tiếp.",
+    "invite": "Tối nay mình tắm nước ấm sớm rồi thoa dầu mát-xa lưng cho nhau 45 phút thư giãn nha."
+  },
+  {
+    "id": "dt_45_2",
+    "duration": "45",
+    "durationLabel": "45 phút",
+    "context": "Đổi không khí",
+    "title": "Góc quán nhỏ gần nhà không màn hình",
+    "step1": "Rời khỏi bối cảnh việc nhà 45 phút: đi bộ hoặc chạy xe ra một quán trà/cà phê yên tĩnh.",
+    "step2": "Bật chế độ Không làm phiền, ngồi cạnh nhau hoặc đối diện đủ gần để chạm tay.",
+    "step3": "Rút ngẫu nhiên 2–3 thẻ câu hỏi ở mục Trò chuyện phía trên để nghe điều mới ở nhau.",
+    "invite": "Tối nay mình trốn nhà 45 phút ra góc quán quen uống chút gì ấm, không đụng điện thoại nhé?"
+  },
+  {
+    "id": "dt_45_3",
+    "duration": "45",
+    "durationLabel": "45 phút",
+    "context": "Tạo bối cảnh phòng ngủ",
+    "title": "Đêm ánh nến & Dọn gọn \"phanh\" thị giác",
+    "step1": "Cùng nhau dọn nhanh quần áo/đồ bừa trong phòng ngủ 5 phút để tắt cảm giác bộn bề.",
+    "step2": "Đổi sang ánh đèn ngủ vàng ấm, bật nhạc nền dịu và chuẩn bị sẵn ly nước lọc đầu giường.",
+    "step3": "Nằm sát nhau trò chuyện nhẹ nhàng, để sự thư giãn tự mở đường cho cảm xúc.",
+    "invite": "Tối nay mình dọn gọn phòng sớm, bật đèn vàng và nhạc nhẹ nằm nói chuyện với nhau 45 phút nhé."
+  },
+  {
+    "id": "dt_45_4",
+    "duration": "45",
+    "durationLabel": "45 phút",
+    "context": "Phục hồi cảm giác",
+    "title": "Phiên Chạm chậm 20 phút + Ôm tĩnh lặng",
+    "step1": "Thống nhất quy tắc an toàn: 20 phút chỉ tập trung vào cảm giác chạm, không đặt mục tiêu lên đỉnh.",
+    "step2": "Mỗi người lần lượt 10 phút chạm chậm lưng, vai, cánh tay, đùi ngoài với lực êm và nhịp thở đều.",
+    "step3": "Dành 10 phút cuối ôm nhau uống nước ấm và nói 1 cảm giác mình thấy dễ chịu nhất.",
+    "invite": "Tối nay mình thử phiên chạm chậm 20 phút cho nhẹ đầu nhé, hoàn toàn không áp lực gì đâu."
+  },
+  {
+    "id": "dt_120_1",
+    "duration": "120",
+    "durationLabel": "2 tiếng",
+    "context": "Cuối tuần đổi gió",
+    "title": "Ăn tối gọn nhẹ + Đi bộ nắm tay về nhà",
+    "step1": "Chọn bữa ăn vừa đủ (tránh ăn quá no hoặc nhiều rượu bia gây buồn ngủ và giảm phản xạ sinh lý).",
+    "step2": "Đi bộ chậm 15 phút nắm tay nhau về nhà để hệ thần kinh chuyển hẳn sang trạng thái thư thái.",
+    "step3": "Về nhà tắm nhanh nước ấm, mặc đồ thoải mái và dành trọn 1 tiếng còn lại cho nhau.",
+    "invite": "Cuối tuần này mình đi ăn tối nhẹ nhàng rồi đi bộ nắm tay về nhà sớm dành thời gian cho nhau nhé."
+  },
+  {
+    "id": "dt_120_2",
+    "duration": "120",
+    "durationLabel": "2 tiếng",
+    "context": "Nhà đông người / Bận rộn",
+    "title": "Staycation 2 tiếng tại nhà có hẹn trước",
+    "step1": "Chủ động chọn khung giờ nhà vắng hoặc gửi bé vài tiếng để cả hai yên tâm về sự riêng tư.",
+    "step2": "Thay ga thơm, khóa cửa gọn gàng, bật nhạc nền nhỏ che tiếng động và đặt sẵn gel bôi trơn gần tay.",
+    "step3": "Tận hưởng trọn vẹn từ khúc dạo đầu chậm rãi đến 15 phút ôm ấp sau cuộc yêu không bị giục giã.",
+    "invite": "Cuối tuần này mình hẹn riêng nhau 2 tiếng yên tĩnh, khóa cửa tắt thông báo để nghỉ ngơi trọn vẹn nha."
+  },
+  {
+    "id": "dt_120_3",
+    "duration": "120",
+    "durationLabel": "2 tiếng",
+    "context": "Buổi sáng cuối tuần",
+    "title": "Đổi khung giờ sáng khi cơ thể đủ giấc",
+    "step1": "Tận dụng buổi sáng cuối tuần khi cả hai đã ngủ đủ giấc và mức hormone tự nhiên dồi dào hơn tối muộn.",
+    "step2": "Uống 1 ngụm nước ấm, mở rèm hé ánh sáng dịu, bắt đầu bằng cái ôm lưng ấm áp trên giường.",
+    "step3": "Sau khi gần gũi, cùng pha cà phê hoặc làm bữa sáng đơn giản để kéo dài dư âm gắn kết.",
+    "invite": "Sáng cuối tuần này mình đừng vội dậy sớm làm việc nhé, cứ nằm lười bên nhau một lát rồi ăn sáng muộn."
+  },
+  {
+    "id": "dt_120_4",
+    "duration": "120",
+    "durationLabel": "2 tiếng",
+    "context": "Làm mới dài lâu",
+    "title": "Đêm Khám phá từ Bảng Đồng điệu & Muốn thử",
+    "step1": "Cùng mở 1 mục trùng khớp ở Bảng Đồng điệu hoặc 1 tư thế đã lưu trong danh sách Muốn thử.",
+    "step2": "Chuẩn bị gối kê công thái học, ánh sáng dịu và thống nhất tín hiệu dừng/đổi nhịp thoải mái.",
+    "step3": "Khám phá với tâm thế tò mò vui vẻ thay vì hoàn hảo, kết thúc bằng 10 phút Aftercare ấm áp.",
+    "invite": "Tối cuối tuần này mình mở danh sách Muốn thử chọn 1 gợi ý mới mẻ trải nghiệm cùng nhau nhé?"
+  }
+];
+
+    const WELLNESS_TOOL_MATERIALS = [
+  {
+    "id": "mat_silicone",
+    "name": "Silicone chuẩn Y khoa (100% Platinum-Cured)",
+    "safety": "An toàn cao nhất · Không xốp",
+    "tier": "safe",
+    "lube": "Chỉ dùng gel gốc Nước (TUYỆT ĐỐI tránh gel gốc Silicone vì sẽ làm biến chất và dính bề mặt).",
+    "note": "Mềm mịn, ấm nhanh theo nhiệt độ cơ thể, không giữ vi khuẩn và không chứa Phthalates. Đây là lựa chọn ưu tiên hàng đầu cho cặp đôi."
+  },
+  {
+    "id": "mat_abs",
+    "name": "Nhựa ABS cứng cao cấp",
+    "safety": "An toàn · Không xốp",
+    "tier": "safe",
+    "lube": "Tương thích cả gel gốc Nước và gốc Silicone.",
+    "note": "Bề mặt trơn nhẵn, bền, truyền rung tốt và dễ vệ sinh. Thường dùng ở phần thân hoặc đầu rung kích thích bên ngoài."
+  },
+  {
+    "id": "mat_glass_steel",
+    "name": "Thủy tinh Borosilicate / Thép không gỉ 316L",
+    "safety": "An toàn tuyệt đối · Không xốp",
+    "tier": "safe",
+    "lube": "Tương thích mọi loại gel (lưu ý tránh gel gốc Dầu nếu có dùng kèm bao cao su Latex).",
+    "note": "Có thể ngâm nước ấm hoặc mát nhẹ để tạo cảm giác nhiệt độ mới mẻ. Tuyệt đối kiểm tra không có vết nứt/mẻ trước khi dùng."
+  },
+  {
+    "id": "mat_tpe",
+    "name": "TPE / TPR / Cao su mềm giá rẻ",
+    "safety": "Cảnh báo · Chất liệu xốp (Porous)",
+    "tier": "caution",
+    "lube": "Chỉ dùng gel gốc Nước; nên bọc bao cao su mới mỗi lần tiếp xúc niêm mạc.",
+    "note": "Có các lỗ vi thể giữ lại vi khuẩn và dịch tiết nên không thể tiệt trùng hoàn toàn. Dễ bám bụi, nhanh xuống cấp — nên cân nhắc nâng cấp lên Silicone y khoa."
+  },
+  {
+    "id": "mat_jelly",
+    "name": "Jelly / PVC có mùi nhựa hắc",
+    "safety": "Không khuyến nghị · Chứa Phthalates",
+    "tier": "avoid",
+    "lube": "Tránh tiếp xúc trực tiếp niêm mạc.",
+    "note": "Thường chứa hóa chất làm mềm (Phthalates) có thể gây kích ứng, rát, rối loạn pH âm đạo và hấp thu qua niêm mạc mỏng."
+  }
+];
+
+    const WELLNESS_TOOL_HYGIENE = [
+  {
+    "step": "Bước 1 · Trước & Sau mỗi lần dùng",
+    "title": "Rửa nước ấm & Xà phòng dịu nhẹ tối thiểu 20 giây",
+    "desc": "Dùng xà phòng không mùi, không cồn hoặc dung dịch vệ sinh công cụ chuyên dụng. Không ngâm nước sôi hay lau cồn 70–90° lên thiết bị có pin/mạch điện (làm hỏng lớp phủ Silicone)."
+  },
+  {
+    "step": "Bước 2 · Khi đổi vùng tiếp xúc hoặc dùng chung",
+    "title": "Nguyên tắc 1 chiều & Bao cao su bọc ngoài",
+    "desc": "Tuyệt đối không chuyển trực tiếp từ vùng hậu môn sang âm đạo khi chưa rửa sạch/thay bao bọc mới. Khi dùng chung giữa hai người, luôn vệ sinh kỹ hoặc bọc bao cao su không mùi mới."
+  },
+  {
+    "step": "Bước 3 · Làm khô & Bảo quản tách riêng",
+    "title": "Để khô hoàn toàn và cất túi vải thoáng khí",
+    "desc": "Thấm khô bằng khăn sạch không xơ rồi cất riêng từng món trong túi vải/lụa thoáng khí. Không để 2 sản phẩm Silicone chạm trực tiếp vào nhau (dễ chảy dính); ngừng dùng ngay nếu thấy nứt, rách hoặc trầy bề mặt."
+  }
+];
+
+    const WELLNESS_TOOL_SCRIPTS = [
+  {
+    "id": "ts_sc_1",
+    "who": "Nữ mở lời với Nam · Gỡ lo ngại tự ái",
+    "title": "Định vị công cụ là 'đồng đội', không phải đối thủ",
+    "quote": "Em rất thích cảm giác gần gũi với anh. Em đọc thấy nếu mình kết hợp thêm một chút rung nhẹ bên ngoài lúc ở bên nhau thì em sẽ lên nhịp nhanh và trọn vẹn hơn — anh có muốn cùng em thử làm 'đồng đội' tối nay không?"
+  },
+  {
+    "id": "ts_sc_2",
+    "who": "Nam mở lời với Nữ · Tạo cảm giác an toàn",
+    "title": "Chủ động chăm sóc trải nghiệm của bạn đời không áp lực",
+    "quote": "Anh muốn khúc dạo đầu của em thật êm ái và thư giãn. Hôm nào rảnh hai đứa cùng xem thử một món chất liệu Silicone y khoa dịu nhẹ nhé — mình chỉ thử cho vui, nếu em chưa thấy hợp thì cất đi thôi."
+  },
+  {
+    "id": "ts_sc_3",
+    "who": "Cả hai · Khi một người còn ngại ngùng",
+    "title": "Tôn trọng tốc độ và giữ kết nối tự nhiên",
+    "quote": "Mình hoàn toàn không vội đâu nhé. Khi nào cả hai thấy tò mò và thật sự thoải mái thì mới thử, còn tối nay mình cứ ôm và chạm tự nhiên như mọi khi là đã rất gần rồi."
+  }
+];
+
+    const TOOL_READY_CHECKS = [
+  {
+    "id": "tr_1",
+    "label": "Chất liệu không xốp (Silicone y khoa / ABS / Thủy tinh / Thép 316L)"
+  },
+  {
+    "id": "tr_2",
+    "label": "Đã chọn đúng loại gel tương thích (Silicone chỉ đi với gel gốc Nước)"
+  },
+  {
+    "id": "tr_3",
+    "label": "Đã rửa sạch bằng nước ấm + xà phòng dịu trước khi dùng"
+  },
+  {
+    "id": "tr_4",
+    "label": "Đã thống nhất tín hiệu dừng / giảm cường độ thoải mái giữa hai người"
+  }
+];
+
+    const MIDLIFE_SIGNS = [
+  {
+    "id": "ml_dry",
+    "tag": "Nữ · Niêm mạc (GSM)",
+    "title": "Khô rát, nóng hoặc đau khi gần gũi kéo dài",
+    "detail": "Dấu hiệu phổ biến khi Estrogen dao động sớm (từ tuổi 40+), rất dễ cải thiện bằng dưỡng ẩm định kỳ, gel chuẩn pH hoặc tư vấn phụ khoa.",
+    "guideId": "w_mid1"
+  },
+  {
+    "id": "ml_sleep",
+    "tag": "Nữ / Chung · Giấc ngủ",
+    "title": "Bốc hỏa, vã mồ hôi đêm hoặc mất ngủ thường xuyên",
+    "detail": "Giấc ngủ đứt quãng làm tăng Cortisol ban ngày và tắt ham muốn tự nhiên — cần xử lý giấc ngủ song song với nhịp gần gũi.",
+    "guideId": "w_mid2"
+  },
+  {
+    "id": "ml_morning",
+    "tag": "Nam · Mạch máu & Nội tiết",
+    "title": "Giảm hẳn cương buổi sáng hoặc độ cứng yếu hơn rõ >3 tháng",
+    "detail": "Gợi ý nên kiểm tra tổng quát tim mạch, đường huyết, mỡ máu và xét nghiệm Testosterone buổi sáng (7h–10h) tại chuyên khoa.",
+    "guideId": "m_mid1"
+  },
+  {
+    "id": "ml_fatigue",
+    "tag": "Nam / Nữ · Chuyển hóa",
+    "title": "Mệt mỏi kéo dài, giảm cơ/tăng mỡ bụng, tụt khí sắc dù ngủ đủ",
+    "detail": "Có thể liên quan đến suy giảm nội tiết tuổi trung niên, tuyến giáp hoặc thiếu vi chất — nên làm xét nghiệm nền tảng 6–12 tháng/lần.",
+    "guideId": "c_mid2"
+  },
+  {
+    "id": "ml_libido",
+    "tag": "Cặp đôi · Chuyển giao",
+    "title": "Ham muốn tụt sâu rõ rệt sau tuổi 40 kèm thay đổi nhịp cơ thể",
+    "detail": "Bình thường khi cơ thể chuyển sang giai đoạn mới; cần viết lại nhịp khởi động chậm hơn và trao đổi sớm với bác sĩ nếu gây căng thẳng.",
+    "guideId": "c_mid1"
+  }
+];
+
+    const INTIMACY_MENU = {
+  "low": {
+    "label": "Pin yếu",
+    "badge": "Ôm & Chạm dịu · Không áp lực",
+    "desc": "Phù hợp khi một hoặc cả hai đang mệt, căng thẳng, mới ốm dậy hoặc chênh lệch ham muốn — vẫn giữ hơi ấm mà không cần quan hệ.",
+    "items": [
+      {
+        "id": "im_l1",
+        "title": "Ôm trọn 3 phút không nói chuyện",
+        "note": "Giúp cơ thể tiết oxytocin và hạ nhịp tim tự nhiên."
+      },
+      {
+        "id": "im_l2",
+        "title": "Mát-xa cổ vai gáy hoặc bàn chân 5 phút",
+        "note": "Lực êm, tập trung vào sự chăm sóc thay vì kích thích."
+      },
+      {
+        "id": "im_l3",
+        "title": "Nằm tựa đầu nghe chung 2 bản nhạc nhẹ",
+        "note": "Đặt điện thoại xa tầm tay, nhắm mắt thả lỏng cùng nhau."
+      },
+      {
+        "id": "im_l4",
+        "title": "Vuốt tóc & Gãi lưng nhẹ trước khi ngủ",
+        "note": "Tạo cảm giác an toàn, dễ vào giấc sâu hơn."
+      },
+      {
+        "id": "im_l5",
+        "title": "Nắm tay kể 1 chuyện nhỏ thấy vui hôm nay",
+        "note": "Giữ sợi dây cảm xúc dù cơ thể chưa sẵn sàng gần gũi sâu."
+      }
+    ]
+  },
+  "mid": {
+    "label": "Pin vừa",
+    "badge": "Kéo gần & Đánh thức cảm giác",
+    "desc": "Phù hợp khi bạn đang ở trạng thái trung tính (ham muốn đáp ứng): sẵn sàng mở lòng nếu được khởi động chậm và ấm áp.",
+    "items": [
+      {
+        "id": "im_m1",
+        "title": "Tắm nước ấm cùng nhau dưới đèn dịu",
+        "note": "Hơi ấm giúp giãn cơ và chuyển nhịp rất nhanh."
+      },
+      {
+        "id": "im_m2",
+        "title": "Hôn chậm 2–3 phút kết hợp vuốt ve vùng cổ – eo",
+        "note": "Chậm rãi để cơ thể tự lên nhịp, không vội vàng."
+      },
+      {
+        "id": "im_m3",
+        "title": "Mát-xa lưng & đùi ngoài bằng dầu ấm",
+        "note": "Dùng lòng bàn tay áp sát, hỏi nhẹ lực chạm vừa chưa."
+      },
+      {
+        "id": "im_m4",
+        "title": "Ôm da chạm da trong chăn 10 phút",
+        "note": "Đồng bộ hơi thở 4–6, lắng nghe tín hiệu cơ thể."
+      },
+      {
+        "id": "im_m5",
+        "title": "Thì thầm 1 điều mình thấy cuốn hút ở đối phương",
+        "note": "Kích hoạt cảm xúc an toàn và ham muốn tự nhiên."
+      }
+    ]
+  },
+  "high": {
+    "label": "Pin đầy",
+    "badge": "Đêm trọn vẹn & Khám phá sâu",
+    "desc": "Phù hợp khi cả hai đủ giấc, thoải mái tâm trí và muốn dành trọn thời gian cho khúc dạo đầu, kỹ năng 18+ hoặc trải nghiệm mới.",
+    "items": [
+      {
+        "id": "im_h1",
+        "title": "Tắt điện thoại 45 phút + Mở nhạc ánh nến",
+        "note": "Dành toàn bộ sự hiện diện cho không gian riêng của hai người."
+      },
+      {
+        "id": "im_h2",
+        "title": "Thử 1 tư thế trong danh sách Muốn thử",
+        "note": "Chuẩn bị sẵn gối kê và gel bôi trơn để thoải mái nhất."
+      },
+      {
+        "id": "im_h3",
+        "title": "Thực hành 1 kỹ năng chậm (Tay / Miệng / Nhịp)",
+        "note": "Tập trung vào phản hồi thực tế của đối phương thay vì tốc độ."
+      },
+      {
+        "id": "im_h4",
+        "title": "Khám phá 1 mục trùng khớp ở Bảng Đồng điệu",
+        "note": "Bắt đầu nhẹ nhàng và giữ tín hiệu đồng thuận hai chiều."
+      },
+      {
+        "id": "im_h5",
+        "title": "Dành trọn 10 phút Aftercare sau cuộc yêu",
+        "note": "Ôm ấm, uống nước lọc và chia sẻ 1 khoảnh khắc thích nhất."
+      }
+    ]
+  }
+};
 
     const TROUBLESHOOTING_ITEMS = [
       {
@@ -5549,6 +6165,18 @@
       wishlistPositions: {},
       pos18Tab: 'steps',
       pos18Collapsed: false,
+      medHubMode: 'meds',
+      openMedId: 'med_ssri',
+      openContraId: 'ct_condom',
+      myMedFlags: {},
+      midlifeChecks: {},
+      toolGuideTab: 'materials',
+      toolReadyChecks: {},
+      dateDeckFilter: 'all',
+      openDateId: 'dt_15_1',
+      dateDeckDone: {},
+      menuLevel: 'low',
+      selectedMenuItems: {},
       pelvicToneChecks: {},
       mythCat: 'all',
       mythIndex: 0,
@@ -5672,6 +6300,15 @@
       if (raw.openSensateScriptId === null || typeof raw.openSensateScriptId === 'string') clean.openSensateScriptId = raw.openSensateScriptId;
       if (typeof raw.explicitMode === 'boolean') clean.explicitMode = raw.explicitMode;
       if (isPlainObj(raw.wishlistPositions)) clean.wishlistPositions = sanitizeBoolMap(raw.wishlistPositions);
+      if (['meds', 'contra'].includes(raw.medHubMode)) clean.medHubMode = raw.medHubMode;
+      if (isPlainObj(raw.myMedFlags)) clean.myMedFlags = sanitizeBoolMap(raw.myMedFlags);
+      if (isPlainObj(raw.midlifeChecks)) clean.midlifeChecks = sanitizeBoolMap(raw.midlifeChecks);
+      if (['materials', 'hygiene', 'scripts'].includes(raw.toolGuideTab)) clean.toolGuideTab = raw.toolGuideTab;
+      if (isPlainObj(raw.toolReadyChecks)) clean.toolReadyChecks = sanitizeBoolMap(raw.toolReadyChecks);
+      if (['couple7', 'stamina14', 'sensate4', 'burnout14'].includes(raw.activeChallenge)) clean.activeChallenge = raw.activeChallenge;
+      if (isPlainObj(raw.dateDeckDone)) clean.dateDeckDone = sanitizeBoolMap(raw.dateDeckDone);
+      if (['low', 'mid', 'high'].includes(raw.menuLevel)) clean.menuLevel = raw.menuLevel;
+      if (isPlainObj(raw.selectedMenuItems)) clean.selectedMenuItems = sanitizeBoolMap(raw.selectedMenuItems);
       return clean;
     }
 
@@ -5719,6 +6356,15 @@
           openSensateScriptId: state.openSensateScriptId,
           explicitMode: state.explicitMode,
           wishlistPositions: state.wishlistPositions,
+          medHubMode: state.medHubMode,
+          myMedFlags: state.myMedFlags,
+          midlifeChecks: state.midlifeChecks,
+          toolGuideTab: state.toolGuideTab,
+          toolReadyChecks: state.toolReadyChecks,
+          activeChallenge: state.activeChallenge,
+          dateDeckDone: state.dateDeckDone,
+          menuLevel: state.menuLevel,
+          selectedMenuItems: state.selectedMenuItems,
           ratings: state.ratings,
           hotspotId: state.hotspotId
         }));
@@ -6027,7 +6673,7 @@
     let currentGuideId = null;
 
     // ==================== V4.0 ĐỢT 1: CHIỀU SÂU LÂM SÀNG CHO 24 BÀI CẨM NANG ====================
-    const GUIDE_CLINICAL_DEPTH = {"m1": {"mechanism": "Thở bụng sâu kéo dài thì thở ra (tỷ lệ 4–6) kích hoạt dây thần kinh phế vị (Vagus), làm dịu hệ thần kinh giao cảm — vốn là công tắc trực tiếp kích hoạt phản xạ xuất tinh sớm. Đồng thời, thả lỏng nhóm cơ vùng chậu (Reverse Kegel) giúp giảm xung thần kinh quá tải ở dây thần kinh thẹn.", "pacing": [{"t": "Phút 0–5", "d": "Thở bụng chậm 4–6 cùng nhịp thả lỏng vai, hàm và cơ sàn chậu khi bắt đầu ôm hôn."}, {"t": "Phút 5–15", "d": "Giữ mức hưng phấn ở thang 6–7/10; khi chạm 8/10 thì chậm lại 15 giây kết hợp thở ra dài."}, {"t": "Hậu kỳ", "d": "Ôm chậm và giữ nhịp thở đều để hệ thần kinh ghi nhớ trạng thái làm chủ tự nhiên."}], "cues": ["“Anh muốn dừng lại một chút để ngắm em và tận hưởng cảm giác này lâu hơn.”", "“Mình đổi sang nhịp thật chậm nhé, anh thích cảm nhận từng chuyển động cùng em.”"], "reflection": "Ở thang cảm giác nào (6, 7 hay 8/10) bạn nhận ra mình dễ làm chủ hơi thở nhất mà không bị căng cứng?"}, "m2": {"mechanism": "Phản ứng hưng phấn của nữ giới thể hiện rõ qua hệ thần kinh tự chủ: nhịp thở chuyển từ ngực sang sâu hơn, da vùng cổ–ngực ửng hồng (sex flush) và cơ hông thả lỏng hướng về phía bạn đời. Quan sát các tín hiệu phi ngôn ngữ này giúp điều chỉnh lực chạm chính xác hơn lời đoán.", "pacing": [{"t": "Phút 0–5", "d": "Quan sát độ mềm của vai và hơi thở của nàng khi vuốt nhẹ vùng gáy, eo và đùi ngoài."}, {"t": "Phút 5–15", "d": "Khi hơi thở nàng sâu hơn và hông hơi nâng lên, giữ nguyên nhịp chạm ổn định thay vì tăng tốc đột ngột."}, {"t": "Hậu kỳ", "d": "Hỏi nhẹ 1 câu cụ thể về điểm chạm khiến nàng dễ chịu nhất hôm nay."}], "cues": ["“Lực tay như thế này có vừa êm với em không, hay em thích chậm hơn một chút?”", "“Anh thấy em thở sâu hơn khi chạm ở đây — em có muốn anh giữ nguyên nhịp này không?”"], "reflection": "Tín hiệu cơ thể nào của bạn đời (hơi thở, bàn tay, nhịp hông) giúp bạn nhận ra cô ấy đang thật sự thả lỏng?"}, "m3": {"mechanism": "Khác với phản ứng nhanh ở nam, hệ mạch máu vùng chậu nữ thường cần 12–20 phút kích thích liên tục để bơm máu đầy vào phức hợp âm vật (clitoral complex) và tuyến tiết dịch tự nhiên. Dạo đầu đủ lâu giúp giảm hoàn toàn ma sát và nhân đôi độ nhạy cảm giác.", "pacing": [{"t": "Phút 0–5", "d": "Làm ấm tay, tập trung hoàn toàn vào vùng ngoài (vai, gáy, sống lưng, lòng bàn tay) không vội chạm vùng trung tâm."}, {"t": "Phút 5–15", "d": "Chuyển dần sang đùi trong, hông và kích thích nhẹ bên ngoài với nhịp đều, kết hợp hôn chậm."}, {"t": "Sau phút 15", "d": "Chỉ chuyển bước khi nàng chủ động phát tín hiệu sẵn sàng và cơ thể đã đủ ẩm mượt."}], "cues": ["“Tối nay không vội gì cả, em cứ nhắm mắt thả lỏng để anh chăm sóc em nhé.”", "“Em thích anh chạm nhẹ lướt qua hay nhấn ấm sâu hơn ở vùng lưng dưới?”"], "reflection": "Khi kéo dài dạo đầu thêm 5–10 phút, sự khác biệt lớn nhất bạn cảm nhận ở cả hai là gì?"}, "m4": {"mechanism": "Phản ứng cương là một chỉ số cực nhạy của sức khỏe nội mô mạch máu và cân bằng hormone Testosterone – Cortisol. Giấc ngủ sâu (REM) là lúc 70% lượng Testosterone ban ngày được tái tổng hợp, còn vận động aerobic giúp tăng Nitric Oxide làm giãn mạch vùng chậu.", "pacing": [{"t": "Ban ngày", "d": "Duy trì 30 phút đi bộ nhanh hoặc tập kháng lực nhẹ; hạn chế ngồi liên tục quá 60 phút gây chèn ép vùng chậu."}, {"t": "Buổi tối", "d": "Tắt màn hình sáng gắt trước ngủ 45 phút, tránh rượu bia nặng sát giờ gần gũi vì làm ức chế thần kinh."}, {"t": "Cuối tuần", "d": "Ưu tiên gần gũi vào buổi sáng sớm khi đỉnh Testosterone tự nhiên đạt cao nhất."}], "cues": ["“Hôm nay anh ngủ sâu nên thấy nhiều năng lượng quá, sáng cuối tuần mình nán lại giường thêm chút nhé.”", "“Tối nay anh hơi đuối sức, mình ôm nhau ngủ sớm để mai thật trọn vẹn được không em?”"], "reflection": "Thói quen nào trong tuần (giấc ngủ, rượu bia hay áp lực công việc) ảnh hưởng rõ nhất đến năng lượng của bạn?"}, "w1": {"mechanism": "Vỏ não trước trán — nơi xử lý danh sách việc nhà và nỗi lo âu — hoạt động đối kháng trực tiếp với vùng não xử lý khoái cảm (hệ viền). Việc giảm tải tâm trí giúp hạ Cortisol và tắt chế độ tự giám sát để cơ thể tiếp nhận tín hiệu xúc giác trọn vẹn.", "pacing": [{"t": "Phút 0–5", "d": "Đặt điện thoại ra xa, tắm nước ấm hoặc thở 4-7-8 ba vòng để khép lại các suy nghĩ ban ngày."}, {"t": "Phút 5–15", "d": "Đưa toàn bộ sự chú ý về 3 cảm giác thật: hơi ấm làn da, mùi hương dịu và nhịp tim của bạn đời."}, {"t": "Hậu kỳ", "d": "Ghi nhận cảm giác dễ chịu trong cơ thể mà không tự chấm điểm màn thể hiện của bản thân."}], "cues": ["“Cho em 5 phút ôm anh im lặng trước nhé, để đầu óc em trôi hết chuyện công việc đã.”", "“Ở bên anh thế này em thấy rất an toàn và nhẹ nhõm.”"], "reflection": "Điều nhỏ nào trước giờ đi ngủ giúp tâm trí bạn chuyển từ chế độ 'làm việc' sang 'thư giãn' nhanh nhất?"}, "w2": {"mechanism": "Chủ động gửi tín hiệu thân mật không chỉ kích hoạt hệ thống 'Ga' (SES) ở bạn đời mà còn giúp chính bạn nắm quyền điều chỉnh tốc độ, ánh sáng và độ sâu — qua đó làm giảm lo âu mất kiểm soát và tăng mạnh cảm giác tự tin cơ thể.", "pacing": [{"t": "Trước đó 2 giờ", "d": "Gửi một tin nhắn ngắn ấm áp hoặc một cái chạm nhẹ ở eo khi lướt qua nhau để tạo nhịp dẫn."}, {"t": "Phút 0–5", "d": "Dẫn tay bạn đời đặt lên vùng bạn thích được chạm và chủ động điều chỉnh tốc độ hôn."}, {"t": "Trong lúc gần gũi", "d": "Giữ nhịp độ của riêng bạn bằng ánh mắt, hơi thở và chuyển động hông tự nhiên."}], "cues": ["“Tối nay em muốn là người bắt đầu trước, anh cứ thả lỏng để em dẫn nhịp nhé.”", "“Em thích cảm giác khi anh đặt tay ngay đây và giữ thật chậm.”"], "reflection": "Cách chủ động nào (tin nhắn, ánh mắt hay dẫn tay) khiến bạn cảm thấy tự nhiên và thoải mái nhất?"}, "w3": {"mechanism": "Não bộ tiếp nhận phản hồi tích cực ('Em thích kiểu này') hiệu quả hơn nhiều so với lời phê bình ('Anh làm sai rồi'). Dùng cấu trúc 'Em thích…' giúp kích thích Dopamine ở bạn đời và loại bỏ tâm lý phòng thủ, biến giao tiếp thành một phần của khoái cảm.", "pacing": [{"t": "Ngoài phòng ngủ", "d": "Chia sẻ 1–2 sở thích chung lúc cả hai đang thư giãn (ví dụ dùng Bảng Đồng điệu Yes/Maybe/No)."}, {"t": "Ngay lúc gần gũi", "d": "Dùng hướng dẫn ngắn 3–5 từ ('nhẹ hơn chút', 'chậm lại', 'ngay đó rất thích') kết hợp dẫn tay trực tiếp."}, {"t": "Sau khi kết thúc", "d": "Khen cụ thể 1 điều bạn đời làm rất tốt hôm nay để củng cố thói quen đó."}], "cues": ["“Ngay chỗ này rất dễ chịu, anh giữ nguyên nhịp nhẹ như vậy thêm chút nữa nhé.”", "“Em muốn thử chậm hơn một nửa tốc độ hiện tại, cảm giác sẽ sâu hơn nhiều.”"], "reflection": "Một mong muốn nhỏ nào bạn vẫn còn ngại nói ra nhưng biết chắc sẽ giúp cả hai thấy êm dịu hơn?"}, "w4": {"mechanism": "Hệ vi sinh âm đạo khỏe mạnh duy trì độ pH acid tự nhiên từ 3.8–4.5 nhờ lợi khuẩn Lactobacillus. Song song đó, cơ sàn chậu khỏe nhưng linh hoạt (biết cả siết lẫn thả lỏng hoàn toàn) quyết định lưu lượng máu, độ đàn hồi và khả năng tránh đau rát.", "pacing": [{"t": "Hằng ngày", "d": "Vệ sinh ngoài bằng nước sạch hoặc dung dịch pH 3.8–4.5 không hương liệu; mặc đồ lót cotton thoáng khí."}, {"t": "5 phút/ngày", "d": "Tập luân phiên 5 nhịp Kegel nhẹ và 5 nhịp Reverse Kegel thả lỏng theo hơi thở bụng."}, {"t": "Sau gần gũi", "d": "Đi tiểu nhẹ trong vòng 15–30 phút và rửa nhẹ bên ngoài bằng nước ấm để phòng viêm tiết niệu."}], "cues": ["“Mình dùng thêm một chút gel bôi trơn gốc nước nhé, sẽ êm và mượt hơn hẳn đấy.”", "“Đợi em 2 nhịp thở thả lỏng vùng bụng dưới rồi mình tiếp tục chậm thôi nhé.”"], "reflection": "Bạn đang cảm thấy cơ sàn chậu của mình cần tập tăng sức bền (siết) hay tập thả lỏng giảm căng tức hơn?"}, "c1": {"mechanism": "Ánh sáng vàng ấm (2200K–2700K) không ức chế Melatonin như ánh đèn trắng xanh, đồng thời kích thích hệ thần kinh phó giao cảm. Kết hợp mùi hương dịu (oải hương, gỗ đàn hương) và nhiệt độ phòng 24–26°C giúp giảm tức thì các yếu tố gây xao nhãng (nút Phanh).", "pacing": [{"t": "Trước 15 phút", "d": "Dọn gọn bề mặt cạnh giường, tắt đèn trần, bật đèn ngủ ấm hoặc nến thơm an toàn."}, {"t": "Trước 5 phút", "d": "Chuyển điện thoại sang chế độ Không làm phiền, bật nhạc nền Piano Ánh Nến ở mức âm lượng 40–50%."}, {"t": "Bắt đầu", "d": "Dành 2 phút đầu chỉ ôm nhau hít sâu để cùng cảm nhận không gian riêng tư."}], "cues": ["“Em bật đèn vàng với chút nhạc Piano rồi, tối nay mình gác điện thoại sang một bên nhé.”", "“Căn phòng ấm áp thế này làm anh thấy mọi mệt mỏi cả ngày tan biến hết.”"], "reflection": "Yếu tố không gian nào (ánh sáng, âm nhạc, mùi hương hay sự gọn gàng) giúp bạn dễ mở lòng nhất?"}, "c2": {"mechanism": "Khi hai người chủ động đồng bộ nhịp thở và giao tiếp ánh mắt trong 60 giây, nhịp tim có xu hướng cộng hưởng sinh lý (physiological synchrony) và nồng độ Oxytocin tăng mạnh — tạo cảm giác hòa làm một sâu sắc hơn nhiều so với kỹ thuật thuần cơ học.", "pacing": [{"t": "Phút 0–5", "d": "Ôm áp ngực và cố tình thở cùng một nhịp trong 8–10 hơi thở sâu."}, {"t": "Phút 5–15", "d": "Luân phiên người dẫn nhịp và người theo nhịp, giữ giao tiếp ánh mắt dịu dàng ở những khoảng dừng."}, {"t": "Cao trào", "d": "Ưu tiên sự kết nối và cảm giác chung thay vì chạy theo kịch bản phải đạt đỉnh cùng một giây."}], "cues": ["“Mình thử thở cùng một nhịp với nhau vài hơi nhé, cảm giác rất gần.”", "“Nhìn vào mắt anh một chút nào — anh đang ở ngay đây cùng em.”"], "reflection": "Khoảnh khắc nào trong buổi gần gũi gần nhất khiến bạn thấy hai người thực sự 'đồng điệu' với nhau?"}, "c3": {"mechanism": "Ngay sau cực khoái, não bộ tiết ra đỉnh Oxytocin và Prolactin (hormone gắn kết và thư giãn sâu). Đây là 'cửa sổ vàng sinh học' kéo dài 10–15 phút; nếu một người vội vàng cầm điện thoại hoặc quay lưng đi, sự tụt giảm đột ngột dễ tạo cảm giác trống trải.", "pacing": [{"t": "Phút 0–3", "d": "Nằm ôm dịu, vuốt nhẹ tóc hoặc lưng, để nhịp tim cả hai hạ dần tự nhiên."}, {"t": "Phút 3–7", "d": "Uống một ngụm nước ấm, đắp chăn mỏng nếu phòng lạnh và vệ sinh nhẹ nhàng khi sẵn sàng."}, {"t": "Phút 7–10", "d": "Nói một lời cảm ơn hoặc chia sẻ ngắn cảm giác dễ chịu nhất vừa trải qua."}], "cues": ["“Cảm ơn em/anh vì buổi tối thật dịu dàng — nằm ôm nhau thêm vài phút nữa nhé.”", "“Khoảnh khắc lúc nãy làm em thấy được yêu thương vô cùng.”"], "reflection": "Sau khi gần gũi, kiểu chăm sóc hậu kỳ nào (ôm im lặng, trò chuyện nhỏ hay uống nước ấm) khiến bạn thấy trọn vẹn nhất?"}, "c4": {"mechanism": "Theo tâm lý học thần kinh, sự quen thuộc lâu năm nuôi dưỡng Oxytocin (an toàn) nhưng làm giảm Dopamine (hứng thú mới mẻ). Chỉ cần thay đổi 1 biến số nhỏ (khung giờ, không gian, trò chơi thẻ câu hỏi hoặc một kỹ thuật chạm mới) là đủ tái kích hoạt mạch Dopamine.", "pacing": [{"t": "Trong tuần", "d": "Tạo sự mong đợi bằng một lời hẹn tối thứ Sáu hoặc cùng rút 2 thẻ câu hỏi Lãng mạn."}, {"t": "Đêm hẹn hò", "d": "Bật chế độ Đêm hẹn hò 30 phút để thoát khỏi kịch bản quen thuộc vội vàng."}, {"t": "Sau buổi hẹn", "d": "Cùng lưu lại 1 điều mới mẻ mà cả hai đều thích cho lần tiếp theo."}], "cues": ["“Tối cuối tuần mình đổi gió thử một bài massage mới trong cẩm nang nhé?”", "“Dù ở bên nhau lâu rồi, có những lúc em vẫn thấy rung động với anh như ngày đầu.”"], "reflection": "Một thay đổi nhỏ và an toàn nào bạn muốn cùng bạn đời thử nghiệm trong tuần này?"}, "w5": {"mechanism": "Phần nhìn thấy bên ngoài của âm vật chỉ là đầu nổi (~10–20%); toàn bộ phức hợp âm vật dài 9–11 cm với hai chân (crura) và bầu tiền đình (vestibular bulbs) ôm trọn thành trước âm đạo. Đó là lý do hơn 70–80% phụ nữ cần kích thích đồng thời bên ngoài mới đạt cực khoái trọn vẹn.", "pacing": [{"t": "Phút 0–10", "d": "Kích thích gián tiếp qua lớp da xung quanh bằng lực nhẹ và chất bôi trơn mượt trước khi chạm trực tiếp."}, {"t": "Phút 10–20", "d": "Duy trì nhịp xoay tròn hoặc rung nhẹ đều đặn bên ngoài, tránh thay đổi kiểu chạm khi cảm giác đang dâng cao."}, {"t": "Kết hợp tư thế", "d": "Ưu tiên góc tiếp xúc áp sát xương mu như tư thế CAT (Mặt đối mặt nâng hông) hoặc Nữ chủ động."}], "cues": ["“Khi kết hợp chạm nhẹ bên ngoài cùng lúc thế này, cảm giác sâu và rõ hơn hẳn.”", "“Anh giữ nguyên nhịp đều này nhé, đừng đổi nhanh quá.”"], "reflection": "Kiểu lực chạm nào (nhẹ lướt, xoay tròn rộng hay áp lực ấm ổn định) phù hợp với độ nhạy của cơ thể bạn nhất?"}, "m5": {"mechanism": "Áp lực hiệu suất ('phải giữ thật lâu', 'phải hoàn hảo') kích hoạt hạch hạnh nhân tiết Adrenaline, gây co thắt mạch máu ngoại vi và làm gián đoạn tín hiệu phó giao cảm duy trì độ cương. Chuyển mục tiêu từ 'trình diễn' sang 'trải nghiệm giác quan' sẽ phá vỡ ngay vòng xoáy lo âu.", "pacing": [{"t": "Trước khi bắt đầu", "d": "Thả lỏng hoàn toàn vùng bụng dưới và đùi trong; nhớ rằng gần gũi không phải một bài thi."}, {"t": "Nếu thấy mất tập trung", "d": "Dừng nhịp vài chục giây, quay về hôn hoặc massage cho bạn đời để não bộ hạ Adrenaline."}, {"t": "Duy trì lâu dài", "d": "Thực hành Sensate Focus 2 buổi để làm quen lại với khoái cảm không áp lực."}], "cues": ["“Hôm nay đầu óc anh hơi căng một chút, mình đi thật chậm và tận hưởng cảm giác chạm trước nhé.”", "“Ở cạnh em anh thấy rất thoải mái, không cần phải vội vàng gì cả.”"], "reflection": "Khi bạn bỏ bớt suy nghĩ 'phải chứng tỏ bản thân', cơ thể bạn phản hồi dễ chịu hơn ở điểm nào?"}, "c5": {"mechanism": "Mô hình tròn của BS. Rosemary Basson chứng minh rằng ham muốn đáp ứng (Responsive Desire) là chuẩn sinh lý cực kỳ phổ biến ở cả nam và nữ trong mối quan hệ dài lâu: não bộ chỉ kích hoạt mong muốn SAU khi đã nhận được bối cảnh an toàn và kích thích dễ chịu.", "pacing": [{"t": "Bước khởi động", "d": "Đừng chờ 'tự dưng có hứng' — hãy đồng ý mở lòng với 10 phút ôm ấm không cam kết."}, {"t": "Phút 5–15", "d": "Lắng nghe xem cơ thể có bắt đầu ấm lên và muốn tiến thêm không khi được chạm dịu nhẹ."}, {"t": "Tôn trọng kết quả", "d": "Nếu cảm hứng chưa đến, vui vẻ dừng ở cái ôm ấm áp mà không ai thấy có lỗi."}], "cues": ["“Hiện tại em chưa thấy có hứng ngay, nhưng em rất muốn mình ôm nhau nghe nhạc 10 phút xem cơ thể thế nào nhé.”", "“Mình cứ bắt đầu từ massage vai nhẹ nhàng thôi, đến đâu hay đến đó.”"], "reflection": "Trong quá khứ, đã bao nhiêu lần bạn bắt đầu từ trạng thái 'bình thường' nhưng sau 10 phút ôm ấm lại thấy rất trọn vẹn?"}, "w6": {"mechanism": "Phản xạ cực khoái cần sự buông lỏng hoàn toàn của vỏ não kiểm soát (prefrontal deactivation). Khi người phụ nữ lo lắng 'mình lâu quá có làm bạn đời mệt không', não bộ tự động đóng mạch khoái cảm. Sự kiên nhẫn, đủ ẩm mượt và tập trung vào hành trình sẽ mở khóa tự nhiên.", "pacing": [{"t": "Phút 0–10", "d": "Tạo cam kết 'tối nay không đặt KPI cực khoái', chỉ tập trung tận hưởng từng cảm giác dễ chịu."}, {"t": "Phút 10–20", "d": "Thả lỏng hàm, thở ra thành tiếng nhẹ khi cảm giác dâng lên, kết hợp kích thích ngoài ổn định."}, {"t": "Sau thực hành", "d": "Ghi nhớ góc độ hoặc nhịp chạm đã mang lại cảm giác mạnh nhất để lặp lại lần sau."}], "cues": ["“Tối nay mình chỉ tận hưởng cảm giác gần gũi thôi nhé, không cần đặt áp lực phải đạt đỉnh đâu.”", "“Em thích giữ nhịp đều như thế này thêm vài phút nữa, đừng lo em thấy rất dễ chịu.”"], "reflection": "Rào cản nào thường kéo bạn ra khỏi cảm giác nhất: lo cho bạn đời, thiếu thời gian dạo đầu hay căng thẳng suy nghĩ?"}, "m6": {"mechanism": "Tiếp xúc lặp lại với nội dung kích thích siêu bình thường (supernormal stimuli) làm tăng ngưỡng Dopamine cơ sở, khiến não bộ giảm nhạy cảm với kích thích tinh tế ngoài đời thực (hơi ấm, mùi hương, giọng nói thật). Sau 3–6 tuần giảm/ngưng và tập trung xúc giác thật, thụ thể Dopamine phục hồi rất tốt.", "pacing": [{"t": "Tuần 1–2", "d": "Gỡ bỏ thói quen xem nội dung kích thích mạnh khi căng thẳng hoặc mất ngủ; thay bằng vận động/đọc sách."}, {"t": "Tuần 3–4", "d": "Chuyển hướng chú ý vào cảm giác thật trên da, hơi thở và ánh mắt bạn đời qua bài tập Sensate Focus."}, {"t": "Duy trì", "d": "Giữ nhịp sống cân bằng để não bộ ưu tiên phần thưởng kết nối cảm xúc thật."}], "cues": ["“Thời gian này anh muốn tập trung hoàn toàn vào cảm giác thật khi ở bên em, mình đi chậm lại nhé.”", "“Hơi ấm và giọng nói của em làm anh thấy gần gũi hơn tất cả.”"], "reflection": "Bạn thường tìm đến nội dung số vào lúc nào (chán, căng thẳng hay mất ngủ) và có thể thay bằng thói quen lành mạnh nào?"}, "c6": {"mechanism": "Sự suy giảm tự nhiên của Estrogen (ở nữ tuổi tiền mãn kinh) làm niêm mạc âm đạo mỏng và giảm độ đàn hồi, trong khi Testosterone giảm nhẹ ở nam sau 40 làm kéo dài thời gian khởi động. Bổ sung độ ẩm chuẩn y khoa và ưu tiên tư thế nâng đỡ khớp giúp đời sống chăn gối vẫn viên mãn dài lâu.", "pacing": [{"t": "Chuẩn bị", "d": "Đặt sẵn chất bôi trơn gốc silicon hoặc gốc nước dịu nhẹ không hương liệu ngay tầm tay."}, {"t": "Khởi động", "d": "Dành 15–20 phút dạo đầu ấm áp, chọn tư thế giảm tải gối và cột sống (Nằm nghiêng, Tựa mép giường)."}, {"t": "Theo dõi định kỳ", "d": "Khám phụ khoa/nam khoa định kỳ để được tư vấn nội tiết tại chỗ an toàn nếu khô rát kéo dài."}], "cues": ["“Cơ thể mình giờ thích sự chậm rãi và êm dịu hơn — mình dành thêm thời gian dạo đầu nhé.”", "“Anh/em thấy dùng thêm chút gel dưỡng ẩm này dễ chịu hơn rất nhiều.”"], "reflection": "Điều chỉnh nhỏ nào (thời lượng dạo đầu, tư thế hay bôi trơn) mang lại cảm giác êm ái rõ rệt nhất cho hai bạn?"}, "c7": {"mechanism": "Lệch pha ham muốn thường không phải do thiếu tình yêu mà do sự khác biệt tự nhiên giữa hệ thống Phanh (SIS) và Ga (SES) của hai người. Khi người muốn nhiều hơn thúc ép trong lo âu, hệ thống Phanh của người kia càng khóa chặt — tạo nên vòng lặp Người đuổi – Người né.", "pacing": [{"t": "Ngoài phòng ngủ", "d": "Cùng xem lại Bản đồ Phanh – Ga của nhau để hiểu điều gì làm bạn đời dễ căng thẳng."}, {"t": "Hằng ngày", "d": "Duy trì cái ôm 20 giây và nắm tay 'không kèm kỳ vọng' để gỡ bỏ cơ chế phòng vệ."}, {"t": "Cuối tuần", "d": "Hẹn trước 1 buổi Đêm hẹn hò 30 phút với thỏa thuận an toàn: có thể dừng ở massage bất cứ lúc nào."}], "cues": ["“Em/anh biết mình có nhịp ham muốn khác nhau, mình cùng tìm cách để cả hai đều thấy thoải mái nhé.”", "“Cái ôm này chỉ để thư giãn thôi, không có áp lực gì cả đâu.”"], "reflection": "Khi bạn đời bày tỏ nhu cầu khác mình, điều gì giúp bạn giữ được sự bình tĩnh và tò mò thay vì tổn thương?"}, "c8": {"mechanism": "Bị từ chối thân mật dễ kích hoạt vùng não xử lý nỗi đau xã hội (anterior cingulate cortex), khiến người kia hiểu nhầm là mình không còn hấp dẫn. Công thức 3 phần *Xác nhận tình cảm + Lý do ngắn + Hẹn lại cụ thể* bảo vệ trọn vẹn cảm giác gắn kết an toàn.", "pacing": [{"t": "Ngay lúc nói 'chưa'", "d": "Chạm nhẹ tay bạn đời, mỉm cười dịu và khẳng định tình cảm trước khi nêu lý do mệt/căng thẳng."}, {"t": "Ngay sau đó", "d": "Đề xuất 1 kết nối thay thế nhỏ (ôm 5 phút, tựa đầu nghe nhạc) để không tạo cảm giác bị đẩy ra."}, {"t": "Trong 24–48 giờ", "d": "Chủ động giữ lời hẹn lại (raincheck) để bạn đời thấy mình thật sự được mong đợi."}], "cues": ["“Em rất thích được anh ôm, chỉ là hôm nay em hơi kiệt sức. Mình ôm nhau ngủ rồi tối thứ Sáu em chủ động nhé?”", "“Cảm ơn em đã nói thật với anh, để anh bóp vai cho em dễ ngủ nha.”"], "reflection": "Cách từ chối nào khiến bạn cảm thấy vẫn được yêu thương và tôn trọng thay vì hụt hẫng?"}, "w7": {"mechanism": "Hiệu ứng 'Khán giả tự soi xét' (Spectatoring) chuyển luồng xử lý của não từ vùng cảm giác thân thể (somatosensory cortex) sang vùng đánh giá hình ảnh. Việc quay về cảm nhận xúc giác chủ động và điều chỉnh ánh sáng dịu giúp tắt ngay giọng nói tự phán xét.", "pacing": [{"t": "Trước khi bắt đầu", "d": "Chọn ánh sáng đèn ngủ ấm hoặc trang phục mềm mại khiến chính bạn thấy tự tin, dễ chịu."}, {"t": "Trong lúc gần gũi", "d": "Mỗi khi suy nghĩ tự ti lóe lên, hít sâu và đặt sự chú ý vào bàn tay bạn đời đang chạm ở đâu."}, {"t": "Sau khi kết thúc", "d": "Nhắc mình một điều cơ thể đã giúp bạn tận hưởng trọn vẹn tối nay."}], "cues": ["“Em thích ánh đèn vàng dịu thế này, làm em thấy thoải mái và tự tin hơn hẳn.”", "“Anh thích nhất là ánh mắt và cảm giác ấm áp khi em thả lỏng trong vòng tay anh.”"], "reflection": "Không gian hoặc lời khen cụ thể nào từ bạn đời giúp bạn quên đi sự tự ti và tận hưởng trọn vẹn nhất?"}, "m7": {"mechanism": "Hệ thần kinh tự chủ, giấc ngủ và dược lý học liên kết chặt chẽ với phản ứng sinh lý. Các thuốc nhóm SSRI làm tăng Serotonin (chất ức chế phản xạ hưng phấn/cực khoái), còn thiếu ngủ kéo dài làm tăng Cortisol và giảm Testosterone — hoàn toàn là cơ chế sinh học có thể điều chỉnh cùng bác sĩ.", "pacing": [{"t": "Tuần 1", "d": "Ghi lại giờ ngủ và các thuốc/thực phẩm chức năng đang dùng kèm mức năng lượng vào Nhật ký."}, {"t": "Tuần 2", "d": "Tối ưu vệ sinh giấc ngủ 7–8 tiếng/đêm và giảm caffeine sau 14 giờ chiều."}, {"t": "Khi tái khám", "d": "Mang Bản Tóm tắt Đi khám trao đổi thẳng thắn với bác sĩ về phương án chỉnh liều/đổi thuốc an toàn."}], "cues": ["“Dạo này anh đang uống thuốc/thiếu ngủ nên cơ thể phản hồi hơi chậm, không phải vì giảm cảm xúc với em đâu.”", "“Mình cùng ngủ sớm hơn 30 phút mỗi tối tuần này để hồi lại năng lượng nhé.”"], "reflection": "Giấc ngủ và mức căng thẳng tuần qua của bạn có đang phản ánh trực tiếp lên năng lượng gần gũi không?"}, "c9": {"mechanism": "Sau một khoảng lặng kéo dài nhiều tháng, áp lực 'phải quay lại ngay như cũ' dễ kích hoạt cảm giác gượng gạo và né tránh. Tái kết nối từng nấc thang (từ trò chuyện → chạm đời thường → Sensate Focus → Đêm hẹn hò) giúp hệ thần kinh hai người xây lại cầu nối an toàn tự nhiên.", "pacing": [{"t": "Tuần 1–2", "d": "Mỗi ngày 1 cái ôm 20 giây + 1 nụ hôn 6 giây, kết hợp rút 2 thẻ giao tiếp mức Nhẹ nhàng."}, {"t": "Tuần 3", "d": "Thực hành 2 buổi massage thư giãn vai–lưng 20 phút dưới ánh nến không áp lực đi sâu."}, {"t": "Tuần 4", "d": "Mở lại Đêm hẹn hò 30 phút theo nhịp tự nhiên, ăn mừng từng bước tiến nhỏ."}], "cues": ["“Dạo này tụi mình bận quá nên ít thời gian riêng, em muốn mình bắt đầu lại thật chậm từ những cái ôm mỗi tối nhé.”", "“Dù ban đầu hơi ngượng một chút nhưng được ngồi gần nhau thế này anh thấy rất ấm.”"], "reflection": "Bước nhỏ dễ thực hiện nhất ngay tối nay để hai bạn xích lại gần nhau thêm một chút là gì?"}, "w8": {"mechanism": "Đau nông ở vùng cửa vào thường liên quan đến thiếu độ ẩm, viêm nhẹ hoặc co thắt cơ sàn chậu quá mức (hypertonic); còn đau sâu vùng bụng dưới liên quan đến góc tiếp cận chạm cổ tử cung hoặc bệnh lý phụ khoa (lạc nội mạc tử cung, u xơ). Cố chịu đau sẽ tạo vòng phản xạ co thắt mạn tính.", "pacing": [{"t": "Ngay khi chớm rát/đau", "d": "Dừng lại ngay, thêm chất bôi trơn chuẩn pH và thở bụng thả lỏng sàn chậu 3 nhịp."}, {"t": "Điều chỉnh góc độ", "d": "Đổi sang tư thế kiểm soát độ sâu tốt như Nằm nghiêng song song hoặc Nữ chủ động."}, {"t": "Nếu lặp lại ≥ 3 lần", "d": "Tạo Bản Tóm tắt Đi khám trong mục Nhật ký và thăm khám bác sĩ sản phụ khoa / chuyên gia sàn chậu."}], "cues": ["“Chỗ này em hơi thấy rát/thốn một chút, mình dừng lại vài giây và đổi góc nhẹ hơn nhé.”", "“Cảm ơn anh đã dừng ngay khi em báo — em thấy yên tâm hơn rất nhiều.”"], "reflection": "Nếu từng thấy khó chịu, cảm giác đó xuất hiện ở bên ngoài (nông) hay bên trong (sâu), và vào thời điểm nào của chu kỳ?"}, "w9": {"medicalWarning": "Ngừng quan hệ và liên hệ bác sĩ sản khoa ngay nếu có: ra máu âm đạo tươi/nâu kéo dài, đau quặn bụng dưới từng cơn, tiền sử sảy thai liên tiếp hoặc bác sĩ dặn kiêng do tụ dịch màng nuôi.", "mechanism": "Ở thai kỳ bình thường, nút nhầy cổ tử cung dày đặc đóng vai trò hàng rào cơ học và miễn dịch bảo vệ khoang tử cung. Hormone Progesterone tăng cao giúp làm mềm cơ trơn tử cung nhưng cũng gây buồn ngủ và giảm nhẹ ham muốn trong 3 tháng đầu.", "pacing": [{"t": "Khung giờ", "d": "Chọn buổi sáng muộn hoặc đầu giờ chiều khi cơn ốm nghén dịu nhất thay vì đêm muộn."}, {"t": "Phút 0–10", "d": "Ôm nhẹ, massage chân và lưng dưới; tránh chạm mạnh vùng ngực nếu đang căng tức."}, {"t": "Hậu kỳ", "d": "Nằm nghỉ nghiêng trái 15 phút, uống nước ấm để cơn gò nhẹ sinh lý (nếu có) tự tan."}], "cues": ["“Hôm nay ngực em hơi căng nên anh cứ ôm lưng và hôn nhẹ cổ em thôi nhé.”", "“Cảm ơn anh đã luôn hỏi thăm cảm giác của em trước mỗi nhịp chậm.”"], "reflection": "Khung giờ nào trong ngày mẹ bầu cảm thấy khỏe khoắn và ít buồn nôn nhất để hai vợ chồng dành thời gian gần nhau?"}, "c10": {"medicalWarning": "Tránh nằm ngửa phẳng quá 5–10 phút từ tuần 20 trở đi (hội chứng chèn ép tĩnh mạch chủ dưới). Dừng ngay nếu mẹ thấy chóng mặt, tức bụng, khó thở hoặc đau chói khớp mu.", "mechanism": "Lưu lượng máu vùng chậu tăng mạnh ở tam cá nguyệt 2 làm tăng xung huyết tự nhiên ở âm vật và thành âm đạo, giúp nhiều mẹ bầu đạt độ ẩm và nhạy cảm cao hơn bình thường. Kê gối nghiêng trái giữ nguyên dòng máu nuôi thai tối ưu.", "pacing": [{"t": "Chuẩn bị", "d": "Kê sẵn 2 chiếc gối mềm để nâng đỡ bụng bầu và khớp gối ở tư thế Nằm nghiêng."}, {"t": "Trong lúc gần gũi", "d": "Giữ tốc độ êm đều, để mẹ bầu chủ động điều chỉnh góc độ và biên độ."}, {"t": "Hậu kỳ", "d": "Massage nhẹ bắp chân cho mẹ giúp tăng tuần hoàn máu và giảm chuột rút ban đêm."}], "cues": ["“Kê thêm chiếc gối dưới bụng thế này em thấy nhẹ hẳn lưng, mình giữ góc này nhé.”", "“Em đang thấy rất dễ chịu, anh cứ giữ nhịp chậm rãi như vậy là vừa đẹp.”"], "reflection": "Trong 3 tư thế an toàn (Nằm nghiêng, Nữ chủ động, Tựa mép giường), tư thế nào giúp mẹ bầu thấy nhẹ lưng và thoải mái nhất?"}, "c11": {"medicalWarning": "6 CHỐNG CHỈ ĐỊNH Y KHOA TUYỆT ĐỐI: (1) Nhau tiền đạo / bám thấp; (2) Ra máu âm đạo bất thường; (3) Rỉ ối / vỡ ối; (4) Dọa sinh non / cổ tử cung ngắn; (5) Khâu vòng cổ tử cung; (6) Viêm nhiễm âm đạo chưa điều trị xong.", "mechanism": "Ở 3 tháng cuối, đầu em bé chúc xuống tiểu khung tạo cảm giác nặng vùng chậu. Sự gần gũi không thâm nhập (ôm ấp, massage, kích thích ngoài dịu nhẹ) vẫn giải phóng trọn vẹn Oxytocin giúp mẹ bầu ngủ sâu và giảm lo âu trước ngày sinh.", "pacing": [{"t": "Phút 0–10", "d": "Ngâm chân nước ấm nhẹ (không quá nóng) và massage cổ vai gáy giúp mẹ xả nặng lưng."}, {"t": "Phút 10–20", "d": "Ưu tiên ôm nghiêng song song hoặc âu yếm ngoài nhẹ nhàng theo nhịp thở chậm."}, {"t": "Hậu kỳ", "d": "Nằm nghiêng trái, trò chuyện nhỏ về những điều háo hức khi sắp đón bé."}], "cues": ["“Bụng em giờ hơi nặng nên tối nay mình chỉ ôm nghiêng và massage nhẹ cho dễ ngủ nhé anh.”", "“Được anh bóp chân với ôm lưng thế này em thấy bình an hơn bao giờ hết.”"], "reflection": "Ngay cả khi hạn chế vận động ở cuối thai kỳ, cử chỉ âu yếm nào giúp hai vợ chồng vẫn giữ trọn cảm giác đồng hành?"}, "w10": {"medicalWarning": "Kiêng hoàn toàn quan hệ thâm nhập tối thiểu 6 tuần hậu sản cho đến khi hết sản dịch và bác sĩ khám xác nhận cổ tử cung – vết khâu/vết mổ đã liền tốt. Đi khám ngay nếu đau nhói, chảy máu hoặc vết sẹo sưng nóng.", "mechanism": "Sau sinh, dây chằng nâng đỡ tử cung và cơ sàn chậu cần 3–6 tháng để co hồi hoàn toàn; mô sẹo tầng sinh môn hoặc vết mổ thành bụng có các đầu dây thần kinh đang tái tạo nên rất nhạy cảm với lực căng đột ngột.", "pacing": [{"t": "Tuần 6–8", "d": "Chỉ bắt đầu từ âu yếm ngoài, kiểm tra cảm giác mô vùng chậu không áp lực đi sâu."}, {"t": "Lần đầu quay lại", "d": "Dùng gấp đôi chất bôi trơn chuẩn pH, thở ra thả lỏng sàn chậu (Reverse Kegel) khi bắt đầu."}, {"t": "Tháng 3–6", "d": "Tăng dần biên độ theo độ êm của cơ thể; kết hợp tập phục hồi cơ lõi và sàn chậu đều đặn."}], "cues": ["“Lần đầu sau sinh em hơi hồi hộp một chút, mình đi thật chậm và dừng ngay nếu em thấy cấn nhé.”", "“Mình dùng thêm gel bôi trơn ở đây để mô mềm mại hơn nha anh.”"], "reflection": "Sau sinh, điều gì từ người chồng (sự kiên nhẫn, chia sẻ việc chăm bé hay sự dịu dàng) giúp mẹ cảm thấy sẵn sàng nhất?"}, "w11": {"medicalWarning": "Nếu tình trạng khô rát gây nứt nẻ, chảy máu nhẹ hoặc đau ngay cả khi vệ sinh hằng ngày, hãy trao đổi với bác sĩ sản phụ khoa để được kê kem dưỡng ẩm không hormone hoặc Estrogen tại chỗ liều thấp an toàn cho sữa mẹ.", "mechanism": "Hormone Prolactin duy trì nguồn sữa mẹ nhưng đồng thời làm giảm Estrogen xuống mức rất thấp, khiến thành âm đạo tạm thời mỏng và ít tiết dịch. Đây là cơ chế sinh học tự nhiên và sẽ hồi phục dần khi tần suất bú giảm.", "pacing": [{"t": "Trước 30 phút", "d": "Chồng nhận bế ru bé để mẹ tắm ấm, giải tỏa trạng thái quá tải xúc giác (touched-out)."}, {"t": "Khởi động", "d": "Dùng chất bôi trơn gốc nước/silicon chuẩn pH ngay từ đầu, không chờ cơ thể tự ướt."}, {"t": "Trong lúc gần gũi", "d": "Giữ áo ngực mềm nếu mẹ thoải mái hơn; ưu tiên nhịp chậm và nhiều lời khen ấm áp."}], "cues": ["“Cả ngày em bế bé liên tục nên hơi quá tải xúc giác, anh ôm bé giúp em tắm 20 phút rồi mình ngồi cạnh nhau nhé.”", "“Đang cho con bú nên cơ thể em cần thêm bôi trơn hỗ trợ — không phải em không có cảm xúc đâu.”"], "reflection": "Khoảng thời gian nghỉ tay nào trong ngày giúp mẹ hồi phục lại năng lượng cảm xúc nhanh nhất?"}, "c12": {"medicalWarning": "Lưu ý chọn chất bôi trơn ghi rõ 'Fertility-Friendly' (đẳng trương, không chứa chất diệt tinh trùng). Nên đi khám sức khỏe sinh sản cả hai vợ chồng nếu thả tự nhiên >12 tháng (hoặc >6 tháng nếu vợ ≥35 tuổi).", "mechanism": "Cortisol tăng cao do căng thẳng 'canh giờ rụng trứng' trực tiếp ức chế trục dưới đồi – tuyến yên (HPG) ở cả nam và nữ, đồng thời gây co mạch làm giảm độ cương ở nam. Gần gũi cách ngày trong cửa sổ 5 ngày vừa tối ưu sinh học vừa bảo vệ tâm lý.", "pacing": [{"t": "Cửa sổ rụng trứng", "d": "Duy trì nhịp cách ngày (48 giờ/lần) với 10 phút dạo đầu ấm áp, tắt app theo dõi khi vào phòng ngủ."}, {"t": "Ngoài kỳ rụng trứng", "d": "Giữ ít nhất 1 buổi Đêm hẹn hò chỉ để tận hưởng cảm xúc, hoàn toàn không nói chuyện con cái."}, {"t": "Cuối chu kỳ", "d": "Ôm ấp và nâng đỡ tinh thần nhau dù kết quả tháng đó ra sao."}], "cues": ["“Tối nay mình quên hết lịch với biểu đồ đi nhé, chỉ tập trung tận hưởng buổi tối của hai đứa thôi.”", "“Dù hành trình đón bé mất bao lâu, em/anh vẫn luôn trân trọng từng khoảnh khắc bên nhau.”"], "reflection": "Hai bạn có thể đặt ra 'quy tắc nhỏ' nào để chuyện tìm con không lấn át niềm vui vợ chồng?"}, "c13": {"mechanism": "Hệ thống gắn bó (Oxytocin) thích sự dự đoán được, trong khi hệ thống khám phá – khao khát (Dopamine) lại cần tính mới và khoảng cách vừa đủ. Duy trì bản sắc cá nhân song song với sự gắn bó giúp cả hai mạch thần kinh cùng hoạt động hài hòa.", "pacing": [{"t": "Trong tuần", "d": "Mỗi người dành 2–3 giờ cho sở thích riêng để tái nạp năng lượng tự tin cá nhân."}, {"t": "Trước buổi hẹn", "d": "Tạo độ mong đợi bằng 1 tin nhắn gợi mở từ chiều và tạm gác chủ đề việc nhà sau 20 giờ."}, {"t": "Buổi hẹn", "d": "Thử 1 thẻ câu hỏi Sâu sắc và 1 thay đổi nhỏ về không gian hoặc nhịp chạm."}], "cues": ["“Hôm nay nhìn anh/em say mê làm việc riêng trông cuốn hút lắm.”", "“Tối nay mình tạm cất vai bố mẹ sang một bên, chỉ làm hai người đang hẹn hò thôi nhé.”"], "reflection": "Lần gần nhất bạn nhìn bạn đời bằng ánh mắt tò mò như thuở mới yêu là trong bối cảnh nào?"}, "m8": {"mechanism": "Thụ thể Dopamine D2 ở thể vân (striatum) giảm nhạy cảm khi tiếp xúc lặp lại với kích thích hình ảnh cường độ cao. Việc ngưng tiếp xúc 3–6 tuần kết hợp kích thích xúc giác thực tế giúp thụ thể tự điều chỉnh lên (up-regulation) và phục hồi phản hồi tự nhiên.", "pacing": [{"t": "Tuần 1–2", "d": "Sạc điện thoại ngoài phòng ngủ; thay thói quen lướt màn hình khuya bằng thở chậm hoặc đọc sách."}, {"t": "Tuần 3", "d": "Tập trung hoàn toàn vào cảm giác da thật và hơi ấm của bạn đời trong 15 phút dạo đầu chậm."}, {"t": "Tuần 4", "d": "Đánh giá lại mức độ kết nối và độ nhạy cảm xúc giác trong Nhật ký Lâm sàng."}], "cues": ["“Dạo này anh muốn giảm thời gian dùng điện thoại buổi tối để dành trọn sự tập trung cho em.”", "“Chạm thật chậm như thế này giúp anh cảm nhận rõ từng hơi ấm hơn nhiều.”"], "reflection": "Cảm xúc nào (căng thẳng, chán hay mất ngủ) thường là nguyên nhân gốc dẫn bạn tìm đến màn hình vào buổi tối?"}, "c14": {"mechanism": "Tiếng ồn nền đồng đều (như tiếng mưa rơi hoặc quạt nhẹ) che lấp các âm thanh đột ngột, giúp hạch hạnh nhân ngừng quét nguy cơ 'bị nghe thấy' — từ đó mở khóa hệ thần kinh phó giao cảm cho phép cơ thể thả lỏng sâu.", "pacing": [{"t": "Trước 5 phút", "d": "Chốt cửa êm, bật nhạc nền Piano + trộn lớp Mưa Đêm 50% trong Bảng Âm thanh của Chạm."}, {"t": "Khung giờ linh hoạt", "d": "Ưu tiên sáng cuối tuần hoặc trưa vắng nhà nếu buổi tối quá yên tĩnh và dễ căng thẳng."}, {"t": "Duy trì kết nối", "d": "Giữ những cái ôm ngắn và ánh mắt dịu dàng ban ngày để duy trì dòng cảm xúc liên tục."}], "cues": ["“Em bật chút tiếng mưa với nhạc Piano cho phòng mình ấm và riêng tư hơn nhé.”", "“Cuối tuần này con sang ông bà ngoại, mình dành riêng buổi trưa cho hai đứa nha.”"], "reflection": "Thay đổi nhỏ nào trong phòng ngủ (chốt cửa, đệm đầu giường hay nhạc nền mưa) sẽ giúp bạn yên tâm thả lỏng ngay lập tức?"}, "c15": {"mechanism": "Sau tổn thương niềm tin, hệ thần kinh tự chủ dễ kích hoạt phản xạ phòng vệ (đóng băng hoặc né tránh) khi có tiếp xúc thân mật. Việc trao quyền kiểm soát nhịp độ cho người bị tổn thương giúp não bộ học lại cảm giác an toàn qua từng trải nghiệm tích cực nhỏ.", "pacing": [{"t": "Giai đoạn đầu", "d": "Ưu tiên trò chuyện lắng nghe 20 phút/tuần và các cử chỉ chăm sóc đời thường không áp lực."}, {"t": "Khi bắt đầu ấm lại", "d": "Thực hành nắm tay, ôm 20 giây và massage vai với thỏa thuận dừng ngay bất cứ khi nào cần."}, {"t": "Khi đã sẵn sàng", "d": "Tiến chậm vào Đêm hẹn hò 30 phút, luôn kiểm tra cảm giác an toàn của nhau trước mỗi bước."}], "cues": ["“Anh/em trân trọng tốc độ của em/anh — hôm nay mình chỉ ôm nhau trò chuyện thôi, không cần vội đâu.”", "“Khi thấy em/anh lắng nghe mà không ngắt lời, anh/em thấy lòng mình dịu đi rất nhiều.”"], "reflection": "Hành động nhất quán nhỏ nào hằng ngày sẽ giúp củng cố cảm giác an toàn giữa hai bạn nhất lúc này?"}};
+    const GUIDE_CLINICAL_DEPTH = {"m1": {"mechanism": "Thở bụng sâu kéo dài thì thở ra (tỷ lệ 4–6) kích hoạt dây thần kinh phế vị (Vagus), làm dịu hệ thần kinh giao cảm — vốn là công tắc trực tiếp kích hoạt phản xạ xuất tinh sớm. Đồng thời, thả lỏng nhóm cơ vùng chậu (Reverse Kegel) giúp giảm xung thần kinh quá tải ở dây thần kinh thẹn.", "pacing": [{"t": "Phút 0–5", "d": "Thở bụng chậm 4–6 cùng nhịp thả lỏng vai, hàm và cơ sàn chậu khi bắt đầu ôm hôn."}, {"t": "Phút 5–15", "d": "Giữ mức hưng phấn ở thang 6–7/10; khi chạm 8/10 thì chậm lại 15 giây kết hợp thở ra dài."}, {"t": "Hậu kỳ", "d": "Ôm chậm và giữ nhịp thở đều để hệ thần kinh ghi nhớ trạng thái làm chủ tự nhiên."}], "cues": ["“Anh muốn dừng lại một chút để ngắm em và tận hưởng cảm giác này lâu hơn.”", "“Mình đổi sang nhịp thật chậm nhé, anh thích cảm nhận từng chuyển động cùng em.”"], "reflection": "Ở thang cảm giác nào (6, 7 hay 8/10) bạn nhận ra mình dễ làm chủ hơi thở nhất mà không bị căng cứng?"}, "m2": {"mechanism": "Phản ứng hưng phấn của nữ giới thể hiện rõ qua hệ thần kinh tự chủ: nhịp thở chuyển từ ngực sang sâu hơn, da vùng cổ–ngực ửng hồng (sex flush) và cơ hông thả lỏng hướng về phía bạn đời. Quan sát các tín hiệu phi ngôn ngữ này giúp điều chỉnh lực chạm chính xác hơn lời đoán.", "pacing": [{"t": "Phút 0–5", "d": "Quan sát độ mềm của vai và hơi thở của nàng khi vuốt nhẹ vùng gáy, eo và đùi ngoài."}, {"t": "Phút 5–15", "d": "Khi hơi thở nàng sâu hơn và hông hơi nâng lên, giữ nguyên nhịp chạm ổn định thay vì tăng tốc đột ngột."}, {"t": "Hậu kỳ", "d": "Hỏi nhẹ 1 câu cụ thể về điểm chạm khiến nàng dễ chịu nhất hôm nay."}], "cues": ["“Lực tay như thế này có vừa êm với em không, hay em thích chậm hơn một chút?”", "“Anh thấy em thở sâu hơn khi chạm ở đây — em có muốn anh giữ nguyên nhịp này không?”"], "reflection": "Tín hiệu cơ thể nào của bạn đời (hơi thở, bàn tay, nhịp hông) giúp bạn nhận ra cô ấy đang thật sự thả lỏng?"}, "m3": {"mechanism": "Khác với phản ứng nhanh ở nam, hệ mạch máu vùng chậu nữ thường cần 12–20 phút kích thích liên tục để bơm máu đầy vào phức hợp âm vật (clitoral complex) và tuyến tiết dịch tự nhiên. Dạo đầu đủ lâu giúp giảm hoàn toàn ma sát và nhân đôi độ nhạy cảm giác.", "pacing": [{"t": "Phút 0–5", "d": "Làm ấm tay, tập trung hoàn toàn vào vùng ngoài (vai, gáy, sống lưng, lòng bàn tay) không vội chạm vùng trung tâm."}, {"t": "Phút 5–15", "d": "Chuyển dần sang đùi trong, hông và kích thích nhẹ bên ngoài với nhịp đều, kết hợp hôn chậm."}, {"t": "Sau phút 15", "d": "Chỉ chuyển bước khi nàng chủ động phát tín hiệu sẵn sàng và cơ thể đã đủ ẩm mượt."}], "cues": ["“Tối nay không vội gì cả, em cứ nhắm mắt thả lỏng để anh chăm sóc em nhé.”", "“Em thích anh chạm nhẹ lướt qua hay nhấn ấm sâu hơn ở vùng lưng dưới?”"], "reflection": "Khi kéo dài dạo đầu thêm 5–10 phút, sự khác biệt lớn nhất bạn cảm nhận ở cả hai là gì?"}, "m4": {"mechanism": "Phản ứng cương là một chỉ số cực nhạy của sức khỏe nội mô mạch máu và cân bằng hormone Testosterone – Cortisol. Giấc ngủ sâu (REM) là lúc 70% lượng Testosterone ban ngày được tái tổng hợp, còn vận động aerobic giúp tăng Nitric Oxide làm giãn mạch vùng chậu.", "pacing": [{"t": "Ban ngày", "d": "Duy trì 30 phút đi bộ nhanh hoặc tập kháng lực nhẹ; hạn chế ngồi liên tục quá 60 phút gây chèn ép vùng chậu."}, {"t": "Buổi tối", "d": "Tắt màn hình sáng gắt trước ngủ 45 phút, tránh rượu bia nặng sát giờ gần gũi vì làm ức chế thần kinh."}, {"t": "Cuối tuần", "d": "Ưu tiên gần gũi vào buổi sáng sớm khi đỉnh Testosterone tự nhiên đạt cao nhất."}], "cues": ["“Hôm nay anh ngủ sâu nên thấy nhiều năng lượng quá, sáng cuối tuần mình nán lại giường thêm chút nhé.”", "“Tối nay anh hơi đuối sức, mình ôm nhau ngủ sớm để mai thật trọn vẹn được không em?”"], "reflection": "Thói quen nào trong tuần (giấc ngủ, rượu bia hay áp lực công việc) ảnh hưởng rõ nhất đến năng lượng của bạn?"}, "w1": {"mechanism": "Vỏ não trước trán — nơi xử lý danh sách việc nhà và nỗi lo âu — hoạt động đối kháng trực tiếp với vùng não xử lý khoái cảm (hệ viền). Việc giảm tải tâm trí giúp hạ Cortisol và tắt chế độ tự giám sát để cơ thể tiếp nhận tín hiệu xúc giác trọn vẹn.", "pacing": [{"t": "Phút 0–5", "d": "Đặt điện thoại ra xa, tắm nước ấm hoặc thở 4-7-8 ba vòng để khép lại các suy nghĩ ban ngày."}, {"t": "Phút 5–15", "d": "Đưa toàn bộ sự chú ý về 3 cảm giác thật: hơi ấm làn da, mùi hương dịu và nhịp tim của bạn đời."}, {"t": "Hậu kỳ", "d": "Ghi nhận cảm giác dễ chịu trong cơ thể mà không tự chấm điểm màn thể hiện của bản thân."}], "cues": ["“Cho em 5 phút ôm anh im lặng trước nhé, để đầu óc em trôi hết chuyện công việc đã.”", "“Ở bên anh thế này em thấy rất an toàn và nhẹ nhõm.”"], "reflection": "Điều nhỏ nào trước giờ đi ngủ giúp tâm trí bạn chuyển từ chế độ 'làm việc' sang 'thư giãn' nhanh nhất?"}, "w2": {"mechanism": "Chủ động gửi tín hiệu thân mật không chỉ kích hoạt hệ thống 'Ga' (SES) ở bạn đời mà còn giúp chính bạn nắm quyền điều chỉnh tốc độ, ánh sáng và độ sâu — qua đó làm giảm lo âu mất kiểm soát và tăng mạnh cảm giác tự tin cơ thể.", "pacing": [{"t": "Trước đó 2 giờ", "d": "Gửi một tin nhắn ngắn ấm áp hoặc một cái chạm nhẹ ở eo khi lướt qua nhau để tạo nhịp dẫn."}, {"t": "Phút 0–5", "d": "Dẫn tay bạn đời đặt lên vùng bạn thích được chạm và chủ động điều chỉnh tốc độ hôn."}, {"t": "Trong lúc gần gũi", "d": "Giữ nhịp độ của riêng bạn bằng ánh mắt, hơi thở và chuyển động hông tự nhiên."}], "cues": ["“Tối nay em muốn là người bắt đầu trước, anh cứ thả lỏng để em dẫn nhịp nhé.”", "“Em thích cảm giác khi anh đặt tay ngay đây và giữ thật chậm.”"], "reflection": "Cách chủ động nào (tin nhắn, ánh mắt hay dẫn tay) khiến bạn cảm thấy tự nhiên và thoải mái nhất?"}, "w3": {"mechanism": "Não bộ tiếp nhận phản hồi tích cực ('Em thích kiểu này') hiệu quả hơn nhiều so với lời phê bình ('Anh làm sai rồi'). Dùng cấu trúc 'Em thích…' giúp kích thích Dopamine ở bạn đời và loại bỏ tâm lý phòng thủ, biến giao tiếp thành một phần của khoái cảm.", "pacing": [{"t": "Ngoài phòng ngủ", "d": "Chia sẻ 1–2 sở thích chung lúc cả hai đang thư giãn (ví dụ dùng Bảng Đồng điệu Yes/Maybe/No)."}, {"t": "Ngay lúc gần gũi", "d": "Dùng hướng dẫn ngắn 3–5 từ ('nhẹ hơn chút', 'chậm lại', 'ngay đó rất thích') kết hợp dẫn tay trực tiếp."}, {"t": "Sau khi kết thúc", "d": "Khen cụ thể 1 điều bạn đời làm rất tốt hôm nay để củng cố thói quen đó."}], "cues": ["“Ngay chỗ này rất dễ chịu, anh giữ nguyên nhịp nhẹ như vậy thêm chút nữa nhé.”", "“Em muốn thử chậm hơn một nửa tốc độ hiện tại, cảm giác sẽ sâu hơn nhiều.”"], "reflection": "Một mong muốn nhỏ nào bạn vẫn còn ngại nói ra nhưng biết chắc sẽ giúp cả hai thấy êm dịu hơn?"}, "w4": {"mechanism": "Hệ vi sinh âm đạo khỏe mạnh duy trì độ pH acid tự nhiên từ 3.8–4.5 nhờ lợi khuẩn Lactobacillus. Song song đó, cơ sàn chậu khỏe nhưng linh hoạt (biết cả siết lẫn thả lỏng hoàn toàn) quyết định lưu lượng máu, độ đàn hồi và khả năng tránh đau rát.", "pacing": [{"t": "Hằng ngày", "d": "Vệ sinh ngoài bằng nước sạch hoặc dung dịch pH 3.8–4.5 không hương liệu; mặc đồ lót cotton thoáng khí."}, {"t": "5 phút/ngày", "d": "Tập luân phiên 5 nhịp Kegel nhẹ và 5 nhịp Reverse Kegel thả lỏng theo hơi thở bụng."}, {"t": "Sau gần gũi", "d": "Đi tiểu nhẹ trong vòng 15–30 phút và rửa nhẹ bên ngoài bằng nước ấm để phòng viêm tiết niệu."}], "cues": ["“Mình dùng thêm một chút gel bôi trơn gốc nước nhé, sẽ êm và mượt hơn hẳn đấy.”", "“Đợi em 2 nhịp thở thả lỏng vùng bụng dưới rồi mình tiếp tục chậm thôi nhé.”"], "reflection": "Bạn đang cảm thấy cơ sàn chậu của mình cần tập tăng sức bền (siết) hay tập thả lỏng giảm căng tức hơn?"}, "c1": {"mechanism": "Ánh sáng vàng ấm (2200K–2700K) không ức chế Melatonin như ánh đèn trắng xanh, đồng thời kích thích hệ thần kinh phó giao cảm. Kết hợp mùi hương dịu (oải hương, gỗ đàn hương) và nhiệt độ phòng 24–26°C giúp giảm tức thì các yếu tố gây xao nhãng (nút Phanh).", "pacing": [{"t": "Trước 15 phút", "d": "Dọn gọn bề mặt cạnh giường, tắt đèn trần, bật đèn ngủ ấm hoặc nến thơm an toàn."}, {"t": "Trước 5 phút", "d": "Chuyển điện thoại sang chế độ Không làm phiền, bật nhạc nền Piano Ánh Nến ở mức âm lượng 40–50%."}, {"t": "Bắt đầu", "d": "Dành 2 phút đầu chỉ ôm nhau hít sâu để cùng cảm nhận không gian riêng tư."}], "cues": ["“Em bật đèn vàng với chút nhạc Piano rồi, tối nay mình gác điện thoại sang một bên nhé.”", "“Căn phòng ấm áp thế này làm anh thấy mọi mệt mỏi cả ngày tan biến hết.”"], "reflection": "Yếu tố không gian nào (ánh sáng, âm nhạc, mùi hương hay sự gọn gàng) giúp bạn dễ mở lòng nhất?"}, "c2": {"mechanism": "Khi hai người chủ động đồng bộ nhịp thở và giao tiếp ánh mắt trong 60 giây, nhịp tim có xu hướng cộng hưởng sinh lý (physiological synchrony) và nồng độ Oxytocin tăng mạnh — tạo cảm giác hòa làm một sâu sắc hơn nhiều so với kỹ thuật thuần cơ học.", "pacing": [{"t": "Phút 0–5", "d": "Ôm áp ngực và cố tình thở cùng một nhịp trong 8–10 hơi thở sâu."}, {"t": "Phút 5–15", "d": "Luân phiên người dẫn nhịp và người theo nhịp, giữ giao tiếp ánh mắt dịu dàng ở những khoảng dừng."}, {"t": "Cao trào", "d": "Ưu tiên sự kết nối và cảm giác chung thay vì chạy theo kịch bản phải đạt đỉnh cùng một giây."}], "cues": ["“Mình thử thở cùng một nhịp với nhau vài hơi nhé, cảm giác rất gần.”", "“Nhìn vào mắt anh một chút nào — anh đang ở ngay đây cùng em.”"], "reflection": "Khoảnh khắc nào trong buổi gần gũi gần nhất khiến bạn thấy hai người thực sự 'đồng điệu' với nhau?"}, "c3": {"mechanism": "Ngay sau cực khoái, não bộ tiết ra đỉnh Oxytocin và Prolactin (hormone gắn kết và thư giãn sâu). Đây là 'cửa sổ vàng sinh học' kéo dài 10–15 phút; nếu một người vội vàng cầm điện thoại hoặc quay lưng đi, sự tụt giảm đột ngột dễ tạo cảm giác trống trải.", "pacing": [{"t": "Phút 0–3", "d": "Nằm ôm dịu, vuốt nhẹ tóc hoặc lưng, để nhịp tim cả hai hạ dần tự nhiên."}, {"t": "Phút 3–7", "d": "Uống một ngụm nước ấm, đắp chăn mỏng nếu phòng lạnh và vệ sinh nhẹ nhàng khi sẵn sàng."}, {"t": "Phút 7–10", "d": "Nói một lời cảm ơn hoặc chia sẻ ngắn cảm giác dễ chịu nhất vừa trải qua."}], "cues": ["“Cảm ơn em/anh vì buổi tối thật dịu dàng — nằm ôm nhau thêm vài phút nữa nhé.”", "“Khoảnh khắc lúc nãy làm em thấy được yêu thương vô cùng.”"], "reflection": "Sau khi gần gũi, kiểu chăm sóc hậu kỳ nào (ôm im lặng, trò chuyện nhỏ hay uống nước ấm) khiến bạn thấy trọn vẹn nhất?"}, "c4": {"mechanism": "Theo tâm lý học thần kinh, sự quen thuộc lâu năm nuôi dưỡng Oxytocin (an toàn) nhưng làm giảm Dopamine (hứng thú mới mẻ). Chỉ cần thay đổi 1 biến số nhỏ (khung giờ, không gian, trò chơi thẻ câu hỏi hoặc một kỹ thuật chạm mới) là đủ tái kích hoạt mạch Dopamine.", "pacing": [{"t": "Trong tuần", "d": "Tạo sự mong đợi bằng một lời hẹn tối thứ Sáu hoặc cùng rút 2 thẻ câu hỏi Lãng mạn."}, {"t": "Đêm hẹn hò", "d": "Bật chế độ Đêm hẹn hò 30 phút để thoát khỏi kịch bản quen thuộc vội vàng."}, {"t": "Sau buổi hẹn", "d": "Cùng lưu lại 1 điều mới mẻ mà cả hai đều thích cho lần tiếp theo."}], "cues": ["“Tối cuối tuần mình đổi gió thử một bài massage mới trong cẩm nang nhé?”", "“Dù ở bên nhau lâu rồi, có những lúc em vẫn thấy rung động với anh như ngày đầu.”"], "reflection": "Một thay đổi nhỏ và an toàn nào bạn muốn cùng bạn đời thử nghiệm trong tuần này?"}, "w5": {"mechanism": "Phần nhìn thấy bên ngoài của âm vật chỉ là đầu nổi (~10–20%); toàn bộ phức hợp âm vật dài 9–11 cm với hai chân (crura) và bầu tiền đình (vestibular bulbs) ôm trọn thành trước âm đạo. Đó là lý do hơn 70–80% phụ nữ cần kích thích đồng thời bên ngoài mới đạt cực khoái trọn vẹn.", "pacing": [{"t": "Phút 0–10", "d": "Kích thích gián tiếp qua lớp da xung quanh bằng lực nhẹ và chất bôi trơn mượt trước khi chạm trực tiếp."}, {"t": "Phút 10–20", "d": "Duy trì nhịp xoay tròn hoặc rung nhẹ đều đặn bên ngoài, tránh thay đổi kiểu chạm khi cảm giác đang dâng cao."}, {"t": "Kết hợp tư thế", "d": "Ưu tiên góc tiếp xúc áp sát xương mu như tư thế CAT (Mặt đối mặt nâng hông) hoặc Nữ chủ động."}], "cues": ["“Khi kết hợp chạm nhẹ bên ngoài cùng lúc thế này, cảm giác sâu và rõ hơn hẳn.”", "“Anh giữ nguyên nhịp đều này nhé, đừng đổi nhanh quá.”"], "reflection": "Kiểu lực chạm nào (nhẹ lướt, xoay tròn rộng hay áp lực ấm ổn định) phù hợp với độ nhạy của cơ thể bạn nhất?"}, "m5": {"mechanism": "Áp lực hiệu suất ('phải giữ thật lâu', 'phải hoàn hảo') kích hoạt hạch hạnh nhân tiết Adrenaline, gây co thắt mạch máu ngoại vi và làm gián đoạn tín hiệu phó giao cảm duy trì độ cương. Chuyển mục tiêu từ 'trình diễn' sang 'trải nghiệm giác quan' sẽ phá vỡ ngay vòng xoáy lo âu.", "pacing": [{"t": "Trước khi bắt đầu", "d": "Thả lỏng hoàn toàn vùng bụng dưới và đùi trong; nhớ rằng gần gũi không phải một bài thi."}, {"t": "Nếu thấy mất tập trung", "d": "Dừng nhịp vài chục giây, quay về hôn hoặc massage cho bạn đời để não bộ hạ Adrenaline."}, {"t": "Duy trì lâu dài", "d": "Thực hành Sensate Focus 2 buổi để làm quen lại với khoái cảm không áp lực."}], "cues": ["“Hôm nay đầu óc anh hơi căng một chút, mình đi thật chậm và tận hưởng cảm giác chạm trước nhé.”", "“Ở cạnh em anh thấy rất thoải mái, không cần phải vội vàng gì cả.”"], "reflection": "Khi bạn bỏ bớt suy nghĩ 'phải chứng tỏ bản thân', cơ thể bạn phản hồi dễ chịu hơn ở điểm nào?"}, "c5": {"mechanism": "Mô hình tròn của BS. Rosemary Basson chứng minh rằng ham muốn đáp ứng (Responsive Desire) là chuẩn sinh lý cực kỳ phổ biến ở cả nam và nữ trong mối quan hệ dài lâu: não bộ chỉ kích hoạt mong muốn SAU khi đã nhận được bối cảnh an toàn và kích thích dễ chịu.", "pacing": [{"t": "Bước khởi động", "d": "Đừng chờ 'tự dưng có hứng' — hãy đồng ý mở lòng với 10 phút ôm ấm không cam kết."}, {"t": "Phút 5–15", "d": "Lắng nghe xem cơ thể có bắt đầu ấm lên và muốn tiến thêm không khi được chạm dịu nhẹ."}, {"t": "Tôn trọng kết quả", "d": "Nếu cảm hứng chưa đến, vui vẻ dừng ở cái ôm ấm áp mà không ai thấy có lỗi."}], "cues": ["“Hiện tại em chưa thấy có hứng ngay, nhưng em rất muốn mình ôm nhau nghe nhạc 10 phút xem cơ thể thế nào nhé.”", "“Mình cứ bắt đầu từ massage vai nhẹ nhàng thôi, đến đâu hay đến đó.”"], "reflection": "Trong quá khứ, đã bao nhiêu lần bạn bắt đầu từ trạng thái 'bình thường' nhưng sau 10 phút ôm ấm lại thấy rất trọn vẹn?"}, "w6": {"mechanism": "Phản xạ cực khoái cần sự buông lỏng hoàn toàn của vỏ não kiểm soát (prefrontal deactivation). Khi người phụ nữ lo lắng 'mình lâu quá có làm bạn đời mệt không', não bộ tự động đóng mạch khoái cảm. Sự kiên nhẫn, đủ ẩm mượt và tập trung vào hành trình sẽ mở khóa tự nhiên.", "pacing": [{"t": "Phút 0–10", "d": "Tạo cam kết 'tối nay không đặt KPI cực khoái', chỉ tập trung tận hưởng từng cảm giác dễ chịu."}, {"t": "Phút 10–20", "d": "Thả lỏng hàm, thở ra thành tiếng nhẹ khi cảm giác dâng lên, kết hợp kích thích ngoài ổn định."}, {"t": "Sau thực hành", "d": "Ghi nhớ góc độ hoặc nhịp chạm đã mang lại cảm giác mạnh nhất để lặp lại lần sau."}], "cues": ["“Tối nay mình chỉ tận hưởng cảm giác gần gũi thôi nhé, không cần đặt áp lực phải đạt đỉnh đâu.”", "“Em thích giữ nhịp đều như thế này thêm vài phút nữa, đừng lo em thấy rất dễ chịu.”"], "reflection": "Rào cản nào thường kéo bạn ra khỏi cảm giác nhất: lo cho bạn đời, thiếu thời gian dạo đầu hay căng thẳng suy nghĩ?"}, "m6": {"mechanism": "Tiếp xúc lặp lại với nội dung kích thích siêu bình thường (supernormal stimuli) làm tăng ngưỡng Dopamine cơ sở, khiến não bộ giảm nhạy cảm với kích thích tinh tế ngoài đời thực (hơi ấm, mùi hương, giọng nói thật). Sau 3–6 tuần giảm/ngưng và tập trung xúc giác thật, thụ thể Dopamine phục hồi rất tốt.", "pacing": [{"t": "Tuần 1–2", "d": "Gỡ bỏ thói quen xem nội dung kích thích mạnh khi căng thẳng hoặc mất ngủ; thay bằng vận động/đọc sách."}, {"t": "Tuần 3–4", "d": "Chuyển hướng chú ý vào cảm giác thật trên da, hơi thở và ánh mắt bạn đời qua bài tập Sensate Focus."}, {"t": "Duy trì", "d": "Giữ nhịp sống cân bằng để não bộ ưu tiên phần thưởng kết nối cảm xúc thật."}], "cues": ["“Thời gian này anh muốn tập trung hoàn toàn vào cảm giác thật khi ở bên em, mình đi chậm lại nhé.”", "“Hơi ấm và giọng nói của em làm anh thấy gần gũi hơn tất cả.”"], "reflection": "Bạn thường tìm đến nội dung số vào lúc nào (chán, căng thẳng hay mất ngủ) và có thể thay bằng thói quen lành mạnh nào?"}, "c6": {"mechanism": "Sự suy giảm tự nhiên của Estrogen (ở nữ tuổi tiền mãn kinh) làm niêm mạc âm đạo mỏng và giảm độ đàn hồi, trong khi Testosterone giảm nhẹ ở nam sau 40 làm kéo dài thời gian khởi động. Bổ sung độ ẩm chuẩn y khoa và ưu tiên tư thế nâng đỡ khớp giúp đời sống chăn gối vẫn viên mãn dài lâu.", "pacing": [{"t": "Chuẩn bị", "d": "Đặt sẵn chất bôi trơn gốc silicon hoặc gốc nước dịu nhẹ không hương liệu ngay tầm tay."}, {"t": "Khởi động", "d": "Dành 15–20 phút dạo đầu ấm áp, chọn tư thế giảm tải gối và cột sống (Nằm nghiêng, Tựa mép giường)."}, {"t": "Theo dõi định kỳ", "d": "Khám phụ khoa/nam khoa định kỳ để được tư vấn nội tiết tại chỗ an toàn nếu khô rát kéo dài."}], "cues": ["“Cơ thể mình giờ thích sự chậm rãi và êm dịu hơn — mình dành thêm thời gian dạo đầu nhé.”", "“Anh/em thấy dùng thêm chút gel dưỡng ẩm này dễ chịu hơn rất nhiều.”"], "reflection": "Điều chỉnh nhỏ nào (thời lượng dạo đầu, tư thế hay bôi trơn) mang lại cảm giác êm ái rõ rệt nhất cho hai bạn?"}, "c7": {"mechanism": "Lệch pha ham muốn thường không phải do thiếu tình yêu mà do sự khác biệt tự nhiên giữa hệ thống Phanh (SIS) và Ga (SES) của hai người. Khi người muốn nhiều hơn thúc ép trong lo âu, hệ thống Phanh của người kia càng khóa chặt — tạo nên vòng lặp Người đuổi – Người né.", "pacing": [{"t": "Ngoài phòng ngủ", "d": "Cùng xem lại Bản đồ Phanh – Ga của nhau để hiểu điều gì làm bạn đời dễ căng thẳng."}, {"t": "Hằng ngày", "d": "Duy trì cái ôm 20 giây và nắm tay 'không kèm kỳ vọng' để gỡ bỏ cơ chế phòng vệ."}, {"t": "Cuối tuần", "d": "Hẹn trước 1 buổi Đêm hẹn hò 30 phút với thỏa thuận an toàn: có thể dừng ở massage bất cứ lúc nào."}], "cues": ["“Em/anh biết mình có nhịp ham muốn khác nhau, mình cùng tìm cách để cả hai đều thấy thoải mái nhé.”", "“Cái ôm này chỉ để thư giãn thôi, không có áp lực gì cả đâu.”"], "reflection": "Khi bạn đời bày tỏ nhu cầu khác mình, điều gì giúp bạn giữ được sự bình tĩnh và tò mò thay vì tổn thương?"}, "c8": {"mechanism": "Bị từ chối thân mật dễ kích hoạt vùng não xử lý nỗi đau xã hội (anterior cingulate cortex), khiến người kia hiểu nhầm là mình không còn hấp dẫn. Công thức 3 phần *Xác nhận tình cảm + Lý do ngắn + Hẹn lại cụ thể* bảo vệ trọn vẹn cảm giác gắn kết an toàn.", "pacing": [{"t": "Ngay lúc nói 'chưa'", "d": "Chạm nhẹ tay bạn đời, mỉm cười dịu và khẳng định tình cảm trước khi nêu lý do mệt/căng thẳng."}, {"t": "Ngay sau đó", "d": "Đề xuất 1 kết nối thay thế nhỏ (ôm 5 phút, tựa đầu nghe nhạc) để không tạo cảm giác bị đẩy ra."}, {"t": "Trong 24–48 giờ", "d": "Chủ động giữ lời hẹn lại (raincheck) để bạn đời thấy mình thật sự được mong đợi."}], "cues": ["“Em rất thích được anh ôm, chỉ là hôm nay em hơi kiệt sức. Mình ôm nhau ngủ rồi tối thứ Sáu em chủ động nhé?”", "“Cảm ơn em đã nói thật với anh, để anh bóp vai cho em dễ ngủ nha.”"], "reflection": "Cách từ chối nào khiến bạn cảm thấy vẫn được yêu thương và tôn trọng thay vì hụt hẫng?"}, "w7": {"mechanism": "Hiệu ứng 'Khán giả tự soi xét' (Spectatoring) chuyển luồng xử lý của não từ vùng cảm giác thân thể (somatosensory cortex) sang vùng đánh giá hình ảnh. Việc quay về cảm nhận xúc giác chủ động và điều chỉnh ánh sáng dịu giúp tắt ngay giọng nói tự phán xét.", "pacing": [{"t": "Trước khi bắt đầu", "d": "Chọn ánh sáng đèn ngủ ấm hoặc trang phục mềm mại khiến chính bạn thấy tự tin, dễ chịu."}, {"t": "Trong lúc gần gũi", "d": "Mỗi khi suy nghĩ tự ti lóe lên, hít sâu và đặt sự chú ý vào bàn tay bạn đời đang chạm ở đâu."}, {"t": "Sau khi kết thúc", "d": "Nhắc mình một điều cơ thể đã giúp bạn tận hưởng trọn vẹn tối nay."}], "cues": ["“Em thích ánh đèn vàng dịu thế này, làm em thấy thoải mái và tự tin hơn hẳn.”", "“Anh thích nhất là ánh mắt và cảm giác ấm áp khi em thả lỏng trong vòng tay anh.”"], "reflection": "Không gian hoặc lời khen cụ thể nào từ bạn đời giúp bạn quên đi sự tự ti và tận hưởng trọn vẹn nhất?"}, "m7": {"mechanism": "Hệ thần kinh tự chủ, giấc ngủ và dược lý học liên kết chặt chẽ với phản ứng sinh lý. Các thuốc nhóm SSRI làm tăng Serotonin (chất ức chế phản xạ hưng phấn/cực khoái), còn thiếu ngủ kéo dài làm tăng Cortisol và giảm Testosterone — hoàn toàn là cơ chế sinh học có thể điều chỉnh cùng bác sĩ.", "pacing": [{"t": "Tuần 1", "d": "Ghi lại giờ ngủ và các thuốc/thực phẩm chức năng đang dùng kèm mức năng lượng vào Nhật ký."}, {"t": "Tuần 2", "d": "Tối ưu vệ sinh giấc ngủ 7–8 tiếng/đêm và giảm caffeine sau 14 giờ chiều."}, {"t": "Khi tái khám", "d": "Mang Bản Tóm tắt Đi khám trao đổi thẳng thắn với bác sĩ về phương án chỉnh liều/đổi thuốc an toàn."}], "cues": ["“Dạo này anh đang uống thuốc/thiếu ngủ nên cơ thể phản hồi hơi chậm, không phải vì giảm cảm xúc với em đâu.”", "“Mình cùng ngủ sớm hơn 30 phút mỗi tối tuần này để hồi lại năng lượng nhé.”"], "reflection": "Giấc ngủ và mức căng thẳng tuần qua của bạn có đang phản ánh trực tiếp lên năng lượng gần gũi không?"}, "c9": {"mechanism": "Sau một khoảng lặng kéo dài nhiều tháng, áp lực 'phải quay lại ngay như cũ' dễ kích hoạt cảm giác gượng gạo và né tránh. Tái kết nối từng nấc thang (từ trò chuyện → chạm đời thường → Sensate Focus → Đêm hẹn hò) giúp hệ thần kinh hai người xây lại cầu nối an toàn tự nhiên.", "pacing": [{"t": "Tuần 1–2", "d": "Mỗi ngày 1 cái ôm 20 giây + 1 nụ hôn 6 giây, kết hợp rút 2 thẻ giao tiếp mức Nhẹ nhàng."}, {"t": "Tuần 3", "d": "Thực hành 2 buổi massage thư giãn vai–lưng 20 phút dưới ánh nến không áp lực đi sâu."}, {"t": "Tuần 4", "d": "Mở lại Đêm hẹn hò 30 phút theo nhịp tự nhiên, ăn mừng từng bước tiến nhỏ."}], "cues": ["“Dạo này tụi mình bận quá nên ít thời gian riêng, em muốn mình bắt đầu lại thật chậm từ những cái ôm mỗi tối nhé.”", "“Dù ban đầu hơi ngượng một chút nhưng được ngồi gần nhau thế này anh thấy rất ấm.”"], "reflection": "Bước nhỏ dễ thực hiện nhất ngay tối nay để hai bạn xích lại gần nhau thêm một chút là gì?"}, "w8": {"mechanism": "Đau nông ở vùng cửa vào thường liên quan đến thiếu độ ẩm, viêm nhẹ hoặc co thắt cơ sàn chậu quá mức (hypertonic); còn đau sâu vùng bụng dưới liên quan đến góc tiếp cận chạm cổ tử cung hoặc bệnh lý phụ khoa (lạc nội mạc tử cung, u xơ). Cố chịu đau sẽ tạo vòng phản xạ co thắt mạn tính.", "pacing": [{"t": "Ngay khi chớm rát/đau", "d": "Dừng lại ngay, thêm chất bôi trơn chuẩn pH và thở bụng thả lỏng sàn chậu 3 nhịp."}, {"t": "Điều chỉnh góc độ", "d": "Đổi sang tư thế kiểm soát độ sâu tốt như Nằm nghiêng song song hoặc Nữ chủ động."}, {"t": "Nếu lặp lại ≥ 3 lần", "d": "Tạo Bản Tóm tắt Đi khám trong mục Nhật ký và thăm khám bác sĩ sản phụ khoa / chuyên gia sàn chậu."}], "cues": ["“Chỗ này em hơi thấy rát/thốn một chút, mình dừng lại vài giây và đổi góc nhẹ hơn nhé.”", "“Cảm ơn anh đã dừng ngay khi em báo — em thấy yên tâm hơn rất nhiều.”"], "reflection": "Nếu từng thấy khó chịu, cảm giác đó xuất hiện ở bên ngoài (nông) hay bên trong (sâu), và vào thời điểm nào của chu kỳ?"}, "w9": {"medicalWarning": "Ngừng quan hệ và liên hệ bác sĩ sản khoa ngay nếu có: ra máu âm đạo tươi/nâu kéo dài, đau quặn bụng dưới từng cơn, tiền sử sảy thai liên tiếp hoặc bác sĩ dặn kiêng do tụ dịch màng nuôi.", "mechanism": "Ở thai kỳ bình thường, nút nhầy cổ tử cung dày đặc đóng vai trò hàng rào cơ học và miễn dịch bảo vệ khoang tử cung. Hormone Progesterone tăng cao giúp làm mềm cơ trơn tử cung nhưng cũng gây buồn ngủ và giảm nhẹ ham muốn trong 3 tháng đầu.", "pacing": [{"t": "Khung giờ", "d": "Chọn buổi sáng muộn hoặc đầu giờ chiều khi cơn ốm nghén dịu nhất thay vì đêm muộn."}, {"t": "Phút 0–10", "d": "Ôm nhẹ, massage chân và lưng dưới; tránh chạm mạnh vùng ngực nếu đang căng tức."}, {"t": "Hậu kỳ", "d": "Nằm nghỉ nghiêng trái 15 phút, uống nước ấm để cơn gò nhẹ sinh lý (nếu có) tự tan."}], "cues": ["“Hôm nay ngực em hơi căng nên anh cứ ôm lưng và hôn nhẹ cổ em thôi nhé.”", "“Cảm ơn anh đã luôn hỏi thăm cảm giác của em trước mỗi nhịp chậm.”"], "reflection": "Khung giờ nào trong ngày mẹ bầu cảm thấy khỏe khoắn và ít buồn nôn nhất để hai vợ chồng dành thời gian gần nhau?"}, "c10": {"medicalWarning": "Tránh nằm ngửa phẳng quá 5–10 phút từ tuần 20 trở đi (hội chứng chèn ép tĩnh mạch chủ dưới). Dừng ngay nếu mẹ thấy chóng mặt, tức bụng, khó thở hoặc đau chói khớp mu.", "mechanism": "Lưu lượng máu vùng chậu tăng mạnh ở tam cá nguyệt 2 làm tăng xung huyết tự nhiên ở âm vật và thành âm đạo, giúp nhiều mẹ bầu đạt độ ẩm và nhạy cảm cao hơn bình thường. Kê gối nghiêng trái giữ nguyên dòng máu nuôi thai tối ưu.", "pacing": [{"t": "Chuẩn bị", "d": "Kê sẵn 2 chiếc gối mềm để nâng đỡ bụng bầu và khớp gối ở tư thế Nằm nghiêng."}, {"t": "Trong lúc gần gũi", "d": "Giữ tốc độ êm đều, để mẹ bầu chủ động điều chỉnh góc độ và biên độ."}, {"t": "Hậu kỳ", "d": "Massage nhẹ bắp chân cho mẹ giúp tăng tuần hoàn máu và giảm chuột rút ban đêm."}], "cues": ["“Kê thêm chiếc gối dưới bụng thế này em thấy nhẹ hẳn lưng, mình giữ góc này nhé.”", "“Em đang thấy rất dễ chịu, anh cứ giữ nhịp chậm rãi như vậy là vừa đẹp.”"], "reflection": "Trong 3 tư thế an toàn (Nằm nghiêng, Nữ chủ động, Tựa mép giường), tư thế nào giúp mẹ bầu thấy nhẹ lưng và thoải mái nhất?"}, "c11": {"medicalWarning": "6 CHỐNG CHỈ ĐỊNH Y KHOA TUYỆT ĐỐI: (1) Nhau tiền đạo / bám thấp; (2) Ra máu âm đạo bất thường; (3) Rỉ ối / vỡ ối; (4) Dọa sinh non / cổ tử cung ngắn; (5) Khâu vòng cổ tử cung; (6) Viêm nhiễm âm đạo chưa điều trị xong.", "mechanism": "Ở 3 tháng cuối, đầu em bé chúc xuống tiểu khung tạo cảm giác nặng vùng chậu. Sự gần gũi không thâm nhập (ôm ấp, massage, kích thích ngoài dịu nhẹ) vẫn giải phóng trọn vẹn Oxytocin giúp mẹ bầu ngủ sâu và giảm lo âu trước ngày sinh.", "pacing": [{"t": "Phút 0–10", "d": "Ngâm chân nước ấm nhẹ (không quá nóng) và massage cổ vai gáy giúp mẹ xả nặng lưng."}, {"t": "Phút 10–20", "d": "Ưu tiên ôm nghiêng song song hoặc âu yếm ngoài nhẹ nhàng theo nhịp thở chậm."}, {"t": "Hậu kỳ", "d": "Nằm nghiêng trái, trò chuyện nhỏ về những điều háo hức khi sắp đón bé."}], "cues": ["“Bụng em giờ hơi nặng nên tối nay mình chỉ ôm nghiêng và massage nhẹ cho dễ ngủ nhé anh.”", "“Được anh bóp chân với ôm lưng thế này em thấy bình an hơn bao giờ hết.”"], "reflection": "Ngay cả khi hạn chế vận động ở cuối thai kỳ, cử chỉ âu yếm nào giúp hai vợ chồng vẫn giữ trọn cảm giác đồng hành?"}, "w10": {"medicalWarning": "Kiêng hoàn toàn quan hệ thâm nhập tối thiểu 6 tuần hậu sản cho đến khi hết sản dịch và bác sĩ khám xác nhận cổ tử cung – vết khâu/vết mổ đã liền tốt. Đi khám ngay nếu đau nhói, chảy máu hoặc vết sẹo sưng nóng.", "mechanism": "Sau sinh, dây chằng nâng đỡ tử cung và cơ sàn chậu cần 3–6 tháng để co hồi hoàn toàn; mô sẹo tầng sinh môn hoặc vết mổ thành bụng có các đầu dây thần kinh đang tái tạo nên rất nhạy cảm với lực căng đột ngột.", "pacing": [{"t": "Tuần 6–8", "d": "Chỉ bắt đầu từ âu yếm ngoài, kiểm tra cảm giác mô vùng chậu không áp lực đi sâu."}, {"t": "Lần đầu quay lại", "d": "Dùng gấp đôi chất bôi trơn chuẩn pH, thở ra thả lỏng sàn chậu (Reverse Kegel) khi bắt đầu."}, {"t": "Tháng 3–6", "d": "Tăng dần biên độ theo độ êm của cơ thể; kết hợp tập phục hồi cơ lõi và sàn chậu đều đặn."}], "cues": ["“Lần đầu sau sinh em hơi hồi hộp một chút, mình đi thật chậm và dừng ngay nếu em thấy cấn nhé.”", "“Mình dùng thêm gel bôi trơn ở đây để mô mềm mại hơn nha anh.”"], "reflection": "Sau sinh, điều gì từ người chồng (sự kiên nhẫn, chia sẻ việc chăm bé hay sự dịu dàng) giúp mẹ cảm thấy sẵn sàng nhất?"}, "w11": {"medicalWarning": "Nếu tình trạng khô rát gây nứt nẻ, chảy máu nhẹ hoặc đau ngay cả khi vệ sinh hằng ngày, hãy trao đổi với bác sĩ sản phụ khoa để được kê kem dưỡng ẩm không hormone hoặc Estrogen tại chỗ liều thấp an toàn cho sữa mẹ.", "mechanism": "Hormone Prolactin duy trì nguồn sữa mẹ nhưng đồng thời làm giảm Estrogen xuống mức rất thấp, khiến thành âm đạo tạm thời mỏng và ít tiết dịch. Đây là cơ chế sinh học tự nhiên và sẽ hồi phục dần khi tần suất bú giảm.", "pacing": [{"t": "Trước 30 phút", "d": "Chồng nhận bế ru bé để mẹ tắm ấm, giải tỏa trạng thái quá tải xúc giác (touched-out)."}, {"t": "Khởi động", "d": "Dùng chất bôi trơn gốc nước/silicon chuẩn pH ngay từ đầu, không chờ cơ thể tự ướt."}, {"t": "Trong lúc gần gũi", "d": "Giữ áo ngực mềm nếu mẹ thoải mái hơn; ưu tiên nhịp chậm và nhiều lời khen ấm áp."}], "cues": ["“Cả ngày em bế bé liên tục nên hơi quá tải xúc giác, anh ôm bé giúp em tắm 20 phút rồi mình ngồi cạnh nhau nhé.”", "“Đang cho con bú nên cơ thể em cần thêm bôi trơn hỗ trợ — không phải em không có cảm xúc đâu.”"], "reflection": "Khoảng thời gian nghỉ tay nào trong ngày giúp mẹ hồi phục lại năng lượng cảm xúc nhanh nhất?"}, "c12": {"medicalWarning": "Lưu ý chọn chất bôi trơn ghi rõ 'Fertility-Friendly' (đẳng trương, không chứa chất diệt tinh trùng). Nên đi khám sức khỏe sinh sản cả hai vợ chồng nếu thả tự nhiên >12 tháng (hoặc >6 tháng nếu vợ ≥35 tuổi).", "mechanism": "Cortisol tăng cao do căng thẳng 'canh giờ rụng trứng' trực tiếp ức chế trục dưới đồi – tuyến yên (HPG) ở cả nam và nữ, đồng thời gây co mạch làm giảm độ cương ở nam. Gần gũi cách ngày trong cửa sổ 5 ngày vừa tối ưu sinh học vừa bảo vệ tâm lý.", "pacing": [{"t": "Cửa sổ rụng trứng", "d": "Duy trì nhịp cách ngày (48 giờ/lần) với 10 phút dạo đầu ấm áp, tắt app theo dõi khi vào phòng ngủ."}, {"t": "Ngoài kỳ rụng trứng", "d": "Giữ ít nhất 1 buổi Đêm hẹn hò chỉ để tận hưởng cảm xúc, hoàn toàn không nói chuyện con cái."}, {"t": "Cuối chu kỳ", "d": "Ôm ấp và nâng đỡ tinh thần nhau dù kết quả tháng đó ra sao."}], "cues": ["“Tối nay mình quên hết lịch với biểu đồ đi nhé, chỉ tập trung tận hưởng buổi tối của hai đứa thôi.”", "“Dù hành trình đón bé mất bao lâu, em/anh vẫn luôn trân trọng từng khoảnh khắc bên nhau.”"], "reflection": "Hai bạn có thể đặt ra 'quy tắc nhỏ' nào để chuyện tìm con không lấn át niềm vui vợ chồng?"}, "c13": {"mechanism": "Hệ thống gắn bó (Oxytocin) thích sự dự đoán được, trong khi hệ thống khám phá – khao khát (Dopamine) lại cần tính mới và khoảng cách vừa đủ. Duy trì bản sắc cá nhân song song với sự gắn bó giúp cả hai mạch thần kinh cùng hoạt động hài hòa.", "pacing": [{"t": "Trong tuần", "d": "Mỗi người dành 2–3 giờ cho sở thích riêng để tái nạp năng lượng tự tin cá nhân."}, {"t": "Trước buổi hẹn", "d": "Tạo độ mong đợi bằng 1 tin nhắn gợi mở từ chiều và tạm gác chủ đề việc nhà sau 20 giờ."}, {"t": "Buổi hẹn", "d": "Thử 1 thẻ câu hỏi Sâu sắc và 1 thay đổi nhỏ về không gian hoặc nhịp chạm."}], "cues": ["“Hôm nay nhìn anh/em say mê làm việc riêng trông cuốn hút lắm.”", "“Tối nay mình tạm cất vai bố mẹ sang một bên, chỉ làm hai người đang hẹn hò thôi nhé.”"], "reflection": "Lần gần nhất bạn nhìn bạn đời bằng ánh mắt tò mò như thuở mới yêu là trong bối cảnh nào?"}, "m8": {"mechanism": "Thụ thể Dopamine D2 ở thể vân (striatum) giảm nhạy cảm khi tiếp xúc lặp lại với kích thích hình ảnh cường độ cao. Việc ngưng tiếp xúc 3–6 tuần kết hợp kích thích xúc giác thực tế giúp thụ thể tự điều chỉnh lên (up-regulation) và phục hồi phản hồi tự nhiên.", "pacing": [{"t": "Tuần 1–2", "d": "Sạc điện thoại ngoài phòng ngủ; thay thói quen lướt màn hình khuya bằng thở chậm hoặc đọc sách."}, {"t": "Tuần 3", "d": "Tập trung hoàn toàn vào cảm giác da thật và hơi ấm của bạn đời trong 15 phút dạo đầu chậm."}, {"t": "Tuần 4", "d": "Đánh giá lại mức độ kết nối và độ nhạy cảm xúc giác trong Nhật ký Lâm sàng."}], "cues": ["“Dạo này anh muốn giảm thời gian dùng điện thoại buổi tối để dành trọn sự tập trung cho em.”", "“Chạm thật chậm như thế này giúp anh cảm nhận rõ từng hơi ấm hơn nhiều.”"], "reflection": "Cảm xúc nào (căng thẳng, chán hay mất ngủ) thường là nguyên nhân gốc dẫn bạn tìm đến màn hình vào buổi tối?"}, "c14": {"mechanism": "Tiếng ồn nền đồng đều (như tiếng mưa rơi hoặc quạt nhẹ) che lấp các âm thanh đột ngột, giúp hạch hạnh nhân ngừng quét nguy cơ 'bị nghe thấy' — từ đó mở khóa hệ thần kinh phó giao cảm cho phép cơ thể thả lỏng sâu.", "pacing": [{"t": "Trước 5 phút", "d": "Chốt cửa êm, bật nhạc nền Piano + trộn lớp Mưa Đêm 50% trong Bảng Âm thanh của Chạm."}, {"t": "Khung giờ linh hoạt", "d": "Ưu tiên sáng cuối tuần hoặc trưa vắng nhà nếu buổi tối quá yên tĩnh và dễ căng thẳng."}, {"t": "Duy trì kết nối", "d": "Giữ những cái ôm ngắn và ánh mắt dịu dàng ban ngày để duy trì dòng cảm xúc liên tục."}], "cues": ["“Em bật chút tiếng mưa với nhạc Piano cho phòng mình ấm và riêng tư hơn nhé.”", "“Cuối tuần này con sang ông bà ngoại, mình dành riêng buổi trưa cho hai đứa nha.”"], "reflection": "Thay đổi nhỏ nào trong phòng ngủ (chốt cửa, đệm đầu giường hay nhạc nền mưa) sẽ giúp bạn yên tâm thả lỏng ngay lập tức?"}, "c15": {"mechanism": "Sau tổn thương niềm tin, hệ thần kinh tự chủ dễ kích hoạt phản xạ phòng vệ (đóng băng hoặc né tránh) khi có tiếp xúc thân mật. Việc trao quyền kiểm soát nhịp độ cho người bị tổn thương giúp não bộ học lại cảm giác an toàn qua từng trải nghiệm tích cực nhỏ.", "pacing": [{"t": "Giai đoạn đầu", "d": "Ưu tiên trò chuyện lắng nghe 20 phút/tuần và các cử chỉ chăm sóc đời thường không áp lực."}, {"t": "Khi bắt đầu ấm lại", "d": "Thực hành nắm tay, ôm 20 giây và massage vai với thỏa thuận dừng ngay bất cứ khi nào cần."}, {"t": "Khi đã sẵn sàng", "d": "Tiến chậm vào Đêm hẹn hò 30 phút, luôn kiểm tra cảm giác an toàn của nhau trước mỗi bước."}], "cues": ["“Anh/em trân trọng tốc độ của em/anh — hôm nay mình chỉ ôm nhau trò chuyện thôi, không cần vội đâu.”", "“Khi thấy em/anh lắng nghe mà không ngắt lời, anh/em thấy lòng mình dịu đi rất nhiều.”"], "reflection": "Hành động nhất quán nhỏ nào hằng ngày sẽ giúp củng cố cảm giác an toàn giữa hai bạn nhất lúc này?"}, "w_mid1": {"medicalWarning": "Cần đi khám phụ khoa sớm nếu có: ra máu âm đạo bất thường sau quan hệ hoặc sau khi đã hết kinh, khí hư có mùi hôi/màu lạ, hoặc đau vùng chậu kéo dài. Phụ nữ có tiền sử ung thư vú hoặc ung thư phụ thuộc hormone cần trao đổi riêng với bác sĩ ung bướu/phụ khoa trước khi dùng bất kỳ sản phẩm chứa estrogen nào.", "mechanism": "Thụ thể Estrogen tập trung dày đặc ở biểu mô âm đạo và niệu đạo dưới. Khi Estrogen dao động hoặc giảm trong giai đoạn tiền mãn kinh, lớp biểu mô mỏng đi, giảm lượng glycogen nuôi lợi khuẩn Lactobacillus làm pH tăng trên 4.5, dẫn đến khô rát và dễ tổn thương vi thể khi ma sát (ACOG / NAMS).", "pacing": [{"t": "Hằng tuần (2–3 lần)", "d": "Dùng gel dưỡng ẩm âm đạo không nội tiết vào buổi tối để duy trì độ ẩm nền cho niêm mạc."}, {"t": "Trước khi gần gũi 5 phút", "d": "Thoa đủ gel bôi trơn gốc nước chuẩn pH (3.8–4.5) hoặc gốc silicone trước khi tiếp xúc."}, {"t": "Sau khi gần gũi", "d": "Rửa nhẹ bên ngoài bằng nước ấm, đi tiểu nhẹ nhàng và theo dõi cảm giác rát nếu có."}], "cues": ["“Cơ thể em dạo này cần thêm chút gel ấm ngay từ đầu để êm ái hơn, anh thoa cùng em nhé.”", "“Mình đi thật chậm ở đoạn đầu để cơ thể em kịp thích nghi và giãn nở thoải mái nha.”"], "reflection": "Cảm giác khô rát gần đây xảy ra chỉ lúc gần gũi hay cả trong sinh hoạt hằng ngày (khi mặc đồ ôm, đi tiểu)?"}, "w_mid2": {"medicalWarning": "Nếu tình trạng mất ngủ nặng, hồi hộp đánh trống ngực, vã mồ hôi đêm kèm sụt cân bất thường hoặc khí sắc trầm buồn kéo dài trên 2 tuần, hãy khám bác sĩ Nội tiết/Phụ khoa để sàng lọc tuyến giáp, thiếu máu và tư vấn giải pháp an toàn.", "mechanism": "Sự dao động của Estrogen và Progesterone làm thu hẹp vùng điều hòa nhiệt ở vùng dưới đồi (hypothalamus), kích hoạt cơn bốc hỏa và thức giấc giữa đêm. Thiếu ngủ sâu kéo dài đẩy Cortisol tăng cao, trực tiếp kích hoạt hệ thống ức chế tình dục (SIS) theo mô hình Dual Control của Nagoski.", "pacing": [{"t": "Buổi chiều – tối", "d": "Giữ phòng ngủ mát thoáng, tránh caffeine muộn và cất điện thoại trước giờ ngủ 30 phút."}, {"t": "Chọn khung giờ", "d": "Ưu tiên buổi sáng cuối tuần hoặc đầu tối khi cơ thể chưa rơi vào trạng thái quá tải."}, {"t": "Khởi động 15 phút", "d": "Bắt đầu bằng chạm chậm, ôm ấp và trò chuyện nhẹ để kích hoạt ham muốn đáp ứng tự nhiên."}], "cues": ["“Mấy hôm nay em ngủ chập chờn nên người hơi nóng và mệt, mình bật điều hòa mát rồi ôm nhau sớm chút nhé.”", "“Em vẫn rất thích ở gần anh, chỉ là tối nay mình khởi động chậm thôi nha.”"], "reflection": "Trong tuần qua, khung giờ nào trong ngày bạn cảm thấy đầu óc tỉnh táo và cơ thể dễ chịu nhất?"}, "m_mid1": {"medicalWarning": "Tuyệt đối không tự ý tiêm, dán hoặc uống Testosterone khi chưa có kết quả xét nghiệm máu buổi sáng (2 lần độc lập) và chỉ định của bác sĩ chuyên khoa. Liệu pháp Testosterone không kiểm soát có thể làm tăng hồng cầu quá mức, ức chế sinh tinh và ảnh hưởng tuyến tiền liệt.", "mechanism": "Mô mỡ nội tạng chứa enzyme Aromatase chuyển đổi một phần Testosterone thành Estradiol, đồng thời tình trạng thiếu ngủ và stress mạn tính ức chế trục hạ đồi – tuyến yên – tinh hoàn (HPG). Do đó, cải thiện giấc ngủ và vòng bụng thường phục hồi nội tiết nam tự nhiên hiệu quả hơn nhiều so với bổ sung mù quáng.", "pacing": [{"t": "Tuần 1–2", "d": "Theo dõi giấc ngủ (mục tiêu ≥7h), ghi nhận tần suất cương buổi sáng và giảm rượu bia tối."}, {"t": "Tuần 3–6", "d": "Duy trì 3 buổi vận động kháng lực/tuần kết hợp đi bộ nhanh để cải thiện chuyển hóa."}, {"t": "Nếu vẫn kéo dài", "d": "Đặt lịch khám Nam khoa xét nghiệm Testosterone toàn phần lúc 7h–10h sáng nhịn ăn."}], "cues": ["“Dạo này công việc và giấc ngủ hơi làm anh xuống sức, anh đang chỉnh lại giờ ngủ và đi khám tổng quát cho yên tâm.”", "“Anh không hề lạnh nhạt với em đâu, chỉ là cơ thể cần chút thời gian nạp lại năng lượng.”"], "reflection": "Giữa giấc ngủ, cân nặng/vòng bụng và áp lực công việc, yếu tố nào đang rút cạn năng lượng của bạn nhiều nhất?"}, "m_mid2": {"medicalWarning": "Rối loạn cương xuất hiện mới hoặc nặng lên rõ rệt ở nam giới từ 40 tuổi trở lên có thể là dấu hiệu sớm của bệnh lý mạch máu, tăng huyết áp hoặc tiểu đường. Tuyệt đối không dùng thuốc nhóm PDE5i (sildenafil, tadalafil...) cùng thuốc Nitrate tim mạch vì nguy cơ tụt huyết áp đe dọa tính mạng.", "mechanism": "Quá trình cương phụ thuộc vào giãn mạch nội mô qua oxit nitric (NO) tại thể hang. Khi tuổi tăng, độ đàn hồi thành mạch thay đổi nhẹ khiến cơ thể cần ngưỡng kích thích xúc giác trực tiếp cao hơn và thời gian hồi phục (giai đoạn trơ) dài hơn — trong khi lo âu hiệu suất lại tiết adrenaline gây co mạch tức thì.", "pacing": [{"t": "Phút 0–10", "d": "Tập trung chạm trực tiếp ấm áp bằng tay/miệng, thả lỏng vai và thở bụng 4–6."}, {"t": "Trong cuộc yêu", "d": "Nếu độ cứng giảm nhẹ, bình tĩnh chuyển sang ôm hôn hoặc kích thích bằng tay 1–2 phút rồi tiếp tục."}, {"t": "Theo dõi 3 tháng", "d": "Nếu tình trạng lặp lại >50% số lần, chủ động khám Nam khoa – Tim mạch để kiểm tra mạch máu."}], "cues": ["“Anh thích cảm giác tay em chạm chậm ở đoạn đầu lắm, mình cứ thong thả nhé.”", "“Mình đổi sang ôm và hôn một chút cho thư giãn, không cần vội đâu em.”"], "reflection": "Bạn có nhận thấy sự khác biệt rõ rệt giữa những hôm tâm trí thả lỏng hoàn toàn và những hôm lo lắng về phong độ không?"}, "c_mid1": {"medicalWarning": "Nếu cả hai liên tục tránh né gần gũi trên 6 tháng kèm cảm giác oán giận, đau rát không rõ nguyên nhân hoặc căng thẳng tâm lý nặng, việc đồng hành cùng bác sĩ chuyên khoa hoặc chuyên gia tham vấn cặp đôi sẽ giúp tháo gỡ nhanh và an toàn hơn.", "mechanism": "Mô hình đáp ứng tình dục vòng tròn của Rosemary Basson cho thấy ở các cặp đôi gắn bó lâu năm tuổi trung niên, sự gần gũi thường bắt đầu từ cảm giác an toàn cảm xúc và sự chủ động tạo bối cảnh thuận lợi hơn là cơn bùng phát tự phát. Khi giảm áp lực thể chất nhờ gel bôi trơn và tư thế công thái học, não bộ dễ dàng đón nhận khoái cảm hơn.", "pacing": [{"t": "Ngoài phòng ngủ", "d": "Trò chuyện 10 phút vào cuối tuần về khung giờ và điều khiến mỗi người thấy dễ chịu nhất."}, {"t": "Chuẩn bị bối cảnh", "d": "Sẵn gel chuẩn pH, gối kê hông/lưng và ánh đèn vàng ấm trước khi bắt đầu."}, {"t": "Sau cuộc yêu", "d": "Dành 10 phút ôm ấp và khen 1 điều cụ thể bạn thích để củng cố sự tự tin cho cả hai."}], "cues": ["“Mình ở bên nhau lâu rồi, giờ ưu tiên cảm giác êm ái và thoải mái cho cả hai là quan trọng nhất nhé.”", "“Cuối tuần này mình thử hẹn nhau buổi sáng khi cả hai ngủ đủ giấc xem sao nha.”"], "reflection": "Một điều chỉnh nhỏ nào (khung giờ, ánh sáng, gel ấm hay gối kê) sẽ giúp buổi gần gũi tới của hai bạn thoải mái hơn ngay lập tức?"}, "c_mid2": {"medicalWarning": "Không bao giờ tự ý dùng sản phẩm tăng cường sinh lý không có số đăng ký y tế hoặc mua qua tin nhắn quảng cáo 'hiệu quả sau 30 phút'. FDA và cơ quan quản lý y tế nhiều nước liên tục cảnh báo các sản phẩm này thường trộn hoạt chất kê đơn quá liều gây đột quỵ hoặc tụt huyết áp.", "mechanism": "Sức khỏe tình dục tuổi 40–55+ là tấm gương phản chiếu trực tiếp sức khỏe tim mạch, nội tiết, chuyển hóa và giấc ngủ. Chuẩn bị sẵn dữ liệu ngắn gọn (thuốc đang dùng, triệu chứng, mức độ thoải mái) giúp bác sĩ chẩn đoán chính xác nguyên nhân gốc rễ ngay từ buổi khám đầu tiên.", "pacing": [{"t": "Trước khi đi khám", "d": "Đánh dấu thuốc/bệnh lý và 5 dấu hiệu tuổi 40+ trong ứng dụng, rồi sao chép Bản Tóm tắt Đi khám."}, {"t": "Trong buổi khám", "d": "Đưa danh sách thuốc đang uống và hỏi rõ về nguyên nhân cơ học, mạch máu hay nội tiết."}, {"t": "Sau buổi khám", "d": "Ghi chú lại phác đồ và lịch tái khám trong Nhật ký để hai vợ chồng cùng theo dõi."}], "cues": ["“Cuối tháng này hai đứa cùng đi khám sức khỏe tổng quát một thể cho yên tâm nhé.”", "“Mình mang theo bản tóm tắt này để hỏi bác sĩ luôn cho đỡ quên.”"], "reflection": "Lần gần nhất bạn kiểm tra đầy đủ huyết áp, đường huyết, mỡ máu và nội tiết cơ bản là cách đây bao lâu?"}};
 
     const GUIDE_DEEP18 = {
       c3: {
@@ -7635,12 +8281,6 @@
       const idx = ((state.deckIndex % cards.length) + cards.length) % cards.length;
       const curText = cards[idx];
       if (!Array.isArray(state.favDeckCards)) state.favDeckCards = [];
-        state.pelvicToneChecks = {};
-        state.flippedMyths = {};
-        state.wishlistPositions = {};
-        state.explicitMode = true;
-        state.mythFlipped = false;
-        state.mythIndex = 0;
       const pos = state.favDeckCards.indexOf(curText);
       if (pos >= 0) {
         state.favDeckCards.splice(pos, 1);
@@ -7689,6 +8329,103 @@
     function getFilteredMyths() {
       if (!state.mythCat || state.mythCat === 'all') return MYTH_CARDS;
       return MYTH_CARDS.filter(m => m.cat === state.mythCat);
+    }
+
+    
+    const MED_CONDITION_ITEMS = [{"id": "med_ssri", "tag": "Tâm thần · Giảm lo âu", "title": "Thuốc chống trầm cảm & Lo âu (SSRI / SNRI)", "impact": "Có thể làm giảm ham muốn, khô nhẹ hoặc chậm/khó đạt cực khoái ở cả Nam và Nữ do tăng serotonin ức chế tín hiệu dopamine.", "action": "Trao đổi bác sĩ về thời điểm uống thuốc, giảm liều từ từ khi ổn định hoặc cân nhắc nhóm ít ảnh hưởng sinh lý hơn (như bupropion) nếu phù hợp lâm sàng.", "coupleTip": "Giảm áp lực đích đến bằng Sensate Focus Tuần 1–2 và tăng thời gian dạo đầu chậm để cơ thể có thêm cửa sổ đáp ứng.", "caution": "Không tự ý ngưng thuốc đột ngột vì dễ gây hội chứng cai thuốc (chóng mặt, mất ngủ, tái phát lo âu)."}, {"id": "med_bp", "tag": "Tim mạch · Huyết áp", "title": "Thuốc huyết áp & Tim mạch (Chẹn beta, Lợi tiểu)", "impact": "Một số thuốc chẹn beta thế hệ cũ và lợi tiểu thiazide có thể làm giảm lưu lượng máu tới thể hang và mô âm vật, gây khó duy trì độ cương hoặc giảm nhạy cảm.", "action": "Hỏi bác sĩ tim mạch xem có thể điều chỉnh sang nhóm ít ảnh hưởng sinh lý hơn (như thuốc chẹn thụ thể angiotensin — ARB) trong lần tái khám định kỳ.", "coupleTip": "Ưu tiên tư thế ít gắng sức tim mạch (như nằm nghiêng song song hoặc nữ chủ động nhịp chậm) và tránh gần gũi ngay sau bữa ăn quá no.", "caution": "Chống chỉ định tuyệt đối: KHÔNG bao giờ dùng chung thuốc hỗ trợ cương nhóm PDE5 với thuốc giãn mạch Nitrat (trị đau thắt ngực) vì có thể gây tụt huyết áp nguy hiểm."}, {"id": "med_dm", "tag": "Nội tiết · Chuyển hóa", "title": "Đái tháo đường & Rối loạn chuyển hóa", "impact": "Đường huyết cao kéo dài làm tổn thương vi mạch máu và dây thần kinh ngoại biên, dẫn đến giảm độ cương ở Nam, khô niêm mạc và dễ nấm âm đạo tái phát ở Nữ.", "action": "Kiểm soát tốt đường huyết (HbA1c), khám định kỳ nội tiết và trao đổi bác sĩ nếu xuất hiện ngứa rát tái diễn hoặc suy giảm cương tiến triển.", "coupleTip": "Luôn chuẩn bị gel bôi trơn gốc nước chuẩn pH không chứa glycerin/đường (tránh nuôi nấm Candida) và dành thêm 10 phút kích thích ngoài.", "caution": "Đau rát kèm khí hư bất thường hoặc tiểu buốt cần khám phụ khoa/nam khoa để điều trị dứt điểm trước khi gần gũi lại."}, {"id": "med_ocp", "tag": "Nội tiết · Dị ứng", "title": "Thuốc tránh thai nội tiết & Thuốc dị ứng (Kháng histamin)", "impact": "Một số thuốc tránh thai chứa estrogen làm tăng protein gắn kết hormone (SHBG), giảm nhẹ testosterone tự do khiến một số phụ nữ giảm ham muốn hoặc khô hơn; thuốc kháng histamin làm khô đồng thời cả niêm mạc mũi lẫn âm đạo.", "action": "Nếu thấy khô rát hoặc giảm hứng thú rõ sau 2–3 chu kỳ dùng thuốc tránh thai, trao đổi bác sĩ phụ khoa đổi loại hoạt chất progestin khác hoặc sang biện pháp không nội tiết.", "coupleTip": "Bổ sung gel bôi trơn gốc nước hoặc silicone dịu nhẹ ngay từ đầu để tránh vòng lặp đau rát – ngại gần gũi.", "caution": "Nếu đang dùng thuốc tránh thai hàng ngày, không ngưng giữa vỉ khi chưa có biện pháp dự phòng (bao cao su) để tránh mang thai ngoài ý muốn."}, {"id": "med_thyroid", "tag": "Nội tiết · Hormone", "title": "Rối loạn tuyến giáp & Tăng Prolactin máu", "impact": "Suy giáp gây mệt mỏi kéo dài, lạnh người, giảm ham muốn và khô rát; cường giáp dễ gây hồi hộp, lo âu và xuất tinh sớm; tăng prolactin trực tiếp ức chế ham muốn ở cả hai giới.", "action": "Nếu giảm ham muốn kèm mệt mỏi bất thường, tăng/sụt cân nhanh, rụng tóc hoặc rối loạn kinh nguyệt, nên xét nghiệm máu TSH, FT4 và Prolactin.", "coupleTip": "Nhìn nhận tình trạng mệt mỏi là tín hiệu nội tiết thay vì lỗi cảm xúc, giữ kết nối ấm áp qua ôm ấp và massage trong thời gian điều chỉnh thuốc.", "caution": "Việc điều chỉnh liều hormone tuyến giáp cần theo sát xét nghiệm định kỳ của bác sĩ chuyên khoa Nội tiết."}, {"id": "med_spine", "tag": "Cơ xương khớp", "title": "Thoát vị đĩa đệm, Đau thắt lưng & Đau khớp gối", "impact": "Cơn đau âm ỉ và nỗi sợ tái phát thoát vị kích hoạt phản xạ gồng cơ bảo vệ, khiến cơ thể tắt hưng phấn nhanh chóng ở các tư thế phải gập hoặc ưỡn lưng nhiều.", "action": "Xác định kiểu đau (đau khi cúi gập hay khi ưỡn lưng) để chọn đúng tư thế giữ cột sống trung tính, kết hợp kê gối nêm giảm tải khớp.", "coupleTip": "Ưu tiên nhóm tư thế êm lưng trong tab Kỹ năng như Nằm nghiêng song song (pos3), Kéo chéo (pos20) hoặc Ngồi tựa đầu giường chữ V (pos21).", "caution": "Dừng ngay và đi khám chuyên khoa nếu xuất hiện tê lan xuống chân, yếu cơ bàn chân hoặc rối loạn kiểm soát tiểu tiện."}];
+    const CONTRACEPTION_ITEMS = [{"id": "ct_condom", "badge": "Phòng STI duy nhất", "title": "Bao cao su (Latex / Polyurethane / Polyisoprene)", "efficacy": "Thực tế ~87% · Dùng chuẩn 98% (WHO)", "libidoImpact": "Không ảnh hưởng nội tiết hay ham muốn tự nhiên. Có thể bổ sung gel gốc nước để tăng cảm giác êm mượt.", "pros": "Dễ mua, chủ động dùng khi cần, là biện pháp duy nhất giúp giảm nguy cơ lây nhiễm STI và HIV.", "mistakes": "Dùng chung dầu dừa/vaseline/dầu massage với bao Latex (làm mủn rách bao sau vài phút), chọn sai kích cỡ gây tuột hoặc bóp chặt, hoặc chỉ đeo ở phút cuối."}, {"id": "ct_pill", "badge": "Nội tiết đường uống", "title": "Thuốc tránh thai hàng ngày (Kết hợp / Chỉ Progestin)", "efficacy": "Thực tế ~93% · Dùng chuẩn 99% (WHO)", "libidoImpact": "Đa số ổn định; một tỷ lệ nhỏ phụ nữ có thể thấy khô nhẹ hoặc giảm ham muốn (có thể đổi loại theo tư vấn bác sĩ). Loại chỉ chứa Progestin an toàn cho mẹ đang cho con bú.", "pros": "Giúp chu kỳ đều đặn, giảm đau bụng kinh và dễ phục hồi khả năng sinh sản ngay sau khi ngưng thuốc.", "mistakes": "Quên uống thuốc nhiều giờ hoặc nhiều ngày liên tiếp, dùng kèm một số thuốc kháng lao/chống động kinh làm giảm hiệu lực; lưu ý không phòng được STI."}, {"id": "ct_iud_hormone", "badge": "Tác dụng dài 3–5 năm", "title": "Vòng tránh thai nội tiết (LNG-IUS)", "efficacy": "Thực tế >99% (WHO)", "libidoImpact": "Hormone giải phóng tại chỗ ở buồng tử cung với liều rất thấp nên rất ít ảnh hưởng đến ham muốn toàn thân.", "pros": "Hiệu quả cực cao, không lo quên thuốc, thường giúp giảm hẳn lượng máu kinh và đau bụng kinh.", "mistakes": "Bỏ qua lịch siêu âm kiểm tra vị trí vòng sau đặt 1 tháng và định kỳ hàng năm; cần đi khám ngay nếu đau bụng dưới dữ dội hoặc sốt."}, {"id": "ct_iud_copper", "badge": "Không nội tiết · 5–10 năm", "title": "Vòng tránh thai đồng (TCu)", "efficacy": "Thực tế >99% (WHO)", "libidoImpact": "Hoàn toàn không chứa hormone nên giữ nguyên 100% chu kỳ rụng trứng, độ ẩm và nhịp ham muốn tự nhiên của cơ thể.", "pros": "Chi phí hợp lý, hiệu quả bền bỉ 5–10 năm, phù hợp người không muốn hoặc không hợp nội tiết.", "mistakes": "Chưa chuẩn bị tâm lý cho việc kinh nguyệt có thể nhiều hơn và đau hơn trong 3–6 tháng đầu; cần khám kiểm tra nếu rong kinh kéo dài gây thiếu máu."}, {"id": "ct_implant", "badge": "Dài hạn 3 năm · Cho con bú", "title": "Que cấy tránh thai dưới da cánh tay", "efficacy": "Thực tế >99,9% (WHO)", "libidoImpact": "Chỉ chứa progestin liều ổn định, đa số không giảm ham muốn; một số ít có thể thấy thay đổi tâm trạng hoặc khô nhẹ giai đoạn đầu.", "pros": "Hiệu quả cao nhất trong nhóm tạm thời, thủ thuật nhẹ nhàng, an toàn cho mẹ đang cho con bú và không phụ thuộc trí nhớ.", "mistakes": "Lo lắng thái quá khi thấy rong kinh nhẹ hoặc mất kinh tạm thời (đây là tác dụng phụ lành tính thường gặp của que cấy — nên trao đổi bác sĩ nếu ra máu kéo dài)."}, {"id": "ct_vasectomy", "badge": "Vĩnh viễn · Cặp đôi đủ con", "title": "Triệt sản nam (Thắt ống dẫn tinh)", "efficacy": "Thực tế >99,8% (WHO)", "libidoImpact": "Không hề làm giảm testosterone, khả năng cương, cực khoái hay lượng tinh dịch (tinh trùng chỉ chiếm <5% thể tích tinh dịch).", "pros": "Tiểu phẫu nhẹ nhàng hơn triệt sản nữ nhiều lần, giải phóng hoàn toàn lo âu mang thai ngoài ý muốn giúp hai vợ chồng thư thái hơn.", "mistakes": "Quan hệ không bảo vệ ngay sau thủ thuật: bắt buộc dùng bao cao su trong khoảng 3 tháng đầu cho đến khi xét nghiệm tinh dịch đồ xác nhận không còn tinh trùng."}];
+
+    function renderMedHub() {
+      const listEl = document.getElementById('med-hub-list');
+      const badgeEl = document.getElementById('med-hub-flag-badge');
+      if (!listEl) return;
+
+      const mode = state.medHubMode === 'contra' ? 'contra' : 'meds';
+      const flags = (state.myMedFlags && typeof state.myMedFlags === 'object') ? state.myMedFlags : {};
+      const flagCount = Object.keys(flags).filter(k => flags[k]).length;
+      if (badgeEl) badgeEl.textContent = `${flagCount} mục đánh dấu`;
+
+      document.querySelectorAll('.med-hub-mode-btn').forEach(btn => {
+        const active = btn.dataset.medHubMode === mode;
+        btn.className = `med-hub-mode-btn h-9 rounded-[9px] text-xs transition-all ${
+          active
+            ? 'font-semibold bg-white dark:bg-[#2C2C30] text-[#1D1D1F] dark:text-white shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
+        }`;
+      });
+
+      if (mode === 'meds') {
+        listEl.innerHTML = MED_CONDITION_ITEMS.map(item => {
+          const isOpen = state.openMedId === item.id;
+          const flagged = Boolean(flags[item.id]);
+          return `
+            <div class="rounded-[16px] border transition-all overflow-hidden ${
+              flagged
+                ? 'bg-[#FDF5F6] dark:bg-[#281B20] border-[#A63A4E]/35'
+                : 'bg-[#FAF8F5] dark:bg-[#242428] border-black/[0.05] dark:border-white/[0.06]'
+            }">
+              <button type="button" data-med-toggle="${escapeHtml(item.id)}" class="w-full p-3.5 flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF4F0] dark:bg-[#1F3126] text-[#4F755C] dark:text-[#8EC29E]">${escapeHtml(item.tag)}</span>
+                    ${flagged ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#A63A4E] text-white">Đã gắn vào Tóm tắt đi khám</span>' : ''}
+                  </div>
+                  <p class="text-[14px] font-semibold text-[#1D1D1F] dark:text-white leading-snug">${escapeHtml(item.title)}</p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#6E6E73] dark:text-[#C7C7CC] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+                </span>
+              </button>
+              <div class="${isOpen ? 'block' : 'hidden'} px-3.5 pb-4 pt-1 border-t border-black/[0.05] dark:border-white/[0.06] space-y-2.5 text-xs leading-relaxed">
+                <p class="text-[#3A3A3C] dark:text-[#E5E5EA]"><strong class="text-[#1D1D1F] dark:text-white">Ảnh hưởng sinh lý:</strong> ${escapeHtml(item.impact)}</p>
+                <p class="text-[#3A3A3C] dark:text-[#E5E5EA]"><strong class="text-[#496353] dark:text-[#9FC0AA]">Hướng trao đổi bác sĩ:</strong> ${escapeHtml(item.action)}</p>
+                <p class="text-[#3A3A3C] dark:text-[#E5E5EA]"><strong class="text-[#A63A4E] dark:text-[#E07A8E]">Gợi ý cho cặp đôi:</strong> ${escapeHtml(item.coupleTip)}</p>
+                <div class="rounded-[12px] p-2.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/30 text-[11.5px] text-[#6B4A1E] dark:text-[#F0CFA0]">
+                  <strong>Cảnh báo:</strong> ${escapeHtml(item.caution)}
+                </div>
+                <div class="pt-1 flex justify-end">
+                  <button type="button" data-med-flag="${escapeHtml(item.id)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold border transition-all ${
+                    flagged
+                      ? 'bg-[#A63A4E] text-white border-[#A63A4E]'
+                      : 'bg-white dark:bg-[#1C1C1F] text-[#A63A4E] dark:text-[#E07A8E] border-[#A63A4E]/30'
+                  }">
+                    <i data-lucide="${flagged ? 'check' : 'bookmark-plus'}" class="w-3.5 h-3.5"></i>
+                    ${flagged ? 'Đã gắn vào Tóm tắt đi khám' : 'Đánh dấu để hỏi bác sĩ'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        listEl.innerHTML = CONTRACEPTION_ITEMS.map(item => {
+          const isOpen = state.openContraId === item.id;
+          return `
+            <div class="rounded-[16px] bg-[#FAF8F5] dark:bg-[#242428] border border-black/[0.05] dark:border-white/[0.06] overflow-hidden">
+              <button type="button" data-contra-toggle="${escapeHtml(item.id)}" class="w-full p-3.5 flex items-center justify-between gap-3 text-left">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/20 text-[#A63A4E] dark:text-[#E07A8E]">${escapeHtml(item.badge)}</span>
+                    <span class="text-[10.5px] font-medium text-[#4F755C] dark:text-[#8EC29E]">${escapeHtml(item.efficacy)}</span>
+                  </div>
+                  <p class="text-[14px] font-semibold text-[#1D1D1F] dark:text-white leading-snug">${escapeHtml(item.title)}</p>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center shrink-0">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-[#6E6E73] dark:text-[#C7C7CC] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+                </span>
+              </button>
+              <div class="${isOpen ? 'block' : 'hidden'} px-3.5 pb-4 pt-1 border-t border-black/[0.05] dark:border-white/[0.06] space-y-2 text-xs leading-relaxed">
+                <p class="text-[#3A3A3C] dark:text-[#E5E5EA]"><strong class="text-[#A63A4E] dark:text-[#E07A8E]">Tác động lên ham muốn &amp; độ ẩm:</strong> ${escapeHtml(item.libidoImpact)}</p>
+                <p class="text-[#3A3A3C] dark:text-[#E5E5EA]"><strong class="text-[#496353] dark:text-[#9FC0AA]">Ưu điểm thực tế:</strong> ${escapeHtml(item.pros)}</p>
+                <div class="rounded-[12px] p-2.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/30 text-[11.5px] text-[#6B4A1E] dark:text-[#F0CFA0]">
+                  <strong>Lỗi hay gặp cần tránh:</strong> ${escapeHtml(item.mistakes)}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      refreshIcons();
     }
 
     function renderMythCard() {
@@ -7902,6 +8639,295 @@
       refreshIcons();
     }
 
+
+    // ==================== V6.0 ĐỢT 2: 12 KỊCH BẢN HẸN HÒ & THỰC ĐƠN GẦN GŨI 3 MỨC ====================
+
+    // ==================== V6.0 ĐỢT 3: TỰ KIỂM TRA 5 DẤU HIỆU NỘI TIẾT TUỔI 40–55+ ====================
+
+    function copyTextSafely(text, okMsg) {
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(okMsg || 'Đã sao chép');
+        } catch (e) {
+          showToast(okMsg || 'Đã sẵn sàng nội dung');
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg || 'Đã sao chép'), fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // ==================== V6.0 ĐỢT 4: CẨM NANG CÔNG CỤ HỖ TRỢ CHUẨN Y KHOA ====================
+    function renderToolGuide() {
+      const contentEl = document.getElementById('tool-guide-content');
+      const badgeEl = document.getElementById('tool-ready-badge');
+      if (!contentEl) return;
+
+      const activeTab = ['materials', 'hygiene', 'scripts'].includes(state.toolGuideTab) ? state.toolGuideTab : 'materials';
+      const checks = (state.toolReadyChecks && typeof state.toolReadyChecks === 'object') ? state.toolReadyChecks : {};
+      const readyCount = TOOL_READY_CHECKS.filter(c => checks[c.id]).length;
+      if (badgeEl) badgeEl.textContent = `${readyCount}/${TOOL_READY_CHECKS.length} sẵn sàng`;
+
+      document.querySelectorAll('.tool-tab-btn').forEach(btn => {
+        const active = btn.dataset.toolTab === activeTab;
+        btn.className = `tool-tab-btn py-2 px-2 rounded-[9px] text-xs transition-all ${
+          active
+            ? 'font-semibold bg-white dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#B8A6AF]'
+        }`;
+      });
+
+      if (activeTab === 'materials') {
+        contentEl.innerHTML = WELLNESS_TOOL_MATERIALS.map(m => {
+          const badgeCls = m.tier === 'safe'
+            ? 'bg-[#6B8273]/15 text-[#4B6353] dark:text-[#9FC0AA]'
+            : m.tier === 'caution'
+              ? 'bg-[#C88D55]/18 text-[#8C5B20] dark:text-[#F0CFA0]'
+              : 'bg-red-500/15 text-red-700 dark:text-red-300';
+          return `
+            <div class="rounded-[16px] border border-black/[0.07] dark:border-white/[0.08] bg-white/70 dark:bg-[#1E151B] p-3.5 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-xs sm:text-sm font-semibold text-[#1D1D1F] dark:text-[#F5ECEF]">${escapeHtml(m.name)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeCls}">${escapeHtml(m.safety)}</span>
+              </div>
+              <p class="text-xs text-[#3A3A3C] dark:text-[#DDD0D5] leading-relaxed"><strong class="text-[#A63A4E] dark:text-[#E07A8E]">Tương thích Gel:</strong> ${escapeHtml(m.lube)}</p>
+              <p class="text-[11px] text-[#6E6E73] dark:text-[#B8A6AF] leading-relaxed">${escapeHtml(m.note)}</p>
+            </div>
+          `;
+        }).join('');
+      } else if (activeTab === 'hygiene') {
+        const stepsHtml = WELLNESS_TOOL_HYGIENE.map(h => `
+          <div class="rounded-[16px] border border-black/[0.07] dark:border-white/[0.08] bg-white/70 dark:bg-[#1E151B] p-3.5 space-y-1">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">${escapeHtml(h.step)}</div>
+            <div class="text-xs sm:text-sm font-semibold text-[#1D1D1F] dark:text-[#F5ECEF]">${escapeHtml(h.title)}</div>
+            <p class="text-xs text-[#6E6E73] dark:text-[#B8A6AF] leading-relaxed">${escapeHtml(h.desc)}</p>
+          </div>
+        `).join('');
+
+        const checksHtml = `
+          <div class="rounded-[16px] border border-[#A63A4E]/20 bg-[#FDF5F6]/70 dark:bg-[#2A1B22] p-3.5 space-y-2">
+            <div class="text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E]">Checklist 4 bước an toàn trước khi dùng</div>
+            <div class="space-y-1.5">
+              ${TOOL_READY_CHECKS.map(c => {
+                const on = Boolean(checks[c.id]);
+                return `
+                  <button type="button" data-tool-check="${escapeHtml(c.id)}" class="w-full text-left flex items-start gap-2.5 text-xs py-1">
+                    <span class="mt-0.5 w-4 h-4 rounded-[5px] shrink-0 flex items-center justify-center border ${
+                      on ? 'bg-[#A63A4E] border-[#A63A4E] text-white' : 'border-black/20 dark:border-white/25'
+                    }">${on ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</span>
+                    <span class="${on ? 'line-through text-[#8E8E93]' : 'text-[#1D1D1F] dark:text-[#F5ECEF]'} leading-snug">${escapeHtml(c.label)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        contentEl.innerHTML = stepsHtml + checksHtml;
+      } else {
+        contentEl.innerHTML = WELLNESS_TOOL_SCRIPTS.map(s => `
+          <div class="rounded-[16px] border border-black/[0.07] dark:border-white/[0.08] bg-white/70 dark:bg-[#1E151B] p-3.5 space-y-2">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">${escapeHtml(s.who)}</div>
+            <div class="text-xs sm:text-sm font-semibold text-[#1D1D1F] dark:text-[#F5ECEF]">${escapeHtml(s.title)}</div>
+            <p class="text-xs italic text-[#3A3A3C] dark:text-[#DDD0D5] leading-relaxed bg-[#FDF5F6] dark:bg-[#2A1B22] p-3 rounded-[12px]">“${escapeHtml(s.quote)}”</p>
+            <button type="button" data-tool-copy="${escapeHtml(s.id)}" class="h-8 px-3 rounded-full bg-[#FBF2F4] dark:bg-[#331E27] border border-[#A63A4E]/25 text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] inline-flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Sao chép câu mở lời
+            </button>
+          </div>
+        `).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderMidlifeCheck() {
+      const listEl = document.getElementById('midlife-checklist');
+      const badgeEl = document.getElementById('midlife-count-badge');
+      const resEl = document.getElementById('midlife-result-box');
+      if (!listEl) return;
+
+      const checks = (state.midlifeChecks && typeof state.midlifeChecks === 'object') ? state.midlifeChecks : {};
+      const selected = MIDLIFE_SIGNS.filter(item => checks[item.id]);
+      if (badgeEl) badgeEl.textContent = `${selected.length}/${MIDLIFE_SIGNS.length} dấu hiệu`;
+
+      listEl.innerHTML = MIDLIFE_SIGNS.map(item => {
+        const active = Boolean(checks[item.id]);
+        return `
+          <div class="rounded-[16px] border ${active ? 'border-[#A63A4E]/45 bg-[#FDF5F6] dark:bg-[#2E1B23]' : 'border-black/[0.07] dark:border-white/[0.08] bg-white/70 dark:bg-[#1E151B]'} p-3 transition-colors">
+            <div class="flex items-start gap-2.5">
+              <button type="button" data-midlife-toggle="${escapeHtml(item.id)}" aria-pressed="${active ? 'true' : 'false'}" class="mt-0.5 w-5 h-5 rounded-[6px] shrink-0 flex items-center justify-center border ${
+                active ? 'bg-[#A63A4E] border-[#A63A4E] text-white' : 'border-black/20 dark:border-white/25'
+              }">
+                ${active ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </button>
+              <div class="min-w-0 flex-1">
+                <button type="button" data-midlife-toggle="${escapeHtml(item.id)}" class="text-left w-full">
+                  <span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">${escapeHtml(item.tag)}</span>
+                  <span class="block text-xs sm:text-sm font-semibold text-[#1D1D1F] dark:text-[#F5ECEF] leading-snug mt-0.5">${escapeHtml(item.title)}</span>
+                </button>
+                <p class="text-[11px] text-[#6E6E73] dark:text-[#B8A6AF] mt-1 leading-relaxed">${escapeHtml(item.detail)}</p>
+                <button type="button" data-open-midlife-guide="${escapeHtml(item.guideId)}" class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#A63A4E] dark:text-[#E07A8E] hover:underline">
+                  Xem bài hướng dẫn chi tiết <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (resEl) {
+        if (selected.length === 0) {
+          resEl.innerHTML = 'Chưa đánh dấu dấu hiệu nào. Nếu bạn đang bước vào độ tuổi 40–55+, bạn có thể đọc trước 6 bài Cẩm nang trung niên mới để chủ động chăm sóc sức khỏe bền vững.';
+        } else if (selected.length <= 2) {
+          resEl.innerHTML = `<strong class="text-[#A63A4E] dark:text-[#E07A8E]">Đang ghi nhận ${selected.length}/5 dấu hiệu:</strong> Các biểu hiện này khá phổ biến ở giai đoạn chuyển giao nội tiết và đã được tự động thêm vào <strong>Bản Tóm tắt Đi khám</strong>. Bạn có thể bắt đầu bằng việc tối ưu giấc ngủ, gel dưỡng ẩm chuẩn pH và trao đổi bác sĩ trong lần khám định kỳ tới.`;
+        } else {
+          resEl.innerHTML = `<strong class="text-[#B87D32] dark:text-[#E8B874]">Đang ghi nhận ${selected.length}/5 dấu hiệu rõ rệt:</strong> Nên chủ động đặt lịch khám Phụ khoa / Nam khoa hoặc Nội tiết tổng quát để kiểm tra huyết áp, đường huyết, tuyến giáp và hormone nền. Toàn bộ ${selected.length} mục đã được gom sẵn vào <strong>Bản Tóm tắt Đi khám</strong> (tab Cá nhân).`;
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDateDeck() {
+      const listEl = document.getElementById('date-deck-list');
+      const badgeEl = document.getElementById('date-deck-done-badge');
+      if (!listEl) return;
+
+      const doneMap = (state.dateDeckDone && typeof state.dateDeckDone === 'object') ? state.dateDeckDone : {};
+      const doneTotal = DATE_TRANSITION_DECK.filter(item => doneMap[item.id]).length;
+      if (badgeEl) badgeEl.textContent = `${doneTotal}/${DATE_TRANSITION_DECK.length} đã thử`;
+
+      document.querySelectorAll('.date-filter-btn').forEach(btn => {
+        const active = btn.dataset.dateFilter === state.dateDeckFilter;
+        btn.className = `date-filter-btn h-8 px-3 rounded-full text-xs transition-all ${
+          active
+            ? 'font-semibold bg-[#A63A4E] text-white shadow-sm'
+            : 'font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#C8BAC0]'
+        }`;
+      });
+
+      const items = state.dateDeckFilter === 'all'
+        ? DATE_TRANSITION_DECK
+        : DATE_TRANSITION_DECK.filter(i => i.duration === state.dateDeckFilter);
+
+      listEl.innerHTML = items.map(item => {
+        const isOpen = state.openDateId === item.id;
+        const isDone = Boolean(doneMap[item.id]);
+        return `
+          <div class="rounded-[18px] border ${isOpen ? 'border-[#A63A4E]/35 bg-[#FDF5F6]/70 dark:bg-[#2A1B22]' : 'border-black/[0.07] dark:border-white/[0.08] bg-white/70 dark:bg-[#1E151B]'} overflow-hidden transition-colors">
+            <button type="button" data-date-toggle="${escapeHtml(item.id)}" class="w-full p-3.5 text-left flex items-start justify-between gap-2.5">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#A63A4E]/12 text-[#A63A4E] dark:text-[#E07A8E]">${escapeHtml(item.durationLabel)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#C8BAC0]">${escapeHtml(item.context)}</span>
+                  ${isDone ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#6B8273]/15 text-[#4B6353] dark:text-[#9FC0AA]">✓ Đã thử</span>' : ''}
+                </div>
+                <div class="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5ECEF] leading-snug">${escapeHtml(item.title)}</div>
+              </div>
+              <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 shrink-0 mt-1 text-[#8E8E93]"></i>
+            </button>
+            ${isOpen ? `
+              <div class="px-3.5 pb-3.5 pt-0.5 space-y-2.5 border-t border-black/[0.05] dark:border-white/[0.06]">
+                <div class="space-y-1.5 text-xs text-[#3A3A3C] dark:text-[#DDD0D5] leading-relaxed pt-2">
+                  <div><strong class="text-[#A63A4E] dark:text-[#E07A8E]">1. Chuyển nhịp:</strong> ${escapeHtml(item.step1)}</div>
+                  <div><strong class="text-[#A63A4E] dark:text-[#E07A8E]">2. Kết nối:</strong> ${escapeHtml(item.step2)}</div>
+                  <div><strong class="text-[#A63A4E] dark:text-[#E07A8E]">3. Mở ngỏ:</strong> ${escapeHtml(item.step3)}</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" data-date-done="${escapeHtml(item.id)}" class="h-8 px-3 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
+                    isDone
+                      ? 'bg-[#6B8273] text-white'
+                      : 'bg-black/[0.06] dark:bg-white/[0.09] text-[#1D1D1F] dark:text-white'
+                  }">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                    ${isDone ? 'Đã thử cùng nhau' : 'Đánh dấu đã thử'}
+                  </button>
+                  <button type="button" data-date-copy="${escapeHtml(item.id)}" class="h-8 px-3 rounded-full bg-[#FBF2F4] dark:bg-[#331E27] border border-[#A63A4E]/25 text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] inline-flex items-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    Sao chép lời rủ
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderIntimacyMenu() {
+      const bannerEl = document.getElementById('menu-level-banner');
+      const listEl = document.getElementById('menu-items-list');
+      const countEl = document.getElementById('menu-selected-count');
+      if (!listEl) return;
+
+      const lvlKey = INTIMACY_MENU[state.menuLevel] ? state.menuLevel : 'low';
+      const lvl = INTIMACY_MENU[lvlKey];
+      const sel = (state.selectedMenuItems && typeof state.selectedMenuItems === 'object') ? state.selectedMenuItems : {};
+
+      document.querySelectorAll('.menu-level-btn').forEach(btn => {
+        const active = btn.dataset.menuLevel === lvlKey;
+        btn.className = `menu-level-btn py-2 px-2 rounded-[10px] text-xs transition-all ${
+          active
+            ? 'font-semibold bg-white dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#B8A6AF]'
+        }`;
+      });
+
+      if (bannerEl) {
+        bannerEl.innerHTML = `
+          <div class="font-semibold text-[#A63A4E] dark:text-[#E07A8E] mb-0.5">${escapeHtml(lvl.label)} · ${escapeHtml(lvl.badge)}</div>
+          <div>${escapeHtml(lvl.desc)}</div>
+        `;
+      }
+
+      listEl.innerHTML = lvl.items.map(item => {
+        const checked = Boolean(sel[item.id]);
+        return `
+          <button type="button" data-menu-item="${escapeHtml(item.id)}" class="w-full p-3 rounded-[16px] border text-left flex items-start gap-3 transition-all ${
+            checked
+              ? 'border-[#A63A4E]/45 bg-[#FDF5F6] dark:bg-[#2E1B23]'
+              : 'border-black/[0.07] dark:border-white/[0.08] bg-white/70 dark:bg-[#1E151B]'
+          }">
+            <span class="mt-0.5 w-5 h-5 rounded-full shrink-0 flex items-center justify-center border ${
+              checked
+                ? 'bg-[#A63A4E] border-[#A63A4E] text-white'
+                : 'border-black/20 dark:border-white/25'
+            }">
+              ${checked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs sm:text-sm font-semibold text-[#1D1D1F] dark:text-[#F5ECEF]">${escapeHtml(item.title)}</span>
+              <span class="block text-[11px] text-[#6E6E73] dark:text-[#B8A6AF] mt-0.5 leading-relaxed">${escapeHtml(item.note)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const allSelected = [];
+      Object.keys(INTIMACY_MENU).forEach(k => {
+        INTIMACY_MENU[k].items.forEach(it => {
+          if (sel[it.id]) allSelected.push(it.title);
+        });
+      });
+
+      if (countEl) {
+        countEl.textContent = allSelected.length
+          ? `Đã chọn ${allSelected.length} gợi ý cho tối nay`
+          : 'Chạm vào món bạn thấy thoải mái để ghép lời mời';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
     function renderChallenges() {
       const listEl = document.getElementById('challenge-steps-list');
       const subEl = document.getElementById('challenge-subtitle');
@@ -7930,9 +8956,18 @@
           Chạm vào nút <strong>Kịch bản 20 phút</strong> ở từng chặng để mở hướng dẫn chi tiết cho <em>Người Chạm</em> và <em>Người Nhận</em>, nhịp thời gian và quy tắc vàng từng tuần.
         </div>
       ` : '';
+      const burnoutIntro = state.activeChallenge === 'burnout14' ? `
+        <div class="rounded-[16px] p-3.5 bg-[#F4F7F4] dark:bg-[#1E2621] border border-[#6B8273]/30 text-xs text-[#55615A] dark:text-[#C5D1C9] leading-relaxed mb-1">
+          <div class="flex items-center gap-1.5 font-semibold text-[#4B6353] dark:text-[#9FC0AA] mb-1">
+            <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+            Nguyên tắc phục hồi hệ thần kinh (Nagoski) · Không áp lực thành tích
+          </div>
+          Khi cơ thể đang quá tải, ham muốn tắt đi là cơ chế tự vệ bình thường. 14 ngày này đi theo đúng thứ tự: <strong>xả căng thẳng trước → chạm dịu an toàn → mở lại nhịp gần gũi tự nhiên</strong>.
+        </div>
+      ` : '';
 
       let doneCount = 0;
-      listEl.innerHTML = sensateIntro + prog.steps.map(st => {
+      listEl.innerHTML = sensateIntro + burnoutIntro + prog.steps.map(st => {
         const done = Boolean(state.challengeDone && state.challengeDone[st.id]);
         if (done) doneCount += 1;
         const sc = SENSATE_SCRIPTS[st.id];
@@ -8961,6 +9996,218 @@
       document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
       document.getElementById('settings-dark-switch').addEventListener('click', toggleTheme);
       
+      
+      document.querySelectorAll('.med-hub-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.medHubMode = btn.dataset.medHubMode === 'contra' ? 'contra' : 'meds';
+          saveState();
+          renderMedHub();
+        });
+      });
+      const medHubList = document.getElementById('med-hub-list');
+      if (medHubList) {
+        medHubList.addEventListener('click', e => {
+          const flagBtn = e.target.closest('[data-med-flag]');
+          if (flagBtn) {
+            const id = flagBtn.dataset.medFlag;
+            if (!state.myMedFlags || typeof state.myMedFlags !== 'object') state.myMedFlags = {};
+            state.myMedFlags[id] = !state.myMedFlags[id];
+            saveState();
+            renderMedHub();
+            showToast(state.myMedFlags[id] ? 'Đã gắn vào Bản Tóm tắt Đi khám' : 'Đã bỏ đánh dấu mục này');
+            return;
+          }
+          const mBtn = e.target.closest('[data-med-toggle]');
+          if (mBtn) {
+            const id = mBtn.dataset.medToggle;
+            state.openMedId = state.openMedId === id ? null : id;
+            renderMedHub();
+            return;
+          }
+          const cBtn = e.target.closest('[data-contra-toggle]');
+          if (cBtn) {
+            const id = cBtn.dataset.contraToggle;
+            state.openContraId = state.openContraId === id ? null : id;
+            renderMedHub();
+            return;
+          }
+        });
+      }
+
+      
+      // V6.0 Đợt 2: 12 Kịch bản Hẹn hò & Chuyển nhịp
+      const dateFiltersEl = document.getElementById('date-deck-filters');
+      if (dateFiltersEl) {
+        dateFiltersEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-date-filter]');
+          if (!btn) return;
+          state.dateDeckFilter = btn.dataset.dateFilter;
+          const visible = state.dateDeckFilter === 'all'
+            ? DATE_TRANSITION_DECK
+            : DATE_TRANSITION_DECK.filter(i => i.duration === state.dateDeckFilter);
+          if (visible.length && !visible.some(i => i.id === state.openDateId)) {
+            state.openDateId = visible[0].id;
+          }
+          renderDateDeck();
+        });
+      }
+
+      const dateRandBtn = document.getElementById('date-deck-random-btn');
+      if (dateRandBtn) {
+        dateRandBtn.addEventListener('click', () => {
+          const pool = state.dateDeckFilter === 'all'
+            ? DATE_TRANSITION_DECK
+            : DATE_TRANSITION_DECK.filter(i => i.duration === state.dateDeckFilter);
+          if (!pool.length) return;
+          let pick = pool[Math.floor(Math.random() * pool.length)];
+          if (pool.length > 1 && pick.id === state.openDateId) {
+            pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+          }
+          state.openDateId = pick.id;
+          renderDateDeck();
+          showToast(`Gợi ý: ${pick.title}`);
+        });
+      }
+
+      const dateListEl = document.getElementById('date-deck-list');
+      if (dateListEl) {
+        dateListEl.addEventListener('click', (e) => {
+          const doneBtn = e.target.closest('[data-date-done]');
+          if (doneBtn) {
+            const id = doneBtn.dataset.dateDone;
+            if (!state.dateDeckDone || typeof state.dateDeckDone !== 'object') state.dateDeckDone = {};
+            state.dateDeckDone[id] = !state.dateDeckDone[id];
+            saveState();
+            renderDateDeck();
+            showToast(state.dateDeckDone[id] ? 'Đã đánh dấu đã thử kịch bản này' : 'Đã bỏ đánh dấu');
+            return;
+          }
+          const copyBtn = e.target.closest('[data-date-copy]');
+          if (copyBtn) {
+            const id = copyBtn.dataset.dateCopy;
+            const item = DATE_TRANSITION_DECK.find(i => i.id === id);
+            if (item && item.invite) {
+              copyTextSafely(item.invite, 'Đã sao chép lời rủ nhẹ nhàng');
+            }
+            return;
+          }
+          const toggleBtn = e.target.closest('[data-date-toggle]');
+          if (toggleBtn) {
+            const id = toggleBtn.dataset.dateToggle;
+            state.openDateId = state.openDateId === id ? null : id;
+            renderDateDeck();
+          }
+        });
+      }
+
+      // V6.0 Đợt 2: Thực đơn Gần gũi 3 Mức
+      const menuTabsEl = document.getElementById('menu-level-tabs');
+      if (menuTabsEl) {
+        menuTabsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-menu-level]');
+          if (!btn) return;
+          state.menuLevel = btn.dataset.menuLevel;
+          saveState();
+          renderIntimacyMenu();
+        });
+      }
+
+      const menuListEl = document.getElementById('menu-items-list');
+      if (menuListEl) {
+        menuListEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-menu-item]');
+          if (!btn) return;
+          const id = btn.dataset.menuItem;
+          if (!state.selectedMenuItems || typeof state.selectedMenuItems !== 'object') state.selectedMenuItems = {};
+          state.selectedMenuItems[id] = !state.selectedMenuItems[id];
+          saveState();
+          renderIntimacyMenu();
+        });
+      }
+
+      const menuClearBtn = document.getElementById('menu-clear-btn');
+      if (menuClearBtn) {
+        menuClearBtn.addEventListener('click', () => {
+          state.selectedMenuItems = {};
+          saveState();
+          renderIntimacyMenu();
+          showToast('Đã bỏ chọn các gợi ý');
+        });
+      }
+
+      const menuCopyBtn = document.getElementById('menu-copy-invite-btn');
+      if (menuCopyBtn) {
+        menuCopyBtn.addEventListener('click', () => {
+          const lvl = INTIMACY_MENU[state.menuLevel] || INTIMACY_MENU.low;
+          const sel = (state.selectedMenuItems && typeof state.selectedMenuItems === 'object') ? state.selectedMenuItems : {};
+          const chosen = [];
+          Object.keys(INTIMACY_MENU).forEach(k => {
+            INTIMACY_MENU[k].items.forEach(it => {
+              if (sel[it.id]) chosen.push(it.title);
+            });
+          });
+          const msg = chosen.length
+            ? `Tối nay năng lượng mình ở mức "${lvl.label}". Mình rất muốn tụi mình thử: ${chosen.join(' + ')} — không áp lực gì đâu nhé.`
+            : `Tối nay năng lượng mình ở mức "${lvl.label}" (${lvl.badge.toLowerCase()}). Mình muốn ở gần nhau một chút nhé.`;
+          copyTextSafely(msg, 'Đã sao chép lời mời nhẹ nhàng');
+        });
+      }
+
+      
+      // V6.0 Đợt 3: Tự kiểm tra 5 dấu hiệu Nội tiết Tuổi 40–55+
+      const midlifeSec = document.getElementById('sec-ts-midlife');
+      if (midlifeSec) {
+        midlifeSec.addEventListener('click', (e) => {
+          const tBtn = e.target.closest('[data-midlife-toggle]');
+          if (tBtn) {
+            const id = tBtn.dataset.midlifeToggle;
+            if (!state.midlifeChecks || typeof state.midlifeChecks !== 'object') state.midlifeChecks = {};
+            state.midlifeChecks[id] = !state.midlifeChecks[id];
+            saveState();
+            renderMidlifeCheck();
+            showToast(state.midlifeChecks[id] ? 'Đã gắn vào Bản Tóm tắt Đi khám' : 'Đã bỏ đánh dấu');
+            return;
+          }
+          const gBtn = e.target.closest('[data-open-midlife-guide]');
+          if (gBtn) {
+            const gid = gBtn.dataset.openMidlifeGuide;
+            if (typeof openGuide === 'function') openGuide(gid);
+          }
+        });
+      }
+
+      
+      // V6.0 Đợt 4: Cẩm nang Công cụ hỗ trợ chuẩn Y khoa
+      const toolSec = document.getElementById('sec-fc-tools');
+      if (toolSec) {
+        toolSec.addEventListener('click', (e) => {
+          const tabBtn = e.target.closest('[data-tool-tab]');
+          if (tabBtn) {
+            state.toolGuideTab = tabBtn.dataset.toolTab;
+            saveState();
+            renderToolGuide();
+            return;
+          }
+          const chkBtn = e.target.closest('[data-tool-check]');
+          if (chkBtn) {
+            const id = chkBtn.dataset.toolCheck;
+            if (!state.toolReadyChecks || typeof state.toolReadyChecks !== 'object') state.toolReadyChecks = {};
+            state.toolReadyChecks[id] = !state.toolReadyChecks[id];
+            saveState();
+            renderToolGuide();
+            return;
+          }
+          const copyBtn = e.target.closest('[data-tool-copy]');
+          if (copyBtn) {
+            const id = copyBtn.dataset.toolCopy;
+            const sc = WELLNESS_TOOL_SCRIPTS.find(x => x.id === id);
+            if (sc && sc.quote) {
+              copyTextSafely(sc.quote, 'Đã sao chép câu mở lời tinh tế');
+            }
+          }
+        });
+      }
+
       const expSwitch = document.getElementById('settings-explicit-switch');
       if (expSwitch) {
         expSwitch.addEventListener('click', () => {
@@ -9823,7 +11070,24 @@
         state.dualControlResult = null;
         state.journalEntries = [];
         state.challengeDone = {};
+        state.activeChallenge = 'couple7';
         state.favDeckCards = [];
+        state.pelvicToneChecks = {};
+        state.flippedMyths = {};
+        state.wishlistPositions = {};
+        state.ratings = {};
+        state.myMedFlags = {};
+        state.midlifeChecks = {};
+        state.toolGuideTab = 'materials';
+        state.toolReadyChecks = {};
+        state.explicitMode = true;
+        state.mythFlipped = false;
+        state.mythIndex = 0;
+        state.dateDeckFilter = 'all';
+        state.openDateId = 'dt_15_1';
+        state.dateDeckDone = {};
+        state.menuLevel = 'low';
+        state.selectedMenuItems = {};
         quizProgress = { step: 0, answers: [] };
         saveState();
         resetModal.classList.add('hidden');
@@ -9839,6 +11103,11 @@
         renderPositions();
         renderPelvicToneCheck();
         renderMythCard();
+        renderMedHub();
+        renderToolGuide();
+        renderMidlifeCheck();
+        renderDateDeck();
+        renderIntimacyMenu();
         renderPersonalSnapshot();
         showToast('Đã xóa sạch toàn bộ dữ liệu cá nhân');
       });
@@ -10619,6 +11888,24 @@
         `  - Số phiên có khó chịu / đau (≤ 2/5): ${lowComfortCount}`,
         `• Bản đồ Phanh – Ga (SIS/SES): ${dcLine}`,
         `• Hồ sơ 4 Giác quan: ${sensoryName}`,
+        (() => {
+          const fl = (state.myMedFlags && typeof state.myMedFlags === 'object') ? Object.keys(state.myMedFlags).filter(k => state.myMedFlags[k]) : [];
+          if (!fl.length || typeof MED_CONDITION_ITEMS === 'undefined') return `• Thuốc / Bệnh lý đang đánh dấu: Chưa đánh dấu`;
+          const names = fl.map(id => {
+            const m = MED_CONDITION_ITEMS.find(x => x.id === id);
+            return m ? m.title : id;
+          });
+          return `• Thuốc / Bệnh lý đang đánh dấu: ${names.join('; ')}`;
+        })(),
+        (() => {
+          const ml = (state.midlifeChecks && typeof state.midlifeChecks === 'object') ? Object.keys(state.midlifeChecks).filter(k => state.midlifeChecks[k]) : [];
+          if (!ml.length || typeof MIDLIFE_SIGNS === 'undefined') return `• Dấu hiệu nội tiết tuổi 40–55+: Chưa đánh dấu`;
+          const labels = ml.map(id => {
+            const item = MIDLIFE_SIGNS.find(x => x.id === id);
+            return item ? item.title : id;
+          });
+          return `• Dấu hiệu nội tiết tuổi 40–55+ (${ml.length}/5): ${labels.join('; ')}`;
+        })(),
         `• Câu hỏi gợi ý trao đổi cùng bác sĩ:`,
         `  1. Triệu chứng khó chịu (nếu có) thuộc nguyên nhân cơ học, sàn chậu hay nội tiết?`,
         `  2. Thuốc tôi đang dùng hoặc giấc ngủ hiện tại có ảnh hưởng đến ham muốn/tiết dịch không?`,
@@ -10715,6 +12002,15 @@
               openSensateScriptId: state.openSensateScriptId,
           explicitMode: state.explicitMode,
           wishlistPositions: state.wishlistPositions,
+          medHubMode: state.medHubMode,
+          myMedFlags: state.myMedFlags,
+          midlifeChecks: state.midlifeChecks,
+          toolGuideTab: state.toolGuideTab,
+          toolReadyChecks: state.toolReadyChecks,
+          activeChallenge: state.activeChallenge,
+          dateDeckDone: state.dateDeckDone,
+          menuLevel: state.menuLevel,
+          selectedMenuItems: state.selectedMenuItems,
               ratings: state.ratings
             }
           };
@@ -10757,9 +12053,15 @@
               applyGestureSetting();
               applyExplicitMode();
               renderGuides();
+              renderPositions();
               renderChallenges();
               renderPelvicToneCheck();
               renderMythCard();
+              renderMedHub();
+              renderToolGuide();
+              renderMidlifeCheck();
+              renderDateDeck();
+              renderIntimacyMenu();
               renderSensoryQuiz();
               renderChecklist();
               renderJournal();
@@ -11162,7 +12464,7 @@
     }
 
     // ==================== V3.2 iOS PWA STANDALONE & AUTO CACHE REFRESH ====================
-    const APP_VERSION = '5.3.0';
+    const APP_VERSION = '6.0.5';
 
     function setupIosPwaAndAutoUpdate() {
       // Remove extra left padding when NOT inside an embedded Canvas iframe (e.g. GitHub Pages / iOS Home Screen)
@@ -11241,6 +12543,11 @@
       safeRun(() => renderPelvicToneCheck());
       safeRun(() => renderMythCard());
       safeRun(() => renderLubricantFinder());
+      safeRun(() => renderMedHub());
+      safeRun(() => renderToolGuide());
+      safeRun(() => renderMidlifeCheck());
+      safeRun(() => renderDateDeck());
+      safeRun(() => renderIntimacyMenu());
       safeRun(() => renderDifficultScripts());
       safeRun(() => renderChallenges());
       safeRun(() => renderTroubleshooting());
