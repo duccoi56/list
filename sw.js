@@ -1,5 +1,5 @@
 /* Chạm PWA Service Worker v5.2.0 — Hardened Cache & Offline Fallback */
-const CACHE_VERSION = 'cham-pwa-v5.2.1';
+const CACHE_VERSION = 'cham-pwa-v5.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
