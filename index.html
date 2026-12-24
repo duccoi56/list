@@ -2514,28 +2514,92 @@
         </button>
       </div>
 
-      <!-- 4 Soundscapes Grid -->
-      <div class="grid grid-cols-2 gap-2" id="audio-track-grid">
-        <button type="button" data-audio-track="piano" class="audio-track-btn text-left p-3 rounded-[16px] bg-white dark:bg-[#2A1D26] border-2 border-[#A63A4E] transition-all">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">Thu thật · 64 BPM</span>
-          <p class="text-[13px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Piano &amp; Cello</p>
-          <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">Ánh nến lãng mạn</p>
-        </button>
-        <button type="button" data-audio-track="rhodes" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#6B8273]">Hòa âm Maj9</span>
-          <p class="text-[13px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Lo-Fi Đêm Muộn</p>
-          <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">Rhodes ấm dịu êm</p>
-        </button>
-        <button type="button" data-audio-track="rain" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#6B8273]">Tự nhiên</span>
-          <p class="text-[13px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Mưa Đêm Ấm</p>
-          <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">Tiếng mưa rơi dịu</p>
-        </button>
-        <button type="button" data-audio-track="bowl432" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#6B8273]">Thiền sâu</span>
-          <p class="text-[13px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Tĩnh Lặng 432Hz</p>
-          <p class="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">Hợp thở &amp; Kegel</p>
-        </button>
+      <!-- V6.7.0: Gợi ý nhanh theo bối cảnh (1 chạm) -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between px-0.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">Gợi ý theo bối cảnh (1 chạm)</p>
+          <span id="audio-context-hint" class="text-[10px] text-[#8E8E93]">Tự phối 2 lớp + chuyển mượt 1.5s</span>
+        </div>
+        <div id="audio-context-presets" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-audio-preset="foreplay" class="audio-preset-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FBF2F4] dark:bg-[#2F1F29] border border-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E] transition-all">Dạo đầu chậm</button>
+          <button type="button" data-audio-preset="sensate" class="audio-preset-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] text-[#1D1D1F] dark:text-[#E5E5EA] transition-all">Sensate Focus 20'</button>
+          <button type="button" data-audio-preset="breath" class="audio-preset-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] text-[#1D1D1F] dark:text-[#E5E5EA] transition-all">Thở 4–6 &amp; Kegel</button>
+          <button type="button" data-audio-preset="reading" class="audio-preset-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] text-[#1D1D1F] dark:text-[#E5E5EA] transition-all">Đọc &amp; Ánh nến</button>
+          <button type="button" data-audio-preset="night18" class="audio-preset-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] text-[#1D1D1F] dark:text-[#E5E5EA] transition-all">Buổi tối 18+</button>
+        </div>
+      </div>
+
+      <!-- 8 Soundscapes (v6.5.0: Giai điệu & Hòa âm + Không gian Stereo 0 KB) -->
+      <div class="space-y-3" id="audio-track-grid">
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E] px-0.5">Bản thu phòng thu (MP3 · 128 kbps · Offline On-Demand)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-audio-track="piano" class="audio-track-btn text-left p-3 rounded-[16px] bg-white dark:bg-[#2A1D26] border-2 border-[#A63A4E] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">-17.4 LUFS · 64 BPM</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Piano &amp; Cello</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Ánh nến lãng mạn</p>
+            </button>
+            <button type="button" data-audio-track="guitar" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">-17.9 LUFS · 62 BPM</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Guitar &amp; Dây Trầm</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Mộc mạc, ấm dịu</p>
+            </button>
+            <button type="button" data-audio-track="cello" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">-18.2 LUFS · 56 BPM</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Cello &amp; Harp</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Sensate Focus &amp; chậm</p>
+            </button>
+            <button type="button" data-audio-track="downtempo" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">-18.0 LUFS · 74 BPM</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Downtempo Nhung</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Chuyển nhịp 18+</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#8C6D53] dark:text-[#D8B493] px-0.5">Hòa âm Web Audio (0 KB)</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-audio-track="rhodes" class="audio-track-btn text-left p-2.5 rounded-[14px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <p class="text-[11.5px] font-bold text-[#1D1D1F] dark:text-white leading-tight">Lo-Fi Rhodes</p>
+              <p class="text-[9.5px] text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">8 ô nhịp</p>
+            </button>
+            <button type="button" data-audio-track="drone" class="audio-track-btn text-left p-2.5 rounded-[14px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <p class="text-[11.5px] font-bold text-[#1D1D1F] dark:text-white leading-tight">Velvet Drone</p>
+              <p class="text-[9.5px] text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">C–G–D–Am</p>
+            </button>
+            <button type="button" data-audio-track="bowl432" class="audio-track-btn text-left p-2.5 rounded-[14px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <p class="text-[11.5px] font-bold text-[#1D1D1F] dark:text-white leading-tight">Chuông 432Hz</p>
+              <p class="text-[9.5px] text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">Nhịp 4–6</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#6B8273] dark:text-[#9FC2AC] px-0.5">Không gian tự nhiên (Stereo · 0 KB)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-audio-track="rain" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#6B8273]">2 lớp · Stereo</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Mưa Đêm Ấm</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Hạt mưa dịu nhẹ</p>
+            </button>
+            <button type="button" data-audio-track="fireplace" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#C88D55]">Ấm áp · Stereo</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Lửa Trại Ấm</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Gỗ tách tí tách</p>
+            </button>
+            <button type="button" data-audio-track="ocean" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#6B8273]">Sóng · Nhịp 4–6</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Sóng Biển Đêm</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Êm dịu cho Hơi thở</p>
+            </button>
+            <button type="button" data-audio-track="forest" class="audio-track-btn text-left p-3 rounded-[16px] bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] transition-all">
+              <span class="text-[9.5px] font-semibold uppercase tracking-wider text-[#6B8273]">Mưa tán lá</span>
+              <p class="text-[12.5px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Rừng Mưa Đêm</p>
+              <p class="text-[10.5px] text-[#6E6E73] dark:text-[#A1A1A6]">Gió nhẹ &amp; đêm tĩnh</p>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Local Custom Song Picker -->
@@ -2559,10 +2623,16 @@
           </div>
           <input id="audio-vol-slider" type="range" min="0" max="100" value="60" class="w-full accent-[#A63A4E]" />
         </div>
-        <div class="space-y-1">
+        <div class="space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-medium text-[#1D1D1F] dark:text-[#EFE8EC]">Trộn thêm tiếng Mưa đêm (Layer Mix)</span>
+            <span class="font-medium text-[#1D1D1F] dark:text-[#EFE8EC]">Trộn lớp Không gian (Layer Mix)</span>
             <span id="audio-rain-label" class="font-semibold text-[#6B8273]">0%</span>
+          </div>
+          <div id="audio-layer-pills" class="grid grid-cols-4 gap-1 p-0.5 rounded-[10px] bg-black/[0.04] dark:bg-white/[0.06]">
+            <button type="button" data-ambient-layer="rain" class="ambient-layer-btn h-7 rounded-[8px] text-[10.5px] font-semibold bg-white dark:bg-[#2F212B] text-[#6B8273] dark:text-[#9FC2AC] shadow-sm transition-all">Mưa</button>
+            <button type="button" data-ambient-layer="fireplace" class="ambient-layer-btn h-7 rounded-[8px] text-[10.5px] font-medium text-[#6E6E73] dark:text-[#A1A1A6] transition-all">Lửa</button>
+            <button type="button" data-ambient-layer="ocean" class="ambient-layer-btn h-7 rounded-[8px] text-[10.5px] font-medium text-[#6E6E73] dark:text-[#A1A1A6] transition-all">Sóng</button>
+            <button type="button" data-ambient-layer="forest" class="ambient-layer-btn h-7 rounded-[8px] text-[10.5px] font-medium text-[#6E6E73] dark:text-[#A1A1A6] transition-all">Rừng</button>
           </div>
           <input id="audio-rain-slider" type="range" min="0" max="100" value="0" class="w-full accent-[#6B8273]" />
         </div>
@@ -12781,11 +12851,24 @@
 
     // ==================== V3.1 HYBRID STUDIO AUDIO ENGINE (PIANO MP3 + WEB AUDIO + RAIN LAYER + LOCAL FILE) ====================
     const STUDIO_PIANO_SRC = './assets/audio/piano_candlelight.mp3';
+    const STUDIO_AUDIO_SRC = {
+      piano: './assets/audio/piano_candlelight.mp3',
+      guitar: './assets/audio/guitar_midnight.mp3',
+      cello: './assets/audio/cello_harp.mp3',
+      downtempo: './assets/audio/velvet_downtempo.mp3'
+    };
     const AUDIO_TRACK_META = {
       piano: { title: 'Piano & Cello Ánh Nến', sub: 'Master ấm 128 kbps · -17.4 LUFS · Vòng lặp 2.5s mượt' },
+      guitar: { title: 'Guitar Acoustic Đêm Khuya', sub: '62 BPM · -17.9 LUFS · Nylon & dây trầm ấm' },
+      cello: { title: 'Cello Trầm & Harp Ấm', sub: '56 BPM · -18.2 LUFS · Hợp Sensate Focus & dạo đầu' },
+      downtempo: { title: 'Downtempo Nhung Mềm', sub: '74 BPM · -18.0 LUFS · Nhịp chậm buổi tối 18+' },
       rhodes: { title: 'Lo-Fi Rhodes Đêm Muộn', sub: '8 ô nhịp Maj9/m9 · Bass & giai điệu · Reverb stereo' },
       rain: { title: 'Mưa Đêm Ấm (Stereo)', sub: 'Mưa 2 lớp nổi không gian · Điều biến gió dịu mắt' },
+      drone: { title: 'Velvet Drone', sub: 'Hòa âm C–G–D–Am dày ấm · Reverb stereo 2.8s' },
       bowl432: { title: 'Tĩnh Lặng 432Hz', sub: 'Chuông xoay Tây Tạng · Đồng điệu nhịp thở 4–6' },
+      fireplace: { title: 'Lửa Trại Ấm (Stereo)', sub: 'Ánh lửa trầm & gỗ tách tự nhiên · 0 KB' },
+      ocean: { title: 'Sóng Biển Đêm (4–6)', sub: 'Nhịp sóng vỗ theo hơi thở 10 giây · 0 KB' },
+      forest: { title: 'Rừng Mưa Đêm (Stereo)', sub: 'Mưa tán lá, gió đêm dịu & không gian mở' },
       custom: { title: 'Nhạc của hai đứa', sub: 'Tệp nhạc cá nhân từ thiết bị của bạn' }
     };
 
@@ -12794,6 +12877,7 @@
       track: 'piano',
       volume: 0.6,
       rainMix: 0,
+      ambientLayer: 'rain',
       customUrl: null,
       customName: '',
       audioEl: null,
@@ -12940,6 +13024,271 @@
       bgm.rainGain.gain.cancelScheduledValues(now);
       bgm.rainGain.gain.linearRampToValueAtTime(Math.max(0.0001, gainVal), now + 0.9);
     }
+    const AMBIENT_TRACK_IDS = ['rain', 'fireplace', 'ocean', 'forest'];
+
+    function stopAmbientLayer() {
+      if (bgm._ambientTimer) { clearInterval(bgm._ambientTimer); bgm._ambientTimer = null; }
+      if (bgm._ambientCrackleTimer) { clearInterval(bgm._ambientCrackleTimer); bgm._ambientCrackleTimer = null; }
+      if (Array.isArray(bgm._ambientNodes)) {
+        bgm._ambientNodes.forEach(n => {
+          try { if (n.stop) n.stop(); } catch (e) {}
+          try { if (n.disconnect) n.disconnect(); } catch (e) {}
+        });
+      }
+      bgm._ambientNodes = [];
+      bgm._ambientActiveType = null;
+      bgm._ambientGain = null;
+      bgm.rainNode = null;
+      bgm.rainGain = null;
+    }
+
+    function startAmbientLayer(type, gainVal) {
+      if (!bgm.ctx || !bgm.masterGain) return;
+      const target = Math.max(0.0001, gainVal);
+      if (bgm._ambientActiveType === type && bgm._ambientGain) {
+        const now = bgm.ctx.currentTime;
+        bgm._ambientGain.gain.cancelScheduledValues(now);
+        bgm._ambientGain.gain.linearRampToValueAtTime(target, now + 0.7);
+        return;
+      }
+      stopAmbientLayer();
+      const sr = bgm.ctx.sampleRate;
+      const nodes = [];
+      const bus = bgm.ctx.createGain();
+      bus.gain.setValueAtTime(0.0001, bgm.ctx.currentTime);
+      bus.gain.linearRampToValueAtTime(target, bgm.ctx.currentTime + 0.9);
+      bus.connect(bgm.masterGain);
+      if (bgm.reverb) bus.connect(bgm.reverb);
+      nodes.push(bus);
+
+      if (type === 'rain') {
+        const len = sr * 4;
+        const buf = bgm.ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let b0 = 0, b1 = 0, b2 = 0, br = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            br = (br + 0.02 * w) / 1.02;
+            data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2) * 0.55 + br * 2.1));
+          }
+        }
+        const src = bgm.ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const bodyFilt = bgm.ctx.createBiquadFilter();
+        bodyFilt.type = 'lowpass'; bodyFilt.frequency.value = 620;
+        const bodyGain = bgm.ctx.createGain(); bodyGain.gain.value = 0.85;
+        const airFilt = bgm.ctx.createBiquadFilter();
+        airFilt.type = 'bandpass'; airFilt.frequency.value = 1950; airFilt.Q.value = 0.65;
+        const airGain = bgm.ctx.createGain(); airGain.gain.value = 0.22;
+        const lfo = bgm.ctx.createOscillator();
+        lfo.type = 'sine'; lfo.frequency.value = 0.09;
+        const lfoAmt = bgm.ctx.createGain(); lfoAmt.gain.value = 420;
+        lfo.connect(lfoAmt); lfoAmt.connect(airFilt.frequency); lfo.start();
+        src.connect(bodyFilt); bodyFilt.connect(bodyGain); bodyGain.connect(bus);
+        src.connect(airFilt); airFilt.connect(airGain); airGain.connect(bus);
+        src.start();
+        nodes.push(src, bodyFilt, bodyGain, airFilt, airGain, lfo, lfoAmt);
+      } else if (type === 'fireplace') {
+        // Warm low hearth rumble + subtle organic wood-crackle snaps
+        const len = sr * 3;
+        const buf = bgm.ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let br = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            br = (br + 0.025 * w) / 1.025;
+            data[i] = Math.max(-1, Math.min(1, br * 2.8));
+          }
+        }
+        const src = bgm.ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const lp = bgm.ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 240;
+        const lfo = bgm.ctx.createOscillator();
+        lfo.type = 'sine'; lfo.frequency.value = 0.22;
+        const lfoG = bgm.ctx.createGain(); lfoG.gain.value = 0.18;
+        const rGain = bgm.ctx.createGain(); rGain.gain.value = 0.72;
+        lfo.connect(lfoG); lfoG.connect(rGain.gain); lfo.start();
+        src.connect(lp); lp.connect(rGain); rGain.connect(bus);
+        src.start();
+        nodes.push(src, lp, lfo, lfoG, rGain);
+
+        const spawnCrackle = () => {
+          if (!bgm.playing || bgm._ambientActiveType !== 'fireplace' || !bgm.ctx) return;
+          if (Math.random() > 0.62) return;
+          const t = bgm.ctx.currentTime + Math.random() * 0.25;
+          const cLen = Math.floor(sr * (0.008 + Math.random() * 0.022));
+          const cBuf = bgm.ctx.createBuffer(1, cLen, sr);
+          const d = cBuf.getChannelData(0);
+          for (let i = 0; i < cLen; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / cLen, 2.2);
+          }
+          const cs = bgm.ctx.createBufferSource();
+          cs.buffer = cBuf;
+          const bp = bgm.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1800 + Math.random() * 2400;
+          bp.Q.value = 1.6;
+          const cg = bgm.ctx.createGain();
+          cg.gain.value = 0.14 + Math.random() * 0.22;
+          cs.connect(bp); bp.connect(cg);
+          if (bgm.ctx.createStereoPanner) {
+            const p = bgm.ctx.createStereoPanner();
+            p.pan.value = (Math.random() * 1.3) - 0.65;
+            cg.connect(p); p.connect(bus);
+            cs.onended = () => { try { cs.disconnect(); bp.disconnect(); cg.disconnect(); p.disconnect(); } catch (e) {} };
+          } else {
+            cg.connect(bus);
+            cs.onended = () => { try { cs.disconnect(); bp.disconnect(); cg.disconnect(); } catch (e) {} };
+          }
+          cs.start(t);
+        };
+        bgm._ambientCrackleTimer = setInterval(spawnCrackle, 260);
+      } else if (type === 'ocean') {
+        // Stereo ocean surf synchronized with 10-second breathing cycle (4s roll-in / 6s out)
+        const len = sr * 5;
+        const buf = bgm.ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let b0 = 0, b1 = 0, br = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.996 * b0 + w * 0.035;
+            b1 = 0.978 * b1 + w * 0.055;
+            br = (br + 0.018 * w) / 1.018;
+            data[i] = Math.max(-1, Math.min(1, (b0 + b1) * 0.5 + br * 2.0));
+          }
+        }
+        const src = bgm.ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const lp = bgm.ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 540;
+        const waveGain = bgm.ctx.createGain();
+        waveGain.gain.value = 0.55;
+        const lfo = bgm.ctx.createOscillator();
+        lfo.type = 'sine'; lfo.frequency.value = 0.1; // 10s wave cycle
+        const lfoAmp = bgm.ctx.createGain(); lfoAmp.gain.value = 0.36;
+        const lfoFilt = bgm.ctx.createGain(); lfoFilt.gain.value = 420;
+        lfo.connect(lfoAmp); lfoAmp.connect(waveGain.gain);
+        lfo.connect(lfoFilt); lfoFilt.connect(lp.frequency);
+        lfo.start();
+        src.connect(lp); lp.connect(waveGain); waveGain.connect(bus);
+        src.start();
+        nodes.push(src, lp, waveGain, lfo, lfoAmp, lfoFilt);
+      } else if (type === 'forest') {
+        // Soft canopy rain + slow breeze sweep + very faint warm night shimmer
+        const len = sr * 4;
+        const buf = bgm.ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let b0 = 0, b1 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.994 * b0 + w * 0.04;
+            b1 = 0.960 * b1 + w * 0.06;
+            data[i] = Math.max(-1, Math.min(1, (b0 + b1) * 0.65));
+          }
+        }
+        const src = bgm.ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const bp = bgm.ctx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 0.55;
+        const lfo = bgm.ctx.createOscillator();
+        lfo.type = 'sine'; lfo.frequency.value = 0.07;
+        const lfoF = bgm.ctx.createGain(); lfoF.gain.value = 380;
+        lfo.connect(lfoF); lfoF.connect(bp.frequency); lfo.start();
+        const lp = bgm.ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 3200;
+        src.connect(bp); bp.connect(lp); lp.connect(bus);
+        src.start();
+        nodes.push(src, bp, lp, lfo, lfoF);
+
+        const chirp = () => {
+          if (!bgm.playing || bgm._ambientActiveType !== 'forest' || !bgm.ctx) return;
+          if (Math.random() > 0.55) return;
+          const t = bgm.ctx.currentTime;
+          const f = 3150 + Math.random() * 320;
+          const o = bgm.ctx.createOscillator();
+          const og = bgm.ctx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.linearRampToValueAtTime(0.0055, t + 0.08);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+          o.connect(og);
+          if (bgm.ctx.createStereoPanner) {
+            const p = bgm.ctx.createStereoPanner();
+            p.pan.value = Math.random() * 1.4 - 0.7;
+            og.connect(p); p.connect(bus);
+            o.onended = () => { try { o.disconnect(); og.disconnect(); p.disconnect(); } catch (e) {} };
+          } else {
+            og.connect(bus);
+            o.onended = () => { try { o.disconnect(); og.disconnect(); } catch (e) {} };
+          }
+          o.start(t); o.stop(t + 0.52);
+        };
+        bgm._ambientCrackleTimer = setInterval(chirp, 2400);
+      }
+
+      bgm._ambientNodes = nodes;
+      bgm._ambientActiveType = type;
+      bgm._ambientGain = bus;
+      bgm.rainGain = bus;
+    }
+
+    function startVelvetDrone() {
+      if (!bgm.ctx || !bgm.masterGain) return;
+      const chords = [
+        [130.81, 196.00, 261.63, 329.63], // C major open-5th warm
+        [98.00,  146.83, 196.00, 246.94], // G major
+        [146.83, 220.00, 261.63, 329.63], // Dm9 / D
+        [110.00, 164.81, 220.00, 261.63]  // Am
+      ];
+      let idx = 0;
+      const triggerPad = () => {
+        if (!bgm.playing || bgm.track !== 'drone' || !bgm.ctx) return;
+        const now = bgm.ctx.currentTime;
+        const freqs = chords[idx % chords.length];
+        freqs.forEach((f, i) => {
+          [-0.5, 0.5].forEach(det => {
+            const o = bgm.ctx.createOscillator();
+            const lp = bgm.ctx.createBiquadFilter();
+            const g = bgm.ctx.createGain();
+            o.type = i === 0 ? 'sine' : 'triangle';
+            o.frequency.setValueAtTime(f + det * 0.65, now);
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(520, now);
+            lp.frequency.linearRampToValueAtTime(840, now + 3.2);
+            lp.frequency.linearRampToValueAtTime(460, now + 7.4);
+            const peak = i === 0 ? 0.036 : 0.017;
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(peak, now + 2.4);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 7.9);
+            o.connect(lp); lp.connect(g);
+            if (bgm.ctx.createStereoPanner) {
+              const p = bgm.ctx.createStereoPanner();
+              p.pan.value = det * 0.9;
+              g.connect(p); p.connect(bgm.masterGain);
+              if (bgm.reverb) p.connect(bgm.reverb);
+              o.onended = () => { try { o.disconnect(); lp.disconnect(); g.disconnect(); p.disconnect(); } catch (e) {} };
+            } else {
+              g.connect(bgm.masterGain);
+              if (bgm.reverb) g.connect(bgm.reverb);
+              o.onended = () => { try { o.disconnect(); lp.disconnect(); g.disconnect(); } catch (e) {} };
+            }
+            o.start(now); o.stop(now + 8.05);
+          });
+        });
+        idx++;
+      };
+      triggerPad();
+      bgm.synthTimer = setInterval(triggerPad, 6800);
+    }
+
     function stopSynthTracks() {
       clearInterval(bgm.synthTimer);
       bgm.synthTimer = null;
@@ -13110,10 +13459,7 @@
             }
           });
         }
-        if (bgm.rainGain && bgm.ctx) {
-          bgm.rainGain.gain.cancelScheduledValues(bgm.ctx.currentTime);
-          bgm.rainGain.gain.linearRampToValueAtTime(0.0001, bgm.ctx.currentTime + 0.6);
-        }
+        stopAmbientLayer();
         if (bgm.ctx && bgm.ctx.state === 'running') {
           bgm._suspendTimer = setTimeout(() => {
             if (!bgm.playing && bgm.ctx && bgm.ctx.state === 'running') {
@@ -13131,35 +13477,47 @@
         bgm.masterGain.gain.linearRampToValueAtTime(bgm.volume, bgm.ctx.currentTime + 0.3);
       }
 
-      if (bgm.track === 'piano' || (bgm.track === 'custom' && bgm.customUrl)) {
-        const targetKey = bgm.track === 'custom' ? bgm.customUrl : 'studio-piano';
-        const targetSrc = bgm.track === 'custom' ? bgm.customUrl : STUDIO_PIANO_SRC;
-        if (bgm._loadedKey !== targetKey) {
-          bgm.audioEl.src = targetSrc;
-          bgm._loadedKey = targetKey;
-        }
-        bgm.audioEl.volume = 0;
+      if (STUDIO_AUDIO_SRC[bgm.track] || (bgm.track === 'custom' && bgm.customUrl)) {
+        const targetKey = bgm.track === 'custom' ? bgm.customUrl : `studio-${bgm.track}`;
+        const targetSrc = bgm.track === 'custom' ? bgm.customUrl : STUDIO_AUDIO_SRC[bgm.track];
         const playToken = (bgm._playToken = (bgm._playToken || 0) + 1);
-        bgm.audioEl.play().then(() => {
-          if (!bgm.playing || bgm._playToken !== playToken) {
-            try { bgm.audioEl.pause(); } catch (e) {}
-            return;
+        const startNewMp3 = () => {
+          if (!bgm.playing || bgm._playToken !== playToken) return;
+          if (bgm._loadedKey !== targetKey) {
+            bgm.audioEl.src = targetSrc;
+            bgm._loadedKey = targetKey;
           }
-          fadeHtmlAudio(bgm.volume, 1400);
-        }).catch(() => {});
+          bgm.audioEl.volume = 0;
+          bgm.audioEl.play().then(() => {
+            if (!bgm.playing || bgm._playToken !== playToken) {
+              try { bgm.audioEl.pause(); } catch (e) {}
+              return;
+            }
+            fadeHtmlAudio(bgm.volume, 1100);
+          }).catch(() => {});
+        };
+        if (bgm.audioEl && !bgm.audioEl.paused && bgm._loadedKey !== targetKey) {
+          // Smooth 1.5s crossfade transition (450ms out + 1100ms in)
+          fadeHtmlAudio(0, 450, startNewMp3);
+        } else {
+          startNewMp3();
+        }
       } else {
         if (bgm.audioEl && !bgm.audioEl.paused) {
           fadeHtmlAudio(0, 500, () => { try { bgm.audioEl.pause(); } catch (e) {} });
         }
         if (bgm.track === 'rhodes') startRhodesLoop();
+        if (bgm.track === 'drone') startVelvetDrone();
         if (bgm.track === 'bowl432') startBowl432();
       }
 
-      const rainLevel = bgm.track === 'rain' ? Math.max(0.28, bgm.rainMix * 0.35) : (bgm.rainMix * 0.25);
-      if (rainLevel > 0.005) {
-        startRainNoise(rainLevel);
-      } else if (bgm.rainGain && bgm.ctx) {
-        bgm.rainGain.gain.linearRampToValueAtTime(0.0001, bgm.ctx.currentTime + 0.5);
+      const isAmbientMain = AMBIENT_TRACK_IDS.includes(bgm.track);
+      const activeAmbType = isAmbientMain ? bgm.track : (bgm.ambientLayer || 'rain');
+      const ambLevel = isAmbientMain ? Math.max(0.28, bgm.rainMix * 0.35) : (bgm.rainMix * 0.26);
+      if (ambLevel > 0.005) {
+        startAmbientLayer(activeAmbType, ambLevel);
+      } else {
+        stopAmbientLayer();
       }
       updateAudioSheetUI();
     }
@@ -13250,6 +13608,80 @@
 
       const rainSlider = document.getElementById('audio-rain-slider');
       const rainLbl = document.getElementById('audio-rain-label');
+      const AUDIO_PRESETS = {
+        foreplay: { track: 'cello', layer: 'rain', mix: 25, label: 'Dạo đầu chậm: Cello & Harp + Mưa đêm' },
+        sensate:  { track: 'drone', layer: 'fireplace', mix: 22, label: 'Sensate Focus: Velvet Drone + Lửa trại' },
+        breath:   { track: 'bowl432', layer: 'ocean', mix: 30, label: 'Thở 4–6 & Kegel: Chuông 432Hz + Sóng biển' },
+        reading:  { track: 'guitar', layer: 'rain', mix: 18, label: 'Đọc & Ánh nến: Guitar trầm + Mưa dịu' },
+        night18:  { track: 'downtempo', layer: 'fireplace', mix: 16, label: 'Buổi tối 18+: Downtempo Nhung + Lửa ấm' }
+      };
+
+      function syncAmbientLayerUI(layerKey, mixPct) {
+        const lp = document.getElementById('audio-layer-pills');
+        if (lp) {
+          lp.querySelectorAll('.ambient-layer-btn').forEach(b => {
+            const active = b.dataset.ambientLayer === layerKey;
+            b.className = `ambient-layer-btn h-7 rounded-[8px] text-[10.5px] transition-all ${
+              active
+                ? 'font-semibold bg-white dark:bg-[#2F212B] text-[#6B8273] dark:text-[#9FC2AC] shadow-sm'
+                : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
+            }`;
+          });
+        }
+        const rs = document.getElementById('audio-rain-slider');
+        const rl = document.getElementById('audio-rain-label');
+        if (rs && typeof mixPct === 'number') rs.value = String(mixPct);
+        if (rl && typeof mixPct === 'number') rl.textContent = `${mixPct}%`;
+      }
+
+      const presetBarEl = document.getElementById('audio-context-presets');
+      if (presetBarEl) {
+        presetBarEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-audio-preset]');
+          if (!btn) return;
+          const key = btn.dataset.audioPreset;
+          const p = AUDIO_PRESETS[key];
+          if (!p) return;
+          bgm.track = p.track;
+          bgm.ambientLayer = p.layer;
+          bgm.rainMix = p.mix / 100;
+          bgm.playing = true;
+          syncAmbientLayerUI(p.layer, p.mix);
+          presetBarEl.querySelectorAll('.audio-preset-btn').forEach(b => {
+            const act = b.dataset.audioPreset === key;
+            b.className = `audio-preset-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all ${
+              act
+                ? 'bg-[#A63A4E] text-white border border-[#A63A4E] shadow-xs'
+                : 'bg-white/80 dark:bg-[#241820] border border-black/[0.06] dark:border-white/[0.08] text-[#1D1D1F] dark:text-[#E5E5EA]'
+            }`;
+          });
+          const hint = document.getElementById('audio-context-hint');
+          if (hint) hint.textContent = p.label.split(':')[0] + ' đang phát';
+          applyBgmPlayback();
+          showToast(p.label);
+        });
+      }
+
+      const layerPillsEl = document.getElementById('audio-layer-pills');
+      if (layerPillsEl) {
+        layerPillsEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-ambient-layer]');
+          if (!btn) return;
+          bgm.ambientLayer = btn.dataset.ambientLayer;
+          layerPillsEl.querySelectorAll('.ambient-layer-btn').forEach(b => {
+            const active = b.dataset.ambientLayer === bgm.ambientLayer;
+            b.className = `ambient-layer-btn h-7 rounded-[8px] text-[10.5px] transition-all ${
+              active
+                ? 'font-semibold bg-white dark:bg-[#2F212B] text-[#6B8273] dark:text-[#9FC2AC] shadow-sm'
+                : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
+            }`;
+          });
+          if (bgm.playing && !AMBIENT_TRACK_IDS.includes(bgm.track) && bgm.rainMix > 0.005) {
+            ensureBgmAudio();
+            startAmbientLayer(bgm.ambientLayer, bgm.rainMix * 0.26);
+          }
+        });
+      }
       if (rainSlider) {
         rainSlider.addEventListener('input', () => {
           const pct = Number(rainSlider.value);
@@ -13257,9 +13689,11 @@
           if (rainLbl) rainLbl.textContent = `${pct}%`;
           if (bgm.playing) {
             ensureBgmAudio();
-            const lvl = bgm.track === 'rain' ? Math.max(0.28, bgm.rainMix * 0.35) : (bgm.rainMix * 0.25);
-            if (lvl > 0.005) startRainNoise(lvl);
-            else if (bgm.rainGain && bgm.ctx) bgm.rainGain.gain.setTargetAtTime(0.0001, bgm.ctx.currentTime, 0.1);
+            const isAmb = AMBIENT_TRACK_IDS.includes(bgm.track);
+            const ambType = isAmb ? bgm.track : (bgm.ambientLayer || 'rain');
+            const lvl = isAmb ? Math.max(0.28, bgm.rainMix * 0.35) : (bgm.rainMix * 0.26);
+            if (lvl > 0.005) startAmbientLayer(ambType, lvl);
+            else stopAmbientLayer();
           }
         });
       }
@@ -13303,7 +13737,7 @@
     }
 
     // ==================== V3.2 iOS PWA STANDALONE & AUTO CACHE REFRESH ====================
-    const APP_VERSION = '6.4.0';
+    const APP_VERSION = '6.7.0';
 
     function setupIosPwaAndAutoUpdate() {
       // Remove extra left padding when NOT inside an embedded Canvas iframe (e.g. GitHub Pages / iOS Home Screen)
@@ -13315,7 +13749,7 @@
 
       // Register Service Worker on http/https (GitHub Pages) for offline + auto cache-busting
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=6.4.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=6.7.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
           document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') reg.update().catch(() => {});

@@ -1,5 +1,6 @@
-/* Chạm PWA Service Worker v5.2.0 — Hardened Cache & Offline Fallback */
-const CACHE_VERSION = 'cham-pwa-v6.4.0';
+/* Chạm PWA Service Worker v6.6.0 — Hardened Cache + On-Demand Audio Cache */
+const CACHE_VERSION = 'cham-pwa-v6.7.0';
+const AUDIO_CACHE = 'cham-audio-v6.7.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +8,8 @@ const CORE_ASSETS = [
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/favicon.png'
+  './icons/favicon.png',
+  './assets/audio/piano_candlelight.mp3'
 ];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +22,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => k !== CACHE_VERSION && k !== AUDIO_CACHE)
+          .map((k) => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });
@@ -35,6 +41,24 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+  // On-demand cache-first for studio MP3 tracks (keeps initial install fast on iOS)
+  if (url.pathname.includes('/assets/audio/') && url.pathname.endsWith('.mp3')) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((cache) =>
+        cache.match(req).then((hit) => {
+          if (hit) return hit;
+          return fetch(req).then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          });
+        })
+      ).catch(() => fetch(req))
+    );
+    return;
+  }
 
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (isNav) {
@@ -59,7 +83,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Only cache same-origin or valid CORS 200 responses (never opaque status-0 responses that bloat iOS quota)
   event.respondWith(
     caches.match(req).then((cached) => {
       const net = fetch(req)
