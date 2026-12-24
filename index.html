@@ -118,11 +118,41 @@
     .font-scale-md .article-prose { font-size: 1rem; line-height: 1.72; }
     .font-scale-lg .article-prose { font-size: 1.125rem; line-height: 1.78; }
 
+    /* Reading Progress Bar (v6.2.1) */
+    .reading-progress-track {
+      position: relative;
+      width: 100%;
+      height: 2.5px;
+      background-color: rgba(166, 58, 78, 0.10);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    html.dark .reading-progress-track {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    html.warm-dim .reading-progress-track {
+      background-color: rgba(235, 195, 160, 0.12);
+    }
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #A63A4E 0%, #D96C80 100%);
+      border-radius: 0 9999px 9999px 0;
+      transition: width 0.08s linear;
+      will-change: width;
+    }
+    html.warm-dim .reading-progress-bar {
+      background: linear-gradient(90deg, #B4485E 0%, #E8B874 100%);
+    }
+
     /* iOS Switch */
     .ios-switch {
       position: relative;
       width: 50px;
+      min-width: 50px;
       height: 30px;
+      flex: 0 0 50px;
+      flex-shrink: 0;
       border-radius: 9999px;
       background-color: #D1D1D6;
       transition: background-color 0.22s ease;
@@ -130,6 +160,12 @@
     }
     html.dark .ios-switch {
       background-color: #39393D;
+    }
+    html.warm-dim .ios-switch {
+      background-color: #3D2B22;
+    }
+    html.warm-dim .ios-switch.active {
+      background-color: #B4485E;
     }
     .ios-switch.active {
       background-color: #A63A4E;
@@ -249,6 +285,39 @@
     html.warm-dim .text-\[\#6E6E73\],
     html.warm-dim .text-\[\#8E8E93\] {
       color: #BFA895 !important;
+    }
+    html.warm-dim #sheet-panel,
+    html.warm-dim #pos-sheet-panel,
+    html.warm-dim .dark\:bg-\[\#1C1C1F\] {
+      background-color: #211712 !important;
+    }
+    html.warm-dim .dark\:bg-\[\#222226\],
+    html.warm-dim .dark\:bg-\[\#242428\],
+    html.warm-dim .dark\:bg-\[\#2C2C30\] {
+      background-color: #2B1F19 !important;
+    }
+    html.warm-dim .dark\:bg-\[\#2F1F29\],
+    html.warm-dim .dark\:bg-\[\#2F212B\],
+    html.warm-dim .dark\:bg-\[\#251A22\]\/90,
+    html.warm-dim .dark\:bg-\[\#1E171C\] {
+      background-color: #35241D !important;
+    }
+    html.warm-dim .dark\:bg-\[\#39393D\] {
+      background-color: #3D2B22 !important;
+    }
+    html.warm-dim .dark\:border-white\/\[0\.06\],
+    html.warm-dim .dark\:border-white\/\[0\.07\],
+    html.warm-dim .dark\:border-white\/\[0\.08\] {
+      border-color: rgba(235, 195, 160, 0.14) !important;
+    }
+    html.warm-dim .dark\:bg-white\/\[0\.07\],
+    html.warm-dim .dark\:bg-white\/\[0\.08\] {
+      background-color: rgba(235, 195, 160, 0.09) !important;
+    }
+    html.warm-dim .theme-opt-btn[aria-checked="true"],
+    html.warm-dim .font-size-btn.is-active {
+      background-color: #3F2A22 !important;
+      color: #F2B594 !important;
     }
   
     body.hide-explicit-18 .explicit18-block,
@@ -485,6 +554,7 @@
         <button type="button" data-jump-target="sec-ts-cases" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-semibold bg-[#A63A4E] text-white">9 Tình huống</button>
         <button type="button" data-jump-target="sec-ts-lube" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Chất bôi trơn</button>
         <button type="button" data-jump-target="sec-ts-meds" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Thuốc &amp; Tránh thai</button>
+        <button type="button" data-jump-target="sec-ts-midlife" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Tuổi 40–55+</button>
         <button type="button" data-jump-target="sec-ts-selfcheck" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Sàng lọc nhanh</button>
         <button type="button" data-jump-target="sec-ts-glossary" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Từ điển A–Z</button>
       </nav>
@@ -668,17 +738,31 @@
         <p class="text-sm text-[#6E6E73] dark:text-[#B8A6AF] mt-0.5">Khám phá giải phẫu, điểm chạm và luyện tập dẫn nhịp.</p>
       </div>
 
-      <!-- Compact Sub-Tab Switcher for Kỹ năng -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Mục Kỹ năng">
-        <button type="button" data-subtab="skills:positions" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-semibold bg-[#A63A4E] text-white shadow-sm transition-all">Tư thế &amp; Giải phẫu</button>
-        <button type="button" data-subtab="skills:bodymap" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Vùng nhạy cảm</button>
-        <button type="button" data-subtab="skills:trainer" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Kegel &amp; Thở</button>
-        <button type="button" data-subtab="skills:foreplay_cycle" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Dạo đầu &amp; Chu kỳ</button>
-        <button type="button" data-subtab="skills:oral" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Miệng &amp; Lưỡi</button>
-        <button type="button" data-subtab="skills:manual" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Tay &amp; Ngón</button>
-        <button type="button" data-subtab="skills:rhythm" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Nhịp &amp; Lên đỉnh</button>
-        <button type="button" data-subtab="skills:finish" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Kết thúc &amp; Sau cuộc</button>
-        <button type="button" data-subtab="skills:dirtytalk" class="subtab-btn shrink-0 px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Lời nói 18+</button>
+      <!-- V6.1.0: 2-Tier Grouped Sub-Tab Switcher for Kỹ năng (zero hidden tabs) -->
+      <div class="space-y-2.5" id="skills-nav-wrap">
+        <div class="p-1 rounded-full bg-black/[0.045] dark:bg-white/[0.07] grid grid-cols-2 gap-1" id="skills-group-switch" role="tablist" aria-label="Nhóm Kỹ năng">
+          <button type="button" data-skill-group="base" class="skill-group-btn h-9 rounded-full text-xs font-semibold bg-white dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm transition-all">
+            Cơ thể &amp; Tư thế (4)
+          </button>
+          <button type="button" data-skill-group="deep18" id="skills-group-deep18-btn" class="skill-group-btn h-9 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#B8A6AF] transition-all">
+            Kỹ năng 18+ (5)
+          </button>
+        </div>
+
+        <div id="skills-subrow-base" class="grid grid-cols-2 gap-1.5" role="tablist" aria-label="Cơ thể và Tư thế">
+          <button type="button" data-subtab="skills:positions" data-skill-parent="base" class="subtab-btn px-3 h-9 rounded-full text-xs font-semibold bg-[#A63A4E] text-white shadow-sm transition-all">Tư thế &amp; Giải phẫu</button>
+          <button type="button" data-subtab="skills:bodymap" data-skill-parent="base" class="subtab-btn px-3 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Vùng nhạy cảm</button>
+          <button type="button" data-subtab="skills:trainer" data-skill-parent="base" class="subtab-btn px-3 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Kegel &amp; Thở</button>
+          <button type="button" data-subtab="skills:foreplay_cycle" data-skill-parent="base" class="subtab-btn px-3 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Dạo đầu &amp; Chu kỳ</button>
+        </div>
+
+        <div id="skills-subrow-deep18" class="hidden flex flex-wrap gap-1.5" role="tablist" aria-label="Kỹ năng 18+">
+          <button type="button" data-subtab="skills:oral" data-skill-parent="deep18" class="subtab-btn px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Miệng &amp; Lưỡi</button>
+          <button type="button" data-subtab="skills:manual" data-skill-parent="deep18" class="subtab-btn px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Tay &amp; Ngón</button>
+          <button type="button" data-subtab="skills:rhythm" data-skill-parent="deep18" class="subtab-btn px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Nhịp &amp; Lên đỉnh</button>
+          <button type="button" data-subtab="skills:finish" data-skill-parent="deep18" class="subtab-btn px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Kết thúc &amp; Sau cuộc</button>
+          <button type="button" data-subtab="skills:dirtytalk" data-skill-parent="deep18" class="subtab-btn px-3.5 h-9 rounded-full text-xs font-medium bg-white dark:bg-[#231820] text-[#6E6E73] dark:text-[#B8A6AF] border border-black/[0.06] dark:border-white/[0.08] transition-all">Lời nói 18+</button>
+        </div>
       </div>
 
       <!-- Interactive Guided Trainer Card (Kegel + Reverse Kegel + 4-6 Breathing) -->
@@ -908,13 +992,13 @@
         </div>
       </div>
 
-        <div class="mt-4 rounded-[18px] p-4 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/40 space-y-3">
+        <div class="mt-4 rounded-[18px] p-4 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/40 space-y-3">
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F] flex items-center gap-1.5">
             <i data-lucide="target" class="w-3.5 h-3.5"></i> 18+ · 6 điểm nóng dưới lớp vải
           </p>
           <p class="text-[12.5px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">Sáu điểm dưới đây quyết định phần lớn cơn cực khoái của cả hai giới. Bấm từng điểm để xem cách chạm, lực và dấu hiệu nhận biết.</p>
           <div id="hotspot18-pills" class="flex flex-wrap gap-1.5"></div>
-          <div id="hotspot18-detail" class="rounded-[14px] p-3 bg-white/[0.06] border border-white/10 space-y-2 text-[#4A252E] dark:text-[#F6DDE3]"></div>
+          <div id="hotspot18-detail" class="rounded-[14px] p-3 bg-white/85 dark:bg-white/[0.06] border border-[#A63A4E]/15 dark:border-white/10 space-y-2 text-[#4A252E] dark:text-[#F6DDE3]"></div>
         </div>
 
       </div><!-- end skills:bodymap -->
@@ -939,7 +1023,7 @@
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F]">Chuẩn bị trước khi bắt đầu</p>
             <p class="text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">Rửa tay, cắt móng, súc miệng. Đặt một chiếc khăn mỏng dưới hông nàng. Nói trước một câu: "Nếu em muốn dừng thì kéo tóc anh" — câu này khiến nàng buông lỏng hơn bất kỳ kỹ thuật nào.</p>
           </div>
-        </div>
+
           <div class="rounded-[15px] p-3.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-xs text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed flex items-start gap-2.5">
             <i data-lucide="shield-alert" class="w-4 h-4 text-[#B87D32] dark:text-[#E8B874] shrink-0 mt-0.5"></i>
             <div>
@@ -947,6 +1031,7 @@
               Vệ sinh răng miệng và vùng kín dịu nhẹ bằng nước ấm trước khi bắt đầu; dùng gel bôi trơn gốc nước an toàn vị nếu cần; tránh thực hiện khi có vết loét miệng (nhiệt miệng, mụn rộp) để phòng lây nhiễm chéo.
             </div>
           </div>
+        </div>
 
         <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <h3 class="text-[16px] font-semibold">Cho nữ — 6 kỹ thuật lưỡi</h3>
@@ -986,27 +1071,27 @@
           <h3 class="text-[16px] font-semibold">Cho nam — 6 kỹ thuật</h3>
 
           <div class="grid grid-cols-1 gap-2.5">
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 space-y-1.5">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 space-y-1.5">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">1. Khởi động bằng hơi thở, không bằng miệng</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">Cởi quần chàng, nhưng 30 giây đầu chỉ hôn quanh háng và thổi hơi nóng lên dương vật. Chờ dương vật giật lên trước khi chạm — sự chờ đợi làm mọi thứ phía sau mạnh hơn.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 space-y-1.5">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 space-y-1.5">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">2. Liếm dọc thân — chậm, đủ ướt</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">Dùng cả mặt lưỡi liếm một đường dài từ bìu lên tới đỉnh, lặp lại 5–6 lần. Đủ nước bọt trước khi ngậm là yếu tố quyết định cảm giác — khô sẽ chỉ gây rát.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 space-y-1.5">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 space-y-1.5">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">3. Xoay quanh vành quy đầu</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">Đầu lưỡi đi đúng vào rãnh dưới vành — nơi tập trung dây thần kinh dày nhất. Xoay tròn 3 vòng theo một chiều, đổi chiều, rồi mới ngậm vào. Không dùng răng, kể cả răng nhẹ.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 space-y-1.5">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 space-y-1.5">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">4. Tay + miệng cùng nhịp</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">Miệng ngậm phần đầu, tay vuốt phần thân theo cùng một nhịp. Hai lực cùng tần số tạo cảm giác liền mạch; lệch nhịp sẽ thành rối. Nhịp chuẩn: 1 lần/giây, tăng dần mỗi 20 giây.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 space-y-1.5">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 space-y-1.5">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">5. Dây hãm — điểm kết thúc</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">Ấn đầu lưỡi đúng vào dây hãm dưới quy đầu và giữ yên trong lúc tăng tốc độ tay. Đây là điểm khiến phần lớn nam không thể giữ được quá 30 giây. Dùng khi bạn muốn kết thúc.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 space-y-1.5">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 space-y-1.5">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">6. Kiểm soát lúc gần ra</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">Khi chàng siết cơ mông và đẩy hông, chậm lại 5 giây rồi tiếp tục. Làm 2–3 lần như vậy sẽ kéo dài được 5–10 phút và làm cơn xuất tinh mạnh hơn rõ rệt so với việc đi thẳng một mạch.</p>
             </div>
@@ -1035,15 +1120,16 @@
               </span>
               <h2 class="text-lg font-semibold mt-0.5">Kỹ thuật tay trực diện</h2>
               <p class="text-xs text-[#6E6E73] dark:text-[#98989F] mt-1">Ngón tay cho nữ, tay cho nam — kèm góc, lực và nhịp cụ thể.</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#A63A4E] text-white shrink-0">10 kỹ thuật</span>
+          </div>
+
           <div class="rounded-[15px] p-3.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-xs text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed flex items-start gap-2.5">
             <i data-lucide="shield-alert" class="w-4 h-4 text-[#B87D32] dark:text-[#E8B874] shrink-0 mt-0.5"></i>
             <div>
               <strong class="block text-[11px] uppercase tracking-wider mb-0.5">An toàn Y khoa &amp; Vệ sinh Tay</strong>
               Cắt giũa móng tay nhẵn, rửa tay sạch bằng xà phòng dịu nhẹ và luôn dùng đủ gel bôi trơn gốc nước chuẩn pH (3,8–4,5). <strong>Quy tắc bắt buộc:</strong> tuyệt đối không chuyển ngón tay trực tiếp từ vùng hậu môn sang âm đạo để tránh nhiễm khuẩn tiết niệu (UTI) và viêm âm đạo.
             </div>
-          </div>
-            </div>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#A63A4E] text-white shrink-0">10 kỹ thuật</span>
           </div>
 
           <div class="rounded-[16px] p-3.5 bg-[#FFF4EC] dark:bg-[#2C1D14] border border-[#C88D55]/30 text-[13px] leading-relaxed text-[#7A4A1E] dark:text-[#F0C9A5]">
@@ -1081,23 +1167,23 @@
         <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
           <h3 class="text-[16px] font-semibold">Cho nam — 5 kỹ thuật tay</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">1. Lực nắm vừa</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] mt-1">Nắm đủ chặt để da trượt theo tay, không đau. Nếu chàng phải gồng bụng để giữ — quá mạnh. Lực đúng là lực khiến chàng thở ra thành tiếng ở nhịp thứ ba.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">2. Xoắn cổ tay</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] mt-1">Vừa vuốt vừa xoay cổ tay 30° mỗi lần lên. Cảm giác khác hoàn toàn với vuốt thẳng và thường khiến chàng lên nhanh hơn 30–40%.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">3. Ngón cái lên đỉnh</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] mt-1">Mỗi lần tay lên tới đỉnh, ngón cái miết một vòng tròn lên quy đầu. Kết hợp hai chuyển động này tạo nhịp kép rất khó cưỡng.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">4. Tay ướt đúng cách</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] mt-1">Dùng gel gốc nước, không dùng dầu ăn hay kem dưỡng (phá bao cao su và gây viêm). Bôi lại khi thấy khô — ma sát khô là lý do phổ biến nhất khiến chàng mất hứng giữa chừng.</p>
             </div>
-            <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/30 sm:col-span-2">
+            <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/30 sm:col-span-2">
               <p class="text-[13px] font-bold text-[#A63A4E] dark:text-[#F08C9F]">5. Edging bằng tay — dừng đúng lúc</p>
               <p class="text-[13px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] mt-1">Khi chàng nói "sắp ra" hoặc bụng dưới co lại, thả tay ra hoàn toàn 15–20 giây, chỉ áp lòng bàn tay lên giữ yên. Lặp lại 3 lần rồi mới cho qua. Cơn xuất tinh cuối cùng sẽ mạnh và dài hơn hẳn.</p>
             </div>
@@ -1118,7 +1204,7 @@
             </div>
           </div>
 
-          <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/40 space-y-3 text-[#F7E9EC]">
+          <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/40 space-y-3 text-[#F7E9EC]">
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F]">Thang nhịp 4 pha — áp dụng cho mọi tư thế</p>
             <div class="space-y-2 text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">
               <p><strong class="text-[#9B2F44] dark:text-[#F5B8C6]">Pha 1 (0–3 phút):</strong> 1 nhịp/2,5 giây, biên độ ngắn. Mục đích: làm nàng quen độ đầy và bắt đầu tiết dịch. Không tăng tốc dù nàng giục.</p>
@@ -1228,7 +1314,7 @@
             </div>
           </div>
 
-          <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/40 text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">
+          <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/40 text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">
             <strong class="text-[#A63A4E] dark:text-[#F08C9F]">Nguyên tắc:</strong> nói câu ngắn (dưới 10 từ), nói sát tai, hạ giọng xuống thấp hơn bình thường. Đừng nói liên tục — im lặng 20–30 giây rồi nói một câu mới mạnh hơn nhiều so với độc thoại.
           </div>
         </div>
@@ -1251,7 +1337,7 @@
             <p class="text-[13px] leading-relaxed text-[#33333A] dark:text-[#D8D8DE]">"Em ướt thế này rồi à." · "Em kẹp chặt quá." · "Cứ nhìn anh." · "Đừng nín thở, thở ra đi." · "Em muốn anh chậm lại hay nhanh hơn?" · "Em run rồi kìa." · "Nói cho anh biết em muốn gì."</p>
           </div>
 
-          <div class="rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/40 space-y-1.5">
+          <div class="rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/40 space-y-1.5">
             <p class="text-[12px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F]">Cấp 4 · Lúc gần đỉnh (chỉ dùng khi cả hai đã thoải mái)</p>
             <p class="text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">"Cứ ra đi, anh đang ở đây." · "Anh muốn thấy em lên đỉnh." · "Đừng giữ, để nó ra." · "Em ra rồi thì đến lượt anh." · "Cứ bám lấy anh." · "Anh sắp không giữ được nữa."</p>
           </div>
@@ -1305,14 +1391,20 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
-              <i data-lucide="trophy" class="w-3.5 h-3.5"></i> 18+ · Đánh giá &amp; Xếp hạng
+              <i data-lucide="trophy" class="w-3.5 h-3.5"></i> 18+ · Xếp hạng Chuẩn hóa
             </span>
             <h2 class="text-lg font-semibold mt-0.5">Bảng xếp hạng tư thế của bạn</h2>
             <p class="text-xs text-[#6E6E73] dark:text-[#98989F] mt-1">
-              Chấm 1–5 sao cho từng tư thế trong bộ 28 tư thế, bảng tự xếp lại theo điểm của bạn.
+              Điểm tổng hợp = 75% sao của bạn + 25% tham khảo công thái học ± thẻ cảm nhận &amp; Muốn thử.
             </p>
           </div>
           <button id="rank-reset-btn" type="button" class="shrink-0 text-[11px] font-medium text-[#A63A4E] dark:text-[#E07A8E] px-2.5 py-1 rounded-full border border-[#A63A4E]/25 hover:bg-[#A63A4E]/10 transition-colors">Xoá điểm</button>
+        </div>
+        <div id="pos-rank-mode-pills" class="p-1 rounded-[12px] bg-black/[0.04] dark:bg-white/[0.07] grid grid-cols-4 gap-1" role="tablist" aria-label="Chế độ xem bảng xếp hạng">
+          <button type="button" data-rank-mode="overall" class="rank-mode-btn h-8 rounded-[9px] text-[10.5px] font-semibold transition-all">Tổng hợp</button>
+          <button type="button" data-rank-mode="expert" class="rank-mode-btn h-8 rounded-[9px] text-[10.5px] font-medium transition-all">Chuyên gia</button>
+          <button type="button" data-rank-mode="mine" class="rank-mode-btn h-8 rounded-[9px] text-[10.5px] font-medium transition-all">Của bạn</button>
+          <button type="button" data-rank-mode="next" class="rank-mode-btn h-8 rounded-[9px] text-[10.5px] font-medium transition-all">Thử tiếp</button>
         </div>
         <div id="pos-rank-list" class="space-y-1.5"></div>
         <p id="pos-rank-summary" class="text-[11.5px] text-[#8E8E93] leading-relaxed pt-1 border-t border-black/[0.05] dark:border-white/[0.06]"></p>
@@ -1542,8 +1634,15 @@
       </div><!-- end quiz top half -->
 
       <div data-subpanel="interact:session_deck" class="space-y-5">
+      <nav aria-label="Điều hướng nhanh Phiên và Thẻ" class="jump-pill-bar rounded-full p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-jump-target="sec-sd-cards" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-semibold bg-[#A63A4E] text-white">Thẻ câu hỏi</button>
+        <button type="button" data-jump-target="sec-sd-foreplay" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Dạo đầu 15p</button>
+        <button type="button" data-jump-target="sec-sd-scripts" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">10 Kịch bản</button>
+        <button type="button" data-jump-target="sec-sd-myths" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Lầm tưởng</button>
+        <button type="button" data-jump-target="sec-date-deck" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Hẹn hò (12)</button>
+      </nav>
       <!-- Conversation Deck -->
-      <div class="ios-card rounded-[24px] overflow-hidden">
+      <div id="sec-sd-cards" class="ios-card rounded-[24px] overflow-hidden scroll-mt-28">
         <div class="relative h-36 sm:h-40 w-full overflow-hidden">
           <img src="./assets/img/communication.webp" alt="Cặp đôi trò chuyện cởi mở và mỉm cười" class="w-full h-full object-cover object-center" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"></div>
@@ -1609,7 +1708,7 @@
       </div>
 
       <!-- Bước 4/5: Phiên Dạo đầu & Massage dẫn nhịp trực tiếp (Guided Session) -->
-      <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
+      <div id="sec-sd-foreplay" class="ios-card rounded-[24px] scroll-mt-28 p-5 sm:p-6 space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
             <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
@@ -1701,6 +1800,7 @@
         </div>
       </div>
 
+      <div id="sec-sd-scripts" class="scroll-mt-28"></div>
       <!-- Giai đoạn 4: Bộ 10 Kịch bản Giao tiếp Khó (I-Statement) -->
       <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
         <div class="flex items-start justify-between gap-2">
@@ -1722,6 +1822,7 @@
       </div>
 
 
+      <div id="sec-sd-myths" class="scroll-mt-28"></div>
       <!-- Đợt 5 (Phương án E): 24 Thẻ Lật Lầm tưởng vs. Sự thật Khoa học -->
       <div id="myth-busting-card" class="ios-card rounded-[24px] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -1814,8 +1915,12 @@
       </div><!-- end interact:session_deck -->
 
       <div data-subpanel="interact:ymn" class="hidden space-y-5">
+      <nav aria-label="Điều hướng nhanh Đồng điệu" class="jump-pill-bar rounded-full p-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-jump-target="sec-ymn-board" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-semibold bg-[#A63A4E] text-white">Bảng Đồng điệu</button>
+        <button type="button" data-jump-target="sec-intimacy-menu" class="jump-pill-btn px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#EFE8EC] hover:bg-[#A63A4E]/15">Thực đơn 3 mức</button>
+      </nav>
       <!-- Phase 1: Bảng Đồng điệu Yes / Maybe / No cho cặp đôi -->
-      <div class="ios-card rounded-[24px] p-5 sm:p-6">
+      <div id="sec-ymn-board" class="ios-card rounded-[24px] p-5 sm:p-6 scroll-mt-28">
         <div class="flex items-start justify-between gap-3 mb-4">
           <div>
             <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">
@@ -1996,17 +2101,23 @@
       <div data-subpanel="saved:library" class="space-y-4">
       <!-- Personal Profile Snapshot Card (Chặng 4) -->
       <div id="personal-snapshot-card" class="ios-card rounded-[24px] p-5 space-y-4 border border-[#A63A4E]/15">
-        <div class="flex items-start justify-between gap-3">
-          <div>
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div class="min-w-0">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">Hồ sơ Cá nhân</span>
-            <h3 class="editorial-serif text-[20px] font-bold text-[#1D1D1F] dark:text-white mt-0.5">Bức tranh Gắn kết của bạn</h3>
+            <h3 class="editorial-serif text-[20px] font-bold text-[#1D1D1F] dark:text-white mt-0.5 leading-tight">Bức tranh Gắn kết của bạn</h3>
             <p class="text-xs text-[#6E6E73] dark:text-[#B5A3AE] mt-0.5">Tổng hợp trực tiếp từ trắc nghiệm, nhật ký và tiến độ học tập.</p>
           </div>
-          <button id="privacy-blur-btn" type="button"
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="snapshot-visit-btn" type="button" class="px-3 py-1.5 rounded-full bg-[#FBF2F4] dark:bg-[#331E27] border border-[#A63A4E]/25 text-[11.5px] font-semibold text-[#A63A4E] dark:text-[#E07A8E] flex items-center gap-1 hover:opacity-90 transition-opacity">
+              <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i>
+              Đi khám
+            </button>
+            <button id="privacy-blur-btn" type="button"
             class="shrink-0 h-8 px-3 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[11.5px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center gap-1.5 hover:bg-black/[0.09] dark:hover:bg-white/[0.14] transition-colors">
             <i id="privacy-blur-icon" data-lucide="eye-off" class="w-3.5 h-3.5 text-[#A63A4E] dark:text-[#E07A8E]"></i>
             <span id="privacy-blur-label">Che nhanh</span>
           </button>
+          </div>
         </div>
         <div id="personal-snapshot-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 transition-all duration-200">
           <!-- Rendered by JS -->
@@ -2188,17 +2299,17 @@
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] px-2">Tùy chỉnh hiển thị</h2>
         <div class="ios-card rounded-[22px] divide-y divide-black/[0.06] dark:divide-white/[0.07] overflow-hidden">
           <!-- Dark Mode Row -->
-          <div class="px-5 py-3.5 flex items-center justify-between">
+          <div class="px-5 py-3.5 space-y-3">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-[#1D1D1F] dark:bg-white/10 text-white flex items-center justify-center">
+              <div class="w-8 h-8 rounded-lg bg-[#1D1D1F] dark:bg-white/10 text-white flex items-center justify-center shrink-0">
                 <i data-lucide="moon" class="w-4 h-4"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <p class="text-[15px] font-medium">Giao diện &amp; Ánh sáng đọc</p>
                 <p class="text-xs text-[#8E8E93]">Chọn Lụa sáng, Ánh nến dịu mắt hoặc Nhung tối</p>
               </div>
             </div>
-            <div class="p-1 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-3 gap-1 shrink-0" role="radiogroup" aria-label="Chế độ ánh sáng">
+            <div class="p-1 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-3 gap-1 w-full" role="radiogroup" aria-label="Chế độ ánh sáng">
               <button type="button" data-theme-opt="light" class="theme-opt-btn px-2.5 h-8 rounded-[8px] text-[11.5px] font-semibold transition-all">Sáng</button>
               <button type="button" data-theme-opt="warm" class="theme-opt-btn px-2.5 h-8 rounded-[8px] text-[11.5px] font-medium transition-all">Ánh nến</button>
               <button type="button" data-theme-opt="dark" class="theme-opt-btn px-2.5 h-8 rounded-[8px] text-[11.5px] font-medium transition-all">Tối</button>
@@ -2271,6 +2382,9 @@
               <button id="pin-manage-btn" type="button" class="text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] px-3 py-1.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/20 hover:opacity-90 transition-opacity">
                 Thiết lập
               </button>
+              <button id="pin-show-recovery-btn" type="button" class="hidden text-xs font-medium text-[#6B8273] dark:text-[#9FC2AC] px-2.5 py-1.5 rounded-full bg-[#6B8273]/12 hover:opacity-90 transition-opacity">
+                Mã khôi phục
+              </button>
               <button id="pin-disable-btn" type="button" class="hidden text-xs font-medium text-[#8E8E93] px-2.5 py-1.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08]">
                 Tắt
               </button>
@@ -2307,7 +2421,7 @@
               </div>
               <div>
                 <p class="text-[15px] font-medium">Phiên bản &amp; Làm mới bộ nhớ đệm</p>
-                <p id="pwa-version-label" class="text-xs text-[#8E8E93]">Chạm v6.0.5 · 28 tư thế</p>
+                <p id="pwa-version-label" class="text-xs text-[#8E8E93]">Chạm v6.1.0 · 28 tư thế</p>
               </div>
             </div>
             <button id="force-refresh-pwa-btn" type="button" class="shrink-0 text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] px-3 py-1.5 rounded-full bg-[#A63A4E]/10 hover:bg-[#A63A4E]/15 transition-colors">
@@ -2518,6 +2632,7 @@
           </div>
         </div>
 
+        <div class="reading-progress-track" aria-hidden="true"><div id="article-progress-bar" class="reading-progress-bar"></div></div>
         <!-- Scrollable Article Body -->
         <div id="sheet-body" class="overflow-y-auto px-5 sm:px-7 py-5 space-y-5 article-prose">
           <div class="rounded-[18px] overflow-hidden h-44 sm:h-52 w-full bg-black/5">
@@ -2626,8 +2741,76 @@
       </div>
 
       <button id="pin-forgot-btn" type="button" class="hidden mt-6 text-xs text-[#8E8E93] hover:text-[#A63A4E] transition-colors">
-        Quên mã PIN? Xóa khóa để vào lại
+        Quên mã PIN? Khôi phục an toàn
       </button>
+    </div>
+  </div>
+
+  <!-- ==================== PIN RECOVERY & SHOW-CODE MODAL (v6.3.0) ==================== -->
+  <div id="pin-recovery-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-5 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pin-rec-title">
+    <div class="w-full max-w-[340px] rounded-[24px] bg-white dark:bg-[#1C1C1F] border border-black/[0.06] dark:border-white/[0.08] p-5 shadow-ios-lg space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E]">Bảo vệ quyền riêng tư</span>
+          <h3 id="pin-rec-title" class="editorial-serif text-[19px] font-bold text-[#1D1D1F] dark:text-white leading-tight mt-0.5">Khôi phục mã PIN</h3>
+        </div>
+        <button id="pin-rec-close-btn" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- View A: Show newly generated / existing recovery code -->
+      <div id="pin-rec-view-show" class="hidden space-y-3">
+        <p class="text-xs text-[#6E6E73] dark:text-[#B5A3AE] leading-relaxed">
+          Hãy chụp màn hình hoặc chép lại <strong>Mã khôi phục 8 ký tự</strong> này. Nếu quên PIN, bạn cần mã này để mở khóa mà không mất nhật ký.
+        </p>
+        <div class="rounded-[16px] p-4 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-center space-y-2">
+          <p id="pin-rec-display-code" class="font-mono text-[22px] font-bold tracking-[0.14em] text-[#6B4A1E] dark:text-[#F0CFA0] select-all">----</p>
+          <button id="pin-rec-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 dark:bg-white/10 text-[11.5px] font-semibold text-[#6B4A1E] dark:text-[#F0CFA0]">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép mã
+          </button>
+        </div>
+        <button id="pin-rec-saved-btn" type="button" class="w-full h-10 rounded-full bg-[#A63A4E] text-white text-sm font-semibold shadow-sm">
+          Tôi đã lưu mã khôi phục
+        </button>
+      </div>
+
+      <!-- View B: Forgot PIN — 2-option secure flow -->
+      <div id="pin-rec-view-forgot" class="hidden space-y-3">
+        <div class="p-1 rounded-[11px] bg-black/[0.05] dark:bg-white/[0.08] grid grid-cols-2 gap-1">
+          <button type="button" data-rec-tab="code" class="pin-rec-tab h-8 rounded-[8px] text-[11.5px] font-semibold transition-all">Dùng mã khôi phục</button>
+          <button type="button" data-rec-tab="wipe" class="pin-rec-tab h-8 rounded-[8px] text-[11.5px] font-medium transition-all">Mất cả mã?</button>
+        </div>
+
+        <div id="pin-rec-pane-code" class="space-y-3">
+          <p class="text-xs text-[#6E6E73] dark:text-[#B5A3AE] leading-relaxed">
+            Nhập mã khôi phục dạng <strong>XXXX-XXXX</strong> đã lưu khi bật PIN để gỡ khóa và <strong>giữ nguyên 100% nhật ký</strong>.
+          </p>
+          <input id="pin-rec-input" type="text" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false"
+            placeholder="VD: K7M4-P9Q2"
+            class="w-full h-11 px-3.5 rounded-[12px] bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.1] dark:border-white/[0.12] font-mono text-center text-[16px] tracking-[0.12em] uppercase text-[#1D1D1F] dark:text-white focus:outline-none focus:border-[#A63A4E]" />
+          <p id="pin-rec-error" class="hidden text-[11.5px] font-medium text-[#A63A4E] dark:text-[#F08C9F] text-center"></p>
+          <button id="pin-rec-verify-btn" type="button" class="w-full h-10 rounded-full bg-[#A63A4E] text-white text-sm font-semibold shadow-sm">
+            Xác minh &amp; Gỡ khóa PIN
+          </button>
+        </div>
+
+        <div id="pin-rec-pane-wipe" class="hidden space-y-3">
+          <div class="rounded-[14px] p-3.5 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-[12px] text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed space-y-2">
+            <div class="flex items-center gap-2 font-bold">
+              <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 text-[#B87D32] dark:text-[#E8B874]"></i>
+              <span>Ứng dụng được khóa nghiêm ngặt</span>
+            </div>
+            <p>Vì lý do bảo mật tuyệt đối, nếu quên <strong>cả mã PIN 4 số lẫn Mã khôi phục 8 ký tự</strong>, bạn sẽ <strong>không thể mở hoặc vào ứng dụng</strong>.</p>
+          </div>
+          <p class="text-[11.5px] text-[#6E6E73] dark:text-[#B5A3AE] leading-relaxed">
+            Không có nút bỏ qua khóa bên trong ứng dụng để tránh người khác truy cập trái phép. Vui lòng tìm lại mã khôi phục đã chụp/chép khi bật PIN.
+          </p>
+          <button id="pin-rec-back-code-btn" type="button" class="w-full h-10 rounded-full bg-black/[0.06] dark:bg-white/[0.1] text-[#1D1D1F] dark:text-white text-xs font-semibold">
+            Quay lại nhập Mã khôi phục
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2651,8 +2834,36 @@
     </div>
   </div>
 
+  <!-- ==================== POSITION DETAIL BOTTOM SHEET (v6.2.0) ==================== -->
+  <div id="pos-sheet" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="pos-sheet-title">
+    <div id="pos-sheet-backdrop" class="sheet-backdrop absolute inset-0 bg-black/45 backdrop-blur-[2px] opacity-0"></div>
+    <div class="absolute inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center sm:p-4 pointer-events-none">
+      <div id="pos-sheet-panel"
+        class="sheet-panel pointer-events-auto w-full sm:max-w-2xl max-h-[90vh] bg-[#FFFFFF] dark:bg-[#1C1C1F] rounded-t-[28px] sm:rounded-[28px] shadow-ios-lg flex flex-col overflow-hidden translate-y-full sm:translate-y-8">
+        <!-- iOS Grabber & Header -->
+        <div id="pos-sheet-header" class="pt-2.5 pb-3 px-5 border-b border-black/[0.06] dark:border-white/[0.07] shrink-0 cursor-grab active:cursor-grabbing select-none" style="touch-action: none;">
+          <div class="w-10 h-1.5 rounded-full bg-black/15 dark:bg-white/20 mx-auto mb-2.5"></div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div id="pos-sheet-badges" class="flex flex-wrap items-center gap-1.5 mb-0.5"></div>
+              <h3 id="pos-sheet-title" class="editorial-serif text-[19px] font-bold text-[#1D1D1F] dark:text-white leading-tight truncate"></h3>
+              <p id="pos-sheet-subtitle" class="text-[11.5px] text-[#6E6E73] dark:text-[#A1A1A6] truncate"></p>
+            </div>
+            <button id="pos-sheet-close" type="button" aria-label="Đóng"
+              class="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] flex items-center justify-center shrink-0 hover:opacity-80 transition-opacity">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div class="reading-progress-track" aria-hidden="true"><div id="pos-progress-bar" class="reading-progress-bar"></div></div>
+        <!-- Scrollable Position Detail -->
+        <div id="pos-sheet-body" class="overflow-y-auto px-5 py-4 space-y-3.5 overscroll-contain flex-1"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== iOS TOAST NOTIFICATION ==================== -->
-  <div id="ios-toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-250">
+  <div id="ios-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-250 max-w-[92vw]">
     <div class="px-4 py-2.5 rounded-full bg-[#1D1D1F]/90 dark:bg-white/95 text-white dark:text-[#1D1D1F] text-xs font-medium shadow-lg flex items-center gap-2">
       <i data-lucide="check-circle" class="w-3.5 h-3.5 text-[#E07A8E] dark:text-[#A63A4E]"></i>
       <span id="toast-message">Đã lưu</span>
@@ -3890,35 +4101,38 @@
       }
     };
 
+    // Đánh giá tham khảo từ góc nhìn Tình dục học Lâm sàng (Masters & Johnson, Kaplan, Brotto, Nagoski & công thái học sàn chậu)
+    // 4 tiêu chí (1.0–5.0): stim = kích thích điểm nhạy cảm (30%), comfort = êm dịu & an toàn sàn chậu (25%),
+    // connect = kết nối mắt & cảm xúc (25%), control = kiểm soát nhịp & độ bền (20%).
     const POSITION_BASELINE = {
-      pos1: { score: 4.8, label: 'Dễ lên đỉnh nhất cho nữ' },
-      pos2: { score: 4.6, label: 'Nữ kiểm soát hoàn toàn' },
-      pos3: { score: 4.1, label: 'Êm nhất cho lưng' },
-      pos4: { score: 4.7, label: 'Sâu nhất, kết nối mắt' },
-      pos5: { score: 4.9, label: 'Nhanh lên đỉnh nhất' },
-      pos6: { score: 3.9, label: 'Nhẹ nhàng, kéo dài' },
-      pos7: { score: 4.5, label: 'Áp lực mạnh nhất' },
-      pos8: { score: 4.3, label: 'Ít mỏi, dễ duy trì' },
-      pos9: { score: 3.6, label: 'An toàn sau sinh' },
-      pos10: { score: 4.4, label: 'Góc sâu, thành trước' },
-      pos11: { score: 4.5, label: 'Lực dồn thẳng, dễ tăng nhịp' },
-      pos12: { score: 4.4, label: 'Sâu tối đa cho nữ' },
-      pos13: { score: 4.3, label: 'Nữ tự quyết độ sâu' },
-      pos14: { score: 3.8, label: 'Ít đệm, cần tường chắc' },
-      pos15: { score: 4.2, label: 'Biên độ lớn nhất' },
-      pos16: { score: 4.1, label: 'Ép mở, áp lực dàn rộng' },
-      pos17: { score: 3.7, label: 'Oral song song, không xâm nhập' },
-      pos18: { score: 4.0, label: 'Khóa góc, xoay chậu' },
-      pos19: { score: 3.9, label: 'Chậm và áp sát toàn thân' },
-      pos20: { score: 3.5, label: 'Kéo chéo, êm xương mu' },
-      pos21: { score: 4.6, label: 'Tựa đầu giường, giữ rất lâu' },
-      pos22: { score: 4.7, label: 'Gập háng sâu, chạm vòm sau' },
-      pos23: { score: 3.4, label: 'Nữ kiểm soát áp lực miệng' },
-      pos24: { score: 4.8, label: 'Ma sát ngoài mạnh nhất' },
-      pos25: { score: 3.8, label: 'Từ phía sau, tay chống bàn' },
-      pos26: { score: 4.9, label: 'Êm lưng, áp lực toàn thân' },
-      pos27: { score: 3.6, label: 'Nhẹ nhõm trên ghế chắc' },
-      pos28: { score: 4.0, label: 'Mở chân kiểu bướm, tay tự do' }
+      pos1:  { stim: 4.9, comfort: 4.5, connect: 4.6, control: 4.2, score: 4.58, label: 'Kích thích âm vật trực diện (CAT)' },
+      pos2:  { stim: 4.7, comfort: 4.4, connect: 4.5, control: 4.8, score: 4.60, label: 'Nữ chủ động góc & độ sâu' },
+      pos3:  { stim: 3.9, comfort: 4.9, connect: 4.2, control: 4.5, score: 4.35, label: 'Giảm tải cột sống thắt lưng' },
+      pos4:  { stim: 4.5, comfort: 4.4, connect: 5.0, control: 4.1, score: 4.52, label: 'Kết nối ánh mắt & hơi thở sâu' },
+      pos5:  { stim: 4.9, comfort: 3.9, connect: 3.8, control: 3.9, score: 4.18, label: 'Kích thích mạnh, cường độ cao' },
+      pos6:  { stim: 3.7, comfort: 4.8, connect: 4.6, control: 4.7, score: 4.40, label: 'Êm dịu, lý tưởng để kéo dài' },
+      pos7:  { stim: 4.8, comfort: 3.8, connect: 3.7, control: 4.0, score: 4.12, label: 'Áp lực cao lên thành âm đạo' },
+      pos8:  { stim: 4.2, comfort: 4.8, connect: 4.3, control: 4.6, score: 4.46, label: 'Ít tốn thể lực, duy trì bền' },
+      pos9:  { stim: 3.8, comfort: 5.0, connect: 4.6, control: 4.6, score: 4.46, label: 'Ưu tiên phục hồi sau sinh' },
+      pos10: { stim: 4.7, comfort: 4.1, connect: 3.9, control: 4.1, score: 4.23, label: 'Hướng góc chạm thành trước' },
+      pos11: { stim: 4.6, comfort: 3.9, connect: 3.8, control: 3.9, score: 4.09, label: 'Lực thẳng, dễ tăng tốc độ' },
+      pos12: { stim: 4.6, comfort: 3.4, connect: 3.7, control: 3.6, score: 3.88, label: 'Góc sâu, cần lưu ý cổ tử cung' },
+      pos13: { stim: 4.4, comfort: 4.2, connect: 4.4, control: 4.7, score: 4.41, label: 'Nữ tự điều tiết biên độ & nhịp' },
+      pos14: { stim: 4.0, comfort: 3.2, connect: 3.8, control: 3.4, score: 3.63, label: 'Đòi hỏi thăng bằng & điểm tựa' },
+      pos15: { stim: 4.4, comfort: 3.6, connect: 3.7, control: 3.8, score: 3.91, label: 'Biên độ chuyển động lớn' },
+      pos16: { stim: 4.3, comfort: 4.0, connect: 4.2, control: 4.0, score: 4.14, label: 'Phân tán áp lực đều hai bên' },
+      pos17: { stim: 4.8, comfort: 4.3, connect: 4.4, control: 4.5, score: 4.52, label: 'Tập trung khoái cảm ngoài, không xâm nhập' },
+      pos18: { stim: 4.3, comfort: 4.0, connect: 4.1, control: 4.2, score: 4.16, label: 'Xoay chậu ổn định, giữ nhịp đều' },
+      pos19: { stim: 4.0, comfort: 4.5, connect: 4.9, control: 4.4, score: 4.43, label: 'Áp sát da thịt & oxytocin cao' },
+      pos20: { stim: 3.9, comfort: 4.7, connect: 4.3, control: 4.5, score: 4.32, label: 'Êm khớp háng & vùng xương mu' },
+      pos21: { stim: 4.4, comfort: 4.7, connect: 4.8, control: 4.7, score: 4.64, label: 'Tựa vững, tối ưu sự bền bỉ' },
+      pos22: { stim: 4.6, comfort: 3.7, connect: 4.0, control: 3.9, score: 4.09, label: 'Gập háng sâu, cần khởi động kỹ' },
+      pos23: { stim: 4.5, comfort: 3.6, connect: 4.2, control: 4.6, score: 4.22, label: 'Đồng thuận & kiểm soát nhịp rõ' },
+      pos24: { stim: 5.0, comfort: 4.2, connect: 4.2, control: 4.3, score: 4.46, label: 'Ma sát âm vật tối ưu (nghiên cứu)' },
+      pos25: { stim: 4.2, comfort: 3.7, connect: 3.5, control: 3.9, score: 3.84, label: 'Góc sau, cần bàn tựa ngang hông' },
+      pos26: { stim: 4.7, comfort: 4.8, connect: 4.4, control: 4.5, score: 4.61, label: 'Cân bằng êm lưng & áp lực đều' },
+      pos27: { stim: 4.0, comfort: 4.3, connect: 4.6, control: 4.3, score: 4.29, label: 'Tựa ghế chắc, giảm mỏi gối' },
+      pos28: { stim: 4.4, comfort: 4.1, connect: 4.2, control: 4.2, score: 4.24, label: 'Mở hông thoáng, hai tay tự do' }
     };
 
     const RATE_TAGS = ['Lên đỉnh dễ', 'Sâu', 'Êm lưng', 'Mỏi chân', 'Khó giữ nhịp', 'Nóng nhất'];
@@ -6187,6 +6401,8 @@
       quizMode: 'sensory',
       audioCueEnabled: true,
       pinCode: '',
+      pinRecoveryCode: '',
+      rankMode: 'overall',
       journalEntries: [],
       activeChallenge: 'couple7',
       challengeDone: {},
@@ -6260,6 +6476,8 @@
       }
       if (typeof raw.audioCueEnabled === 'boolean') clean.audioCueEnabled = raw.audioCueEnabled;
       if (raw.pinCode === null || (typeof raw.pinCode === 'string' && /^\d{4}$/.test(raw.pinCode))) clean.pinCode = raw.pinCode;
+      if (typeof raw.pinRecoveryCode === 'string' && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(raw.pinRecoveryCode)) clean.pinRecoveryCode = raw.pinRecoveryCode;
+      if (['overall', 'expert', 'mine', 'next'].includes(raw.rankMode)) clean.rankMode = raw.rankMode;
       if (isPlainObj(raw.ratings)) {
         const cleanRatings = {};
         Object.keys(raw.ratings).slice(0, 80).forEach(k => {
@@ -6381,12 +6599,12 @@
       const label = document.getElementById('toast-message');
       if (!toast || !label) return;
       label.textContent = msg;
-      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.remove('opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.add('opacity-0', 'translate-y-2');
       }, 2100);
     }
 
@@ -6411,7 +6629,8 @@
 
       document.querySelectorAll('.theme-opt-btn').forEach(btn => {
         const active = btn.dataset.themeOpt === mode;
-        btn.className = `theme-opt-btn px-2.5 h-8 rounded-[8px] text-[11.5px] transition-all ${
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        btn.className = `theme-opt-btn h-8 rounded-[8px] text-xs transition-all ${
           active
             ? 'font-semibold bg-white dark:bg-[#2F212B] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
             : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
@@ -6434,14 +6653,17 @@
     }
 
     function applyFontSize() {
+      const sz = ['sm', 'md', 'lg'].includes(state.fontSize) ? state.fontSize : 'md';
+      state.fontSize = sz;
       document.body.classList.remove('font-scale-sm', 'font-scale-md', 'font-scale-lg');
-      document.body.classList.add(`font-scale-${state.fontSize}`);
+      document.body.classList.add(`font-scale-${sz}`);
+      document.documentElement.style.fontSize = sz === 'sm' ? '14.5px' : (sz === 'lg' ? '17.5px' : '16px');
       document.querySelectorAll('.font-size-btn').forEach(btn => {
-        const active = btn.dataset.font === state.fontSize;
-        btn.className = `font-size-btn h-8 rounded-[8px] text-xs font-medium transition-all ${
+        const active = btn.dataset.font === sz;
+        btn.className = `font-size-btn h-8 rounded-[8px] text-xs transition-all ${
           active
-            ? 'bg-white dark:bg-[#2C2C30] text-[#1D1D1F] dark:text-white shadow-sm'
-            : 'text-[#6E6E73] dark:text-[#A1A1A6]'
+            ? 'is-active font-semibold bg-white dark:bg-[#2C2C30] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
         }`;
       });
     }
@@ -6455,9 +6677,48 @@
     // ==================== NAVIGATION ====================
     const TAB_ORDER = ['discover', 'skills', 'interact', 'saved'];
 
+    // ==================== V6.1.0: ANTI-SCROLL-JUMP ANCHOR ====================
+    function keepAccordionAnchor(triggerSelector, renderFn) {
+      const el = document.querySelector(triggerSelector);
+      const beforeTop = el ? el.getBoundingClientRect().top : null;
+      renderFn();
+      if (beforeTop !== null) {
+        const afterEl = document.querySelector(triggerSelector);
+        if (afterEl) {
+          const delta = afterEl.getBoundingClientRect().top - beforeTop;
+          if (Math.abs(delta) > 2) {
+            window.scrollBy({ top: delta, behavior: 'auto' });
+          }
+        }
+      }
+    }
+
+    function syncSkillsGroupUI(subId) {
+      const deep18Keys = ['oral', 'manual', 'rhythm', 'finish', 'dirtytalk'];
+      const grp = deep18Keys.includes(subId) ? 'deep18' : 'base';
+      const baseRow = document.getElementById('skills-subrow-base');
+      const deepRow = document.getElementById('skills-subrow-deep18');
+      if (baseRow && deepRow) {
+        baseRow.classList.toggle('hidden', grp !== 'base');
+        deepRow.classList.toggle('hidden', grp !== 'deep18');
+      }
+      document.querySelectorAll('.skill-group-btn').forEach(btn => {
+        const active = btn.dataset.skillGroup === grp;
+        btn.className = `skill-group-btn h-9 rounded-full text-xs transition-all ${
+          active
+            ? 'font-semibold bg-white dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#B8A6AF]'
+        }`;
+      });
+    }
+
     function switchSubTab(tabId, subId) {
       if (!state.subTabs) state.subTabs = {};
       state.subTabs[tabId] = subId;
+      if (tabId === 'skills') syncSkillsGroupUI(subId);
+      if (window.scrollY > 140) {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
 
       document.querySelectorAll(`[data-subpanel^="${tabId}:"]`).forEach(panel => {
         const key = panel.dataset.subpanel.split(':')[1];
@@ -6784,7 +7045,7 @@
 
       const deep18 = GUIDE_DEEP18[guide.id];
       const deep18Html = deep18 ? `
-        <div class="rounded-[16px] p-3.5 mt-2.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/40 space-y-2.5 text-[#F7E9EC]">
+        <div class="rounded-[16px] p-3.5 mt-2.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/40 space-y-2.5 text-[#F7E9EC]">
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F] flex items-center gap-1.5">
             <i data-lucide="flame" class="w-3.5 h-3.5"></i> 18+ · Hướng dẫn trực diện
           </p>
@@ -6820,6 +7081,7 @@
       const backdrop = document.getElementById('sheet-backdrop');
       const panel = document.getElementById('sheet-panel');
       document.getElementById('sheet-body').scrollTop = 0;
+      requestAnimationFrame(() => updateSheetProgress('sheet-body', 'article-progress-bar'));
 
       panel.style.transform = '';
       backdrop.style.opacity = '';
@@ -7650,50 +7912,148 @@
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     }
 
+    const POS_TAG_POS = ['Lên đỉnh dễ', 'Sâu', 'Êm lưng', 'Nóng nhất'];
+    const POS_TAG_NEG = ['Mỏi chân', 'Khó giữ nhịp'];
+
     function getPoseRanking() {
+      const wishMap = (state.wishlistPositions && typeof state.wishlistPositions === 'object') ? state.wishlistPositions : {};
       return POSITIONS_DATA.map(p => {
         const r = state.ratings && state.ratings[p.id];
         const mine = r ? (Number(r.score) || 0) : 0;
-        const base = (POSITION_BASELINE[p.id] && POSITION_BASELINE[p.id].score) || 4;
-        return { p, mine, base, sort: mine || base };
-      }).sort((a, b) => (b.sort - a.sort) || (b.base - a.base));
+        const tags = (r && Array.isArray(r.tags)) ? r.tags : [];
+        const at = (r && Number(r.at)) ? Number(r.at) : 0;
+        const base = (POSITION_BASELINE[p.id] && POSITION_BASELINE[p.id].score) || 4.0;
+        const isWished = Boolean(wishMap[p.id]);
+
+        const posCount = tags.filter(t => POS_TAG_POS.includes(t)).length;
+        const negCount = tags.filter(t => POS_TAG_NEG.includes(t)).length;
+        const posAdj = Math.min(0.25, posCount * 0.10);
+        const negAdj = Math.min(0.24, negCount * 0.12);
+        const wishAdj = isWished ? 0.08 : 0;
+        const tagDelta = Number((posAdj - negAdj + wishAdj).toFixed(2));
+
+        let score = base;
+        if (mine > 0) {
+          score = Math.max(1.0, Math.min(5.0, (mine * 0.75) + (base * 0.25) + tagDelta));
+        } else {
+          score = Math.max(1.0, Math.min(5.0, base + (isWished ? 0.18 : 0)));
+        }
+        return { p, mine, base, score, tagDelta, posCount, negCount, isWished, at, sort: score };
+      });
     }
 
     function renderPoseRanking() {
       const listEl = document.getElementById('pos-rank-list');
       const sumEl = document.getElementById('pos-rank-summary');
       if (!listEl) return;
-      const rows = getPoseRanking();
-      const rated = rows.filter(r => r.mine > 0);
-      const avg = rated.length ? rated.reduce((s, r) => s + r.mine, 0) / rated.length : 0;
-      const topRows = rows.slice(0, 5);
 
-      listEl.innerHTML = topRows.map((r, i) => {
-        const pct = Math.max(4, Math.round((r.sort / 5) * 100));
-        const meta = POSITION_BASELINE[r.p.id] ? POSITION_BASELINE[r.p.id].label : '';
-        return `
-          <button type="button" data-rank-open="${r.p.id}" class="w-full text-left flex items-center gap-2.5 px-2.5 py-2 rounded-[12px] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors">
-            <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
-              i === 0 ? 'bg-[#E0B34C] text-white' : i === 1 ? 'bg-[#B8A6AF] text-white' : i === 2 ? 'bg-[#C88D55] text-white' : 'bg-black/[0.06] dark:bg-white/[0.1] text-[#6E6E73] dark:text-[#C7C7CC]'
-            }">${i + 1}</span>
-            <span class="flex-1 min-w-0">
-              <span class="flex items-center justify-between gap-2">
-                <span class="text-[12.5px] font-semibold text-[#1D1D1F] dark:text-white truncate">${r.p.name}</span>
-                <span class="text-[11.5px] font-bold tabular-nums text-[#A63A4E] dark:text-[#E07A8E] shrink-0">${r.sort.toFixed(1)}</span>
+      const mode = ['overall', 'expert', 'mine', 'next'].includes(state.rankMode) ? state.rankMode : 'overall';
+      state.rankMode = mode;
+
+      const allRows = getPoseRanking();
+      const rated = allRows.filter(r => r.mine > 0);
+      const unrated = allRows.filter(r => r.mine === 0);
+
+      // Update pill labels & active styles
+      document.querySelectorAll('.rank-mode-btn').forEach(btn => {
+        const active = btn.dataset.rankMode === mode;
+        if (btn.dataset.rankMode === 'mine') {
+          btn.textContent = rated.length ? `Của bạn (${rated.length})` : 'Của bạn';
+        } else if (btn.dataset.rankMode === 'next') {
+          btn.textContent = `Thử tiếp (${unrated.length})`;
+        } else if (btn.dataset.rankMode === 'expert') {
+          btn.textContent = 'Chuyên gia';
+        } else {
+          btn.textContent = 'Tổng hợp';
+        }
+        btn.className = `rank-mode-btn h-8 rounded-[9px] text-[10.5px] transition-all ${
+          active
+            ? 'font-semibold bg-white dark:bg-[#2F212B] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
+        }`;
+      });
+
+      const cmpWeighted = (a, b) =>
+        (b.score - a.score) ||
+        (b.mine - a.mine) ||
+        (a.negCount - b.negCount) ||
+        (b.base - a.base) ||
+        (b.at - a.at);
+
+      let displayRows = [];
+      let footerHint = '';
+      if (mode === 'expert') {
+        displayRows = allRows.slice().sort((a, b) => (b.base - a.base) || (b.p.id < a.p.id ? -1 : 1)).slice(0, 8);
+        footerHint = 'Top 8 theo thang Tình dục học Lâm sàng (30% Kích thích · 25% Êm sàn chậu · 25% Kết nối · 20% Kiểm soát nhịp)';
+      } else if (mode === 'mine') {
+        displayRows = rated.slice().sort(cmpWeighted).slice(0, 6);
+        footerHint = displayRows.length
+          ? `Hiển thị ${displayRows.length}/${rated.length} tư thế đã chấm · chạm để xem & điều chỉnh sao`
+          : '';
+      } else if (mode === 'next') {
+        displayRows = unrated.slice().sort((a, b) =>
+          (Number(b.isWished) - Number(a.isWished)) || (b.base - a.base)
+        ).slice(0, 5);
+        footerHint = displayRows.length
+          ? `Top gợi ý chưa thử (ưu tiên ♥ Muốn thử & điểm công thái học) · chạm để mở`
+          : 'Hai bạn đã chấm toàn bộ 28/28 tư thế!';
+      } else {
+        const sortedRated = rated.slice().sort(cmpWeighted);
+        const sortedUnrated = unrated.slice().sort((a, b) =>
+          (Number(b.isWished) - Number(a.isWished)) || (b.base - a.base)
+        );
+        // Always prioritize user-rated items ahead of unrated baselines so a 4★ experience beats an untried guess
+        displayRows = [...sortedRated, ...sortedUnrated].slice(0, 5);
+        footerHint = `Top 5/${POSITIONS_DATA.length} (ưu tiên tư thế hai bạn đã chấm) · chạm để mở chi tiết`;
+      }
+
+      if (mode === 'mine' && displayRows.length === 0) {
+        listEl.innerHTML = `<div class="rounded-[14px] p-4 text-center bg-black/[0.025] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06] space-y-1">
+          <p class="text-[12.5px] font-semibold text-[#1D1D1F] dark:text-white">Chưa có tư thế nào được hai bạn chấm điểm</p>
+          <p class="text-[11px] text-[#8E8E93]">Mở một tư thế bên trên, chạm số sao &amp; thẻ cảm nhận để bảng tự xếp hạng riêng cho hai bạn.</p>
+        </div>`;
+      } else {
+        listEl.innerHTML = displayRows.map((r, i) => {
+          const pct = Math.max(4, Math.round((r.score / 5) * 100));
+          const meta = POSITION_BASELINE[r.p.id] ? POSITION_BASELINE[r.p.id].label : '';
+          const deltaStr = r.mine > 0 && Math.abs(r.tagDelta) >= 0.01
+            ? ` · thẻ ${r.tagDelta > 0 ? '+' : ''}${r.tagDelta.toFixed(2)}`
+            : '';
+          const eb = POSITION_BASELINE[r.p.id];
+          const displayScore = mode === 'expert' ? r.base : r.score;
+          const subLine = mode === 'expert' && eb && eb.stim
+            ? `Kích thích ${eb.stim.toFixed(1)} · Êm ${eb.comfort.toFixed(1)} · Kết nối ${eb.connect.toFixed(1)} · Nhịp ${eb.control.toFixed(1)}`
+            : (r.mine > 0
+                ? `Bạn chấm ${r.mine}/5 · chuyên gia ${r.base.toFixed(2)}${deltaStr}`
+                : `${r.isWished ? '♥ Muốn thử · ' : ''}Chuyên gia ${r.base.toFixed(2)}${meta ? ' · ' + meta : ''}`);
+          return `
+            <button type="button" data-rank-open="${r.p.id}" class="w-full text-left flex items-center gap-2.5 px-2.5 py-2 rounded-[12px] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+                i === 0 ? 'bg-[#E0B34C] text-white' : i === 1 ? 'bg-[#B8A6AF] text-white' : i === 2 ? 'bg-[#C88D55] text-white' : 'bg-black/[0.06] dark:bg-white/[0.1] text-[#6E6E73] dark:text-[#C7C7CC]'
+              }">${i + 1}</span>
+              <span class="flex-1 min-w-0">
+                <span class="flex items-center justify-between gap-2">
+                  <span class="text-[12.5px] font-semibold text-[#1D1D1F] dark:text-white truncate">${r.p.name}</span>
+                  <span class="text-[11.5px] font-bold tabular-nums text-[#A63A4E] dark:text-[#E07A8E] shrink-0">${displayScore.toFixed(2)}</span>
+                </span>
+                <span class="block text-[10px] text-[#8E8E93] truncate">${subLine}</span>
+                <span class="block h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] mt-1 overflow-hidden">
+                  <span class="block h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${r.mine > 0 ? 'linear-gradient(90deg,#A63A4E,#E07A8E)' : 'linear-gradient(90deg,#6B8273,#94B39E)'};"></span>
+                </span>
               </span>
-              <span class="block text-[10px] text-[#8E8E93] truncate">${r.mine ? 'Bạn chấm ' + r.mine + '/5' : 'Điểm tham khảo ' + r.base.toFixed(1)}${meta ? ' · ' + meta : ''}</span>
-              <span class="block h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] mt-1 overflow-hidden">
-                <span class="block h-full rounded-full transition-all duration-300" style="width:${pct}%; background:linear-gradient(90deg,#A63A4E,#E07A8E);"></span>
-              </span>
-            </span>
-          </button>`;
-      }).join('') + `
-          <p class="text-[10.5px] text-[#8E8E93] text-center pt-1">Top 5/${POSITIONS_DATA.length} · chạm một dòng để mở tư thế và chấm điểm</p>`;
+            </button>`;
+        }).join('') + (footerHint ? `<p class="text-[10.5px] text-[#8E8E93] text-center pt-1">${footerHint}</p>` : '');
+      }
 
       if (sumEl) {
-        sumEl.textContent = rated.length
-          ? `Đã chấm ${rated.length}/${POSITIONS_DATA.length} tư thế · trung bình của bạn ${avg.toFixed(1)}/5 · dẫn đầu: ${rows[0].p.name}`
-          : 'Chưa chấm tư thế nào — mở từng tư thế bên dưới và bấm số sao. Bảng tạm xếp theo điểm tham khảo.';
+        if (rated.length) {
+          const avg = rated.reduce((s, r) => s + r.mine, 0) / rated.length;
+          const best = rated.slice().sort(cmpWeighted)[0];
+          const conf = rated.length >= 8 ? 'Độ tin cậy cao' : rated.length >= 4 ? 'Độ tin cậy khá' : 'Nên chấm thêm';
+          sumEl.textContent = `Đã chấm ${rated.length}/${POSITIONS_DATA.length} (${conf}) · TB gốc ${avg.toFixed(1)}/5 · dẫn đầu: ${best.p.name} (${best.score.toFixed(2)}).`;
+        } else {
+          sumEl.textContent = 'Chưa chấm tư thế nào — bảng đang xếp theo điểm tham khảo công thái học. Hãy mở và chấm vài tư thế để cá nhân hóa độ chính xác.';
+        }
       }
       refreshIcons();
     }
@@ -7719,6 +8079,263 @@
           if (typeof switchSubTab === 'function') switchSubTab('skills', 'positions');
         }
       });
+    }
+
+    function updateSheetProgress(bodyId, barId) {
+      const body = document.getElementById(bodyId);
+      const bar = document.getElementById(barId);
+      if (!body || !bar) return;
+      const maxScroll = body.scrollHeight - body.clientHeight;
+      if (maxScroll <= 2) {
+        bar.style.width = '100%';
+        return;
+      }
+      const pct = Math.max(0, Math.min(100, (body.scrollTop / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    let currentPosSheetId = null;
+
+    function buildPositionDetailHtml(p) {
+      const wishMap = (state.wishlistPositions && typeof state.wishlistPositions === 'object') ? state.wishlistPositions : {};
+      const isWished = Boolean(wishMap[p.id]);
+      const safetyNote = POS_SAFETY_NOTES[p.id] || '';
+      const curTab = ['steps', 'tempo', 'mistakes'].includes(state.pos18Tab) ? state.pos18Tab : 'steps';
+      const is18Folded = Boolean(state.pos18Collapsed);
+      const myRating = (state.ratings && state.ratings[p.id]) || null;
+      const myScore = myRating ? (Number(myRating.score) || 0) : 0;
+      const myTags = myRating && Array.isArray(myRating.tags) ? myRating.tags : [];
+      const starsHtml = [1, 2, 3, 4, 5].map(n => `<button type="button" data-rate-star data-rate-pose="${p.id}" data-rate-score="${n}" aria-label="${n} sao" class="text-[26px] leading-none transition-transform active:scale-90 ${n <= myScore ? 'text-[#E0B34C]' : 'text-black/15 dark:text-white/20'}">&#9733;</button>`).join('');
+      const tagsHtml = RATE_TAGS.map(tg => `<button type="button" data-rate-tag data-rate-pose="${p.id}" data-rate-tagval="${tg}" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all ${myTags.includes(tg) ? 'bg-[#A63A4E] text-white border-[#A63A4E]' : 'bg-black/[0.03] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#B5A3AE] border-black/[0.06] dark:border-white/[0.08]'}">${tg}</button>`).join('');
+      const baseScore = (POSITION_BASELINE[p.id] && POSITION_BASELINE[p.id].score) || 4;
+      const dx = POSE_DEEPEN[p.id] || null;
+
+      return `
+        <div class="rounded-[16px] overflow-hidden bg-[#FAF7F2] dark:bg-[#1E171C] border border-black/[0.06] dark:border-white/[0.08] shadow-sm">
+          <div class="flex items-center justify-between px-3.5 py-2.5 bg-white/80 dark:bg-[#251A22]/90 border-b border-black/[0.05] dark:border-white/[0.06]">
+            <span class="text-[10.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E] flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Minh họa Giải phẫu Công thái học
+            </span>
+            <span class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E]">${p.angleLabel}</span>
+          </div>
+          <div class="relative w-full aspect-[16/9] bg-[#F7F3EB] overflow-hidden">
+            <img src="${POSITION_IMAGES[p.id] || POSITION_IMAGES.pos1}" alt="Minh họa giải phẫu công thái học ${p.name}" data-pose-name="${escapeHtml(p.name)}" onerror="poseImageFallback(this)" class="w-full h-full object-cover dark:brightness-[0.88] dark:contrast-[1.04] transition-all" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-white/85 dark:bg-[#251A22]/90 border-t border-black/[0.05] dark:border-white/[0.06] text-[10.5px] text-[#6E6E73] dark:text-[#B5A3AE]">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C87A6D] inline-block"></span> Cơ thể Nữ</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#687E94] inline-block"></span> Cơ thể Nam</span>
+            </div>
+            <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-[#C89B54] inline-block"></span> Trục cột sống &amp; góc chậu</span>
+          </div>
+        </div>
+
+        ${safetyNote ? `
+        <div class="rounded-[14px] p-3 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-xs text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed flex items-start gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-[#B87D32] dark:text-[#E8B874] shrink-0 mt-0.5"></i>
+          <span>${safetyNote}</span>
+        </div>` : ''}
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2 text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06]">Độ êm dịu: <strong class="text-[#1D1D1F] dark:text-white">${p.comfort}</strong></span>
+            <span class="px-2.5 py-1 rounded-full bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06]">Thể lực: <strong class="text-[#1D1D1F] dark:text-white">${p.effort}</strong></span>
+          </div>
+          <button type="button" data-pos-wishlist="${p.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold border transition-all ${
+            isWished
+              ? 'bg-[#A63A4E] text-white border-[#A63A4E] shadow-xs'
+              : 'bg-white dark:bg-[#222226] text-[#A63A4E] dark:text-[#E07A8E] border-[#A63A4E]/30 hover:bg-[#FDF1F3]'
+          }">
+            <i data-lucide="heart" class="w-3.5 h-3.5 ${isWished ? 'fill-current' : ''}"></i>
+            ${isWished ? 'Đã lưu Muốn thử' : 'Muốn thử cùng nhau'}
+          </button>
+        </div>
+
+        <p class="article-prose text-[13.5px] text-[#1D1D1F] dark:text-[#E5E5EA] leading-relaxed">${p.benefit}</p>
+
+        <div class="rounded-[16px] p-3.5 bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Chấm điểm tư thế</p>
+            <span class="text-[11px] font-semibold ${myScore ? 'text-[#A63A4E] dark:text-[#E07A8E]' : 'text-[#8E8E93]'}">${myScore ? myScore + '/5 · ' + (POSITION_BASELINE[p.id] ? POSITION_BASELINE[p.id].label : '') : 'chưa chấm · tham khảo ' + baseScore.toFixed(1)}</span>
+          </div>
+          <div class="flex items-center gap-1.5">${starsHtml}</div>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">${tagsHtml}</div>
+        </div>
+
+        ${p.explicit18 ? `
+        <div class="explicit18-block rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/25 dark:border-[#A63A4E]/40 space-y-2.5 text-[#3A1B22] dark:text-[#F7E9EC]">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F] flex items-center gap-1.5">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i> 18+ · Hướng dẫn trực diện
+            </p>
+            <button type="button" data-pos18-collapse="1" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#A63A4E]/10 dark:bg-white/10 text-[#A63A4E] dark:text-[#F5B8C6] hover:opacity-90 transition-opacity">
+              ${is18Folded ? 'Mở hướng dẫn' : 'Thu gọn'}
+            </button>
+          </div>
+
+          ${!is18Folded ? `
+          <p class="text-[11.5px] text-[#6E454E] dark:text-[#D8B8C0] leading-relaxed">
+            Nguyên tắc hai chiều: cả hai đều có quyền chủ động điều nhịp, đổi góc hoặc ra tín hiệu dừng bất cứ lúc nào.
+          </p>
+          ${dx ? `
+          <div class="p-1 rounded-[11px] bg-[#A63A4E]/[0.08] dark:bg-white/[0.07] grid grid-cols-3 gap-1">
+            <button type="button" data-pos18-tab="steps" class="h-8 rounded-[8px] text-[11.5px] transition-all ${curTab === 'steps' ? 'font-semibold bg-white dark:bg-[#A63A4E] text-[#A63A4E] dark:text-white shadow-xs' : 'font-medium text-[#6E454E] dark:text-[#D8B8C0]'}">Từng bước</button>
+            <button type="button" data-pos18-tab="tempo" class="h-8 rounded-[8px] text-[11.5px] transition-all ${curTab === 'tempo' ? 'font-semibold bg-white dark:bg-[#A63A4E] text-[#A63A4E] dark:text-white shadow-xs' : 'font-medium text-[#6E454E] dark:text-[#D8B8C0]'}">Nhịp &amp; Tín hiệu</button>
+            <button type="button" data-pos18-tab="mistakes" class="h-8 rounded-[8px] text-[11.5px] transition-all ${curTab === 'mistakes' ? 'font-semibold bg-white dark:bg-[#A63A4E] text-[#A63A4E] dark:text-white shadow-xs' : 'font-medium text-[#6E454E] dark:text-[#D8B8C0]'}">Lỗi &amp; Kết thúc</button>
+          </div>` : ''}
+
+          <div class="${curTab === 'steps' || !dx ? 'space-y-2.5' : 'hidden'}">
+            <p class="article-prose text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">${p.explicit18.intro}</p>
+            <ol class="space-y-1.5 text-[12.5px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] list-decimal list-inside">
+              ${p.explicit18.steps.map(st => `<li>${st}</li>`).join('')}
+            </ol>
+            <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.06] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed text-[#4A252E] dark:text-[#FBE3E9]">
+              ${p.explicit18.detail}
+            </div>
+          </div>
+
+          ${dx ? `
+          <div class="${curTab === 'tempo' ? 'space-y-2' : 'hidden'}">
+            <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
+              <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Nhịp độ theo phút</strong>${dx.tempo}
+            </div>
+            <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
+              <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Tín hiệu đồng điệu &amp; sắp lên đỉnh</strong>${dx.signals}
+            </div>
+          </div>
+          <div class="${curTab === 'mistakes' ? 'space-y-2' : 'hidden'}">
+            <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
+              <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Lỗi thường gặp cần tránh</strong>${dx.mistakes}
+            </div>
+            <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
+              <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Cách kết thúc trọn vẹn</strong>${dx.finish}
+            </div>
+          </div>` : ''}
+          ` : ''}
+        </div>` : ''}
+
+        <div class="rounded-[16px] p-3.5 bg-[#EEF4F0]/80 dark:bg-[#1E2A23] border border-[#6B8273]/20 space-y-2.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#4F6B59] dark:text-[#8FB99D] flex items-center gap-1.5">
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i> Phân tích Giải phẫu Sinh học (4 hệ cơ quan)
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#26352B] dark:text-[#D5E6DA] leading-relaxed">
+            <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
+              <span class="block text-[10.5px] font-bold uppercase text-[#A63A4E] dark:text-[#E59D90] mb-0.5">1. Trục &amp; Khung chậu</span>
+              ${p.bio.pelvis}
+            </div>
+            <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
+              <span class="block text-[10.5px] font-bold uppercase text-[#4F6B59] dark:text-[#8FB99D] mb-0.5">2. Nhóm cơ &amp; Sàn chậu</span>
+              ${p.bio.muscles}
+            </div>
+            <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
+              <span class="block text-[10.5px] font-bold uppercase text-[#3B6491] dark:text-[#8BB8E8] mb-0.5">3. Thần kinh &amp; Tuần hoàn</span>
+              ${p.bio.nerves}
+            </div>
+            <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
+              <span class="block text-[10.5px] font-bold uppercase text-[#A8722B] dark:text-[#E8B874] mb-0.5">4. Cột sống &amp; Khớp</span>
+              ${p.bio.joints}
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[14px] p-3 bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06] text-xs text-[#6E6E73] dark:text-[#A1A1A6] flex items-start gap-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#A63A4E] dark:text-[#E07A8E] shrink-0 mt-0.5"></i>
+          <span><strong class="text-[#1D1D1F] dark:text-white">Kỹ thuật kê gối:</strong> ${p.pillow}</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2">
+          <div class="rounded-[14px] p-3 bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.04] dark:border-white/[0.06]">
+            <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#3B6491] dark:text-[#8BB8E8] mb-1">Gợi ý cho Nam</p>
+            <p class="text-xs text-[#1D1D1F] dark:text-[#E5E5EA] leading-relaxed">${p.menTip}</p>
+          </div>
+          <div class="rounded-[14px] p-3 bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.04] dark:border-white/[0.06]">
+            <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E59D90] mb-1">Gợi ý cho Nữ</p>
+            <p class="text-xs text-[#1D1D1F] dark:text-[#E5E5EA] leading-relaxed">${p.womenTip}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPositionSheet(id) {
+      const p = POSITIONS_DATA.find(x => x.id === id);
+      if (!p) return;
+      currentPosSheetId = id;
+      state.openPosId = id;
+
+      const sheet = document.getElementById('pos-sheet');
+      const backdrop = document.getElementById('pos-sheet-backdrop');
+      const panel = document.getElementById('pos-sheet-panel');
+      const titleEl = document.getElementById('pos-sheet-title');
+      const subEl = document.getElementById('pos-sheet-subtitle');
+      const badgesEl = document.getElementById('pos-sheet-badges');
+      const bodyEl = document.getElementById('pos-sheet-body');
+      if (!sheet || !panel || !bodyEl) return;
+
+      const wishMap = (state.wishlistPositions && typeof state.wishlistPositions === 'object') ? state.wishlistPositions : {};
+      const isWished = Boolean(wishMap[p.id]);
+      const tagBadges = p.tags.map(tid => {
+        const found = POSITIONS_FILTERS.find(f => f.id === tid);
+        return found ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#EEF4F0] dark:bg-[#1F3126] text-[#4F755C] dark:text-[#8EC29E]">${found.label}</span>` : '';
+      }).join('');
+      if (badgesEl) {
+        badgesEl.innerHTML = `${tagBadges}${p.explicit18 ? '<span class="explicit18-badge text-[10px] font-bold tracking-wide px-2 py-0.5 rounded-full bg-[#A63A4E] text-white">18+</span>' : ''}${isWished ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E]">♥ Muốn thử</span>' : ''}`;
+      }
+      if (titleEl) titleEl.textContent = p.name;
+      if (subEl) subEl.textContent = p.subtitle;
+
+      bodyEl.innerHTML = buildPositionDetailHtml(p);
+      bodyEl.scrollTop = 0;
+
+      sheet.classList.remove('hidden');
+      requestAnimationFrame(() => updateSheetProgress('pos-sheet-body', 'pos-progress-bar'));
+      document.body.style.overflow = 'hidden';
+      panel.style.transition = '';
+      panel.style.transform = '';
+      if (backdrop) backdrop.style.opacity = '';
+      requestAnimationFrame(() => {
+        if (backdrop) backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-y-full', 'sm:translate-y-8');
+      });
+      refreshIcons();
+    }
+
+    function refreshOpenPositionSheet() {
+      if (!currentPosSheetId) return;
+      const p = POSITIONS_DATA.find(x => x.id === currentPosSheetId);
+      const bodyEl = document.getElementById('pos-sheet-body');
+      const badgesEl = document.getElementById('pos-sheet-badges');
+      if (!p || !bodyEl) return;
+      const prevScroll = bodyEl.scrollTop;
+      const wishMap = (state.wishlistPositions && typeof state.wishlistPositions === 'object') ? state.wishlistPositions : {};
+      const isWished = Boolean(wishMap[p.id]);
+      const tagBadges = p.tags.map(tid => {
+        const found = POSITIONS_FILTERS.find(f => f.id === tid);
+        return found ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#EEF4F0] dark:bg-[#1F3126] text-[#4F755C] dark:text-[#8EC29E]">${found.label}</span>` : '';
+      }).join('');
+      if (badgesEl) {
+        badgesEl.innerHTML = `${tagBadges}${p.explicit18 ? '<span class="explicit18-badge text-[10px] font-bold tracking-wide px-2 py-0.5 rounded-full bg-[#A63A4E] text-white">18+</span>' : ''}${isWished ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E]">♥ Muốn thử</span>' : ''}`;
+      }
+      bodyEl.innerHTML = buildPositionDetailHtml(p);
+      bodyEl.scrollTop = prevScroll;
+      requestAnimationFrame(() => updateSheetProgress('pos-sheet-body', 'pos-progress-bar'));
+      refreshIcons();
+    }
+
+    function closePositionSheet() {
+      const sheet = document.getElementById('pos-sheet');
+      const backdrop = document.getElementById('pos-sheet-backdrop');
+      const panel = document.getElementById('pos-sheet-panel');
+      if (!sheet || !panel) return;
+      if (backdrop) backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-y-full', 'sm:translate-y-8');
+      setTimeout(() => {
+        sheet.classList.add('hidden');
+        panel.style.transition = '';
+        panel.style.transform = '';
+        if (backdrop) backdrop.style.opacity = '';
+        if (!currentGuideId) document.body.style.overflow = '';
+        currentPosSheetId = null;
+      }, 260);
     }
 
     function renderPositions() {
@@ -7751,201 +8368,43 @@
           : POSITIONS_DATA.filter(p => p.tags.includes(state.posFilter));
 
       if (countEl) countEl.textContent = `${filtered.length} góc độ`;
-      if (state.openPosId !== null && filtered.length && !filtered.some(p => p.id === state.openPosId)) {
-        state.openPosId = filtered[0].id;
-      }
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="rounded-[18px] p-6 text-center bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06] space-y-2">
           <p class="text-sm font-semibold text-[#1D1D1F] dark:text-white">Chưa có tư thế nào trong danh sách Muốn thử</p>
-          <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Mở bất kỳ tư thế nào và chạm nút <strong>Muốn thử cùng nhau</strong> để lưu lại cho buổi hẹn cuối tuần của hai bạn.</p>
+          <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Chạm bất kỳ tư thế nào để mở chi tiết và chọn <strong>Muốn thử cùng nhau</strong>.</p>
         </div>`;
         renderPoseRanking();
         refreshIcons();
         return;
       }
 
-      const curTab = ['steps', 'tempo', 'mistakes'].includes(state.pos18Tab) ? state.pos18Tab : 'steps';
-      const is18Folded = Boolean(state.pos18Collapsed);
-
       listEl.innerHTML = filtered.map(p => {
-        const isOpen = state.openPosId === p.id;
         const isWished = Boolean(wishMap[p.id]);
-        const safetyNote = POS_SAFETY_NOTES[p.id] || '';
-        const tagBadges = p.tags.map(tid => {
-          const found = POSITIONS_FILTERS.find(f => f.id === tid);
-          return found ? `<span class="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#EEF4F0] dark:bg-[#1F3126] text-[#4F755C] dark:text-[#8EC29E]">${found.label}</span>` : '';
-        }).join('');
-
         const myRating = (state.ratings && state.ratings[p.id]) || null;
         const myScore = myRating ? (Number(myRating.score) || 0) : 0;
-        const myTags = myRating && Array.isArray(myRating.tags) ? myRating.tags : [];
-        const starsHtml = [1, 2, 3, 4, 5].map(n => `<button type="button" data-rate-star data-rate-pose="${p.id}" data-rate-score="${n}" aria-label="${n} sao" class="text-[24px] leading-none transition-transform active:scale-90 ${n <= myScore ? 'text-[#E0B34C]' : 'text-black/15 dark:text-white/20'}">&#9733;</button>`).join('');
-        const tagsHtml = RATE_TAGS.map(tg => `<button type="button" data-rate-tag data-rate-pose="${p.id}" data-rate-tagval="${tg}" class="px-2 py-0.5 rounded-full text-[10.5px] font-medium border transition-all ${myTags.includes(tg) ? 'bg-[#A63A4E] text-white border-[#A63A4E]' : 'bg-black/[0.03] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#B5A3AE] border-black/[0.06] dark:border-white/[0.08]'}">${tg}</button>`).join('');
-        const baseScore = (POSITION_BASELINE[p.id] && POSITION_BASELINE[p.id].score) || 4;
-        const dx = POSE_DEEPEN[p.id] || null;
+        const tagBadges = p.tags.slice(0, 2).map(tid => {
+          const found = POSITIONS_FILTERS.find(f => f.id === tid);
+          return found ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#EEF4F0] dark:bg-[#1F3126] text-[#4F755C] dark:text-[#8EC29E]">${found.label}</span>` : '';
+        }).join('');
 
         return `
-          <div class="rounded-[18px] bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06] overflow-hidden">
-            <button type="button" data-pos-toggle="${p.id}" class="pos-toggle w-full p-4 flex items-center justify-between gap-3 text-left">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">${tagBadges}${p.explicit18 ? '<span class="explicit18-badge text-[10px] font-bold tracking-wide px-2 py-0.5 rounded-full bg-[#A63A4E] text-white shadow-sm">18+</span>' : ''}${isWished ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E]">♥ Muốn thử</span>' : ''}</div>
-                <p class="font-semibold text-[15px] text-[#1D1D1F] dark:text-white leading-snug">${p.name}</p>
-                <p class="text-xs text-[#6E6E73] dark:text-[#98989F] mt-0.5">${p.subtitle}</p>
+          <button type="button" data-pos-open="${p.id}" class="pos-card-btn w-full p-3 rounded-[16px] bg-[#FAF8F5] dark:bg-[#222226] border border-black/[0.05] dark:border-white/[0.06] flex items-center gap-3 text-left transition-transform active:scale-[0.99] hover:border-[#A63A4E]/30">
+            <img src="${POSITION_IMAGES[p.id] || POSITION_IMAGES.pos1}" alt="${escapeHtml(p.name)}" data-pose-name="${escapeHtml(p.name)}" onerror="poseImageFallback(this)" class="w-[74px] h-[52px] rounded-[11px] object-cover bg-[#F7F3EB] shrink-0 border border-black/[0.06] dark:border-white/[0.08]" loading="lazy" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1 mb-0.5">
+                ${tagBadges}
+                ${p.explicit18 ? '<span class="explicit18-badge text-[9.5px] font-bold tracking-wide px-1.5 py-0.5 rounded-full bg-[#A63A4E] text-white">18+</span>' : ''}
+                ${isWished ? '<span class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E]">♥</span>' : ''}
+                ${myScore ? `<span class="text-[10px] font-semibold text-[#C8942E] dark:text-[#F0C86B]">★ ${myScore}</span>` : ''}
               </div>
-              <span class="w-7 h-7 rounded-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center shrink-0">
-                <i data-lucide="chevron-down" class="w-4 h-4 text-[#6E6E73] dark:text-[#C7C7CC] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
-              </span>
-            </button>
-            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-0.5 space-y-3 border-t border-black/[0.04] dark:border-white/[0.05]">
-              <div class="rounded-[16px] overflow-hidden mt-2 bg-[#FAF7F2] dark:bg-[#1E171C] border border-black/[0.06] dark:border-white/[0.08] shadow-sm">
-                <div class="flex items-center justify-between px-3.5 py-2.5 bg-white/80 dark:bg-[#251A22]/90 border-b border-black/[0.05] dark:border-white/[0.06]">
-                  <span class="text-[10.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E07A8E] flex items-center gap-1.5">
-                    <i data-lucide="compass" class="w-3.5 h-3.5"></i> Minh họa Giải phẫu Công thái học
-                  </span>
-                  <span class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F7E7EA] dark:bg-[#A63A4E]/25 text-[#A63A4E] dark:text-[#E07A8E]">${p.angleLabel}</span>
-                </div>
-                <div class="relative w-full aspect-[16/9] bg-[#F7F3EB] overflow-hidden">
-                  <img src="${POSITION_IMAGES[p.id] || POSITION_IMAGES.pos1}" alt="Minh họa giải phẫu công thái học ${p.name}" data-pose-name="${escapeHtml(p.name)}" onerror="poseImageFallback(this)" class="w-full h-full object-cover dark:brightness-[0.88] dark:contrast-[1.04] transition-all" loading="lazy" />
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-white/85 dark:bg-[#251A22]/90 border-t border-black/[0.05] dark:border-white/[0.06] text-[10.5px] text-[#6E6E73] dark:text-[#B5A3AE]">
-                  <div class="flex items-center gap-3">
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C87A6D] inline-block"></span> Cơ thể Nữ</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#687E94] inline-block"></span> Cơ thể Nam</span>
-                  </div>
-                  <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 border-t-2 border-dashed border-[#C89B54] inline-block"></span> Trục cột sống &amp; góc chậu</span>
-                </div>
-              </div>
-
-              ${safetyNote ? `
-              <div class="rounded-[14px] p-3 bg-[#FAF4E8] dark:bg-[#2B2318] border border-[#C88D55]/35 text-xs text-[#6B4A1E] dark:text-[#F0CFA0] leading-relaxed flex items-start gap-2">
-                <i data-lucide="alert-triangle" class="w-4 h-4 text-[#B87D32] dark:text-[#E8B874] shrink-0 mt-0.5"></i>
-                <span>${safetyNote}</span>
-              </div>` : ''}
-
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap gap-2 text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
-                  <span class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1C1F] border border-black/[0.05] dark:border-white/[0.06]">Độ êm dịu: <strong class="text-[#1D1D1F] dark:text-white">${p.comfort}</strong></span>
-                  <span class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1C1C1F] border border-black/[0.05] dark:border-white/[0.06]">Thể lực: <strong class="text-[#1D1D1F] dark:text-white">${p.effort}</strong></span>
-                </div>
-                <button type="button" data-pos-wishlist="${p.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-semibold border transition-all ${
-                  isWished
-                    ? 'bg-[#A63A4E] text-white border-[#A63A4E] shadow-xs'
-                    : 'bg-white dark:bg-[#1C1C1F] text-[#A63A4E] dark:text-[#E07A8E] border-[#A63A4E]/30 hover:bg-[#FDF1F3]'
-                }">
-                  <i data-lucide="heart" class="w-3.5 h-3.5 ${isWished ? 'fill-current' : ''}"></i>
-                  ${isWished ? 'Đã lưu Muốn thử' : 'Muốn thử cùng nhau'}
-                </button>
-              </div>
-
-              <p class="text-[13.5px] text-[#1D1D1F] dark:text-[#E5E5EA] leading-relaxed">${p.benefit}</p>
-
-              <div class="rounded-[16px] p-3.5 bg-white dark:bg-[#1C1C1F] border border-black/[0.05] dark:border-white/[0.06] space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Chấm điểm tư thế</p>
-                  <span class="text-[11px] font-semibold ${myScore ? 'text-[#A63A4E] dark:text-[#E07A8E]' : 'text-[#8E8E93]'}">${myScore ? myScore + '/5 · ' + (POSITION_BASELINE[p.id] ? POSITION_BASELINE[p.id].label : '') : 'chưa chấm · tham khảo ' + baseScore.toFixed(1)}</span>
-                </div>
-                <div class="flex items-center gap-1">${starsHtml}</div>
-                <div class="flex flex-wrap gap-1.5 pt-0.5">${tagsHtml}</div>
-              </div>
-
-              ${p.explicit18 ? `
-              <div class="explicit18-block rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/25 dark:border-[#A63A4E]/40 space-y-2.5 text-[#3A1B22] dark:text-[#F7E9EC]">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F] flex items-center gap-1.5">
-                    <i data-lucide="flame" class="w-3.5 h-3.5"></i> 18+ · Hướng dẫn trực diện
-                  </p>
-                  <button type="button" data-pos18-collapse="1" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#A63A4E]/10 dark:bg-white/10 text-[#A63A4E] dark:text-[#F5B8C6] hover:opacity-90 transition-opacity">
-                    ${is18Folded ? 'Mở hướng dẫn' : 'Thu gọn'}
-                  </button>
-                </div>
-
-                ${!is18Folded ? `
-                <p class="text-[11px] text-[#6E454E] dark:text-[#D8B8C0] leading-relaxed">
-                  Nguyên tắc hai chiều: cả hai đều có quyền chủ động điều nhịp, đổi góc hoặc ra tín hiệu dừng bất cứ lúc nào.
-                </p>
-                ${dx ? `
-                <div class="p-1 rounded-[11px] bg-[#A63A4E]/[0.08] dark:bg-white/[0.07] grid grid-cols-3 gap-1">
-                  <button type="button" data-pos18-tab="steps" class="h-8 rounded-[8px] text-[11.5px] transition-all ${curTab === 'steps' ? 'font-semibold bg-white dark:bg-[#A63A4E] text-[#A63A4E] dark:text-white shadow-xs' : 'font-medium text-[#6E454E] dark:text-[#D8B8C0]'}">Từng bước</button>
-                  <button type="button" data-pos18-tab="tempo" class="h-8 rounded-[8px] text-[11.5px] transition-all ${curTab === 'tempo' ? 'font-semibold bg-white dark:bg-[#A63A4E] text-[#A63A4E] dark:text-white shadow-xs' : 'font-medium text-[#6E454E] dark:text-[#D8B8C0]'}">Nhịp &amp; Tín hiệu</button>
-                  <button type="button" data-pos18-tab="mistakes" class="h-8 rounded-[8px] text-[11.5px] transition-all ${curTab === 'mistakes' ? 'font-semibold bg-white dark:bg-[#A63A4E] text-[#A63A4E] dark:text-white shadow-xs' : 'font-medium text-[#6E454E] dark:text-[#D8B8C0]'}">Lỗi &amp; Kết thúc</button>
-                </div>` : ''}
-
-                <div class="${curTab === 'steps' || !dx ? 'space-y-2.5' : 'hidden'}">
-                  <p class="text-[13px] leading-relaxed text-[#3A1B22] dark:text-[#FBEDF0]">${p.explicit18.intro}</p>
-                  <ol class="space-y-1.5 text-[12.5px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3] list-decimal list-inside">
-                    ${p.explicit18.steps.map(st => `<li>${st}</li>`).join('')}
-                  </ol>
-                  <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.06] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed text-[#4A252E] dark:text-[#FBE3E9]">
-                    ${p.explicit18.detail}
-                  </div>
-                </div>
-
-                ${dx ? `
-                <div class="${curTab === 'tempo' ? 'space-y-2' : 'hidden'}">
-                  <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
-                    <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Nhịp độ theo phút</strong>${dx.tempo}
-                  </div>
-                  <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
-                    <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Tín hiệu đồng điệu &amp; sắp lên đỉnh</strong>${dx.signals}
-                  </div>
-                </div>
-                <div class="${curTab === 'mistakes' ? 'space-y-2' : 'hidden'}">
-                  <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
-                    <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Lỗi thường gặp cần tránh</strong>${dx.mistakes}
-                  </div>
-                  <div class="rounded-[12px] p-3 bg-white/80 dark:bg-white/[0.05] border border-[#A63A4E]/15 dark:border-white/10 text-[12.5px] leading-relaxed">
-                    <strong class="block text-[10.5px] font-bold uppercase tracking-wider text-[#9B2F44] dark:text-[#F5B8C6] mb-0.5">Cách kết thúc trọn vẹn</strong>${dx.finish}
-                  </div>
-                </div>` : ''}
-                ` : ''}
-              </div>` : ''}
-
-              <div class="rounded-[16px] p-3.5 bg-[#EEF4F0]/80 dark:bg-[#1E2A23] border border-[#6B8273]/20 space-y-2.5">
-                <p class="text-[11px] font-semibold uppercase tracking-wider text-[#4F6B59] dark:text-[#8FB99D] flex items-center gap-1.5">
-                  <i data-lucide="activity" class="w-3.5 h-3.5"></i> Phân tích Giải phẫu Sinh học (4 hệ cơ quan)
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#26352B] dark:text-[#D5E6DA] leading-relaxed">
-                  <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
-                    <span class="block text-[10.5px] font-bold uppercase text-[#A63A4E] dark:text-[#E59D90] mb-0.5">1. Trục &amp; Khung chậu</span>
-                    ${p.bio.pelvis}
-                  </div>
-                  <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
-                    <span class="block text-[10.5px] font-bold uppercase text-[#4F6B59] dark:text-[#8FB99D] mb-0.5">2. Nhóm cơ &amp; Sàn chậu</span>
-                    ${p.bio.muscles}
-                  </div>
-                  <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
-                    <span class="block text-[10.5px] font-bold uppercase text-[#3B6491] dark:text-[#8BB8E8] mb-0.5">3. Thần kinh &amp; Tuần hoàn</span>
-                    ${p.bio.nerves}
-                  </div>
-                  <div class="rounded-[11px] p-2.5 bg-white/80 dark:bg-[#16201A]">
-                    <span class="block text-[10.5px] font-bold uppercase text-[#A8722B] dark:text-[#E8B874] mb-0.5">4. Cột sống &amp; Khớp</span>
-                    ${p.bio.joints}
-                  </div>
-                </div>
-              </div>
-              <div class="rounded-[14px] p-3 bg-white dark:bg-[#1C1C1F] border border-black/[0.05] dark:border-white/[0.06] text-xs text-[#6E6E73] dark:text-[#A1A1A6] flex items-start gap-2">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#A63A4E] dark:text-[#E07A8E] shrink-0 mt-0.5"></i>
-                <span><strong class="text-[#1D1D1F] dark:text-white">Kỹ thuật kê gối:</strong> ${p.pillow}</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div class="rounded-[14px] p-3 bg-white dark:bg-[#1C1C1F] border border-black/[0.04] dark:border-white/[0.06]">
-                  <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#3B6491] dark:text-[#8BB8E8] mb-1">Gợi ý cho Nam</p>
-                  <p class="text-xs text-[#1D1D1F] dark:text-[#E5E5EA] leading-relaxed">${p.menTip}</p>
-                </div>
-                <div class="rounded-[14px] p-3 bg-white dark:bg-[#1C1C1F] border border-black/[0.04] dark:border-white/[0.06]">
-                  <p class="text-[10.5px] font-semibold uppercase tracking-wider text-[#A63A4E] dark:text-[#E59D90] mb-1">Gợi ý cho Nữ</p>
-                  <p class="text-xs text-[#1D1D1F] dark:text-[#E5E5EA] leading-relaxed">${p.womenTip}</p>
-                </div>
-              </div>
-              <div class="pt-1 flex justify-end">
-                <button type="button" data-pos-toggle="${p.id}" class="pos-toggle inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[11px] font-semibold text-[#6E6E73] dark:text-[#C7C7CC] hover:text-[#A63A4E] transition-colors">
-                  <span>Thu gọn</span>
-                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
+              <p class="font-semibold text-[14.5px] text-[#1D1D1F] dark:text-white leading-snug truncate">${p.name}</p>
+              <p class="text-[11.5px] text-[#6E6E73] dark:text-[#98989F] truncate">${p.subtitle}</p>
             </div>
-          </div>
+            <span class="w-7 h-7 rounded-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center shrink-0">
+              <i data-lucide="chevron-right" class="w-4 h-4 text-[#6E6E73] dark:text-[#C7C7CC]"></i>
+            </span>
+          </button>
         `;
       }).join('');
       renderPoseRanking();
@@ -8178,7 +8637,7 @@
           const fx = FOREPLAY_EXPLICIT[state.foreplayStep];
           if (!fx) return '';
           return `
-          <div class="mt-3 rounded-[16px] p-3.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/40 space-y-2.5 text-[#F7E9EC]">
+          <div class="mt-3 rounded-[16px] p-3.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/40 space-y-2.5 text-[#F7E9EC]">
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F] flex items-center gap-1.5">
               <i data-lucide="flame" class="w-3.5 h-3.5"></i> 18+ · Làm cụ thể ở bước này
             </p>
@@ -9811,7 +10270,7 @@
             </button>
           </div>
           <p class="text-xs text-[#6E6E73] dark:text-[#B5A3AE] leading-relaxed">${item.def}</p>
-          ${GLOSSARY_APPLY[item.id] ? `<div class="rounded-[11px] p-2.5 bg-[#2A1218] dark:bg-[#1A0E13] border border-[#A63A4E]/35">
+          ${GLOSSARY_APPLY[item.id] ? `<div class="rounded-[11px] p-2.5 bg-[#FBF2F4] dark:bg-[#2A1218] border border-[#A63A4E]/35">
             <p class="text-[10px] font-bold uppercase tracking-wider text-[#A63A4E] dark:text-[#F08C9F] mb-0.5">18+ · Áp dụng thực tế</p>
             <p class="text-[11.5px] leading-relaxed text-[#4A252E] dark:text-[#F6DDE3]">${GLOSSARY_APPLY[item.id]}</p>
           </div>` : ''}
@@ -9825,9 +10284,15 @@
       const disableBtn = document.getElementById('pin-disable-btn');
       const hasPin = Boolean(state.pinCode && state.pinCode.length === 4);
 
-      if (statusEl) statusEl.textContent = hasPin ? 'Đang bật — chạm biểu tượng khóa trên thanh tiêu đề để khóa nhanh' : 'Chưa thiết lập mã PIN';
+      if (hasPin && !state.pinRecoveryCode) {
+        state.pinRecoveryCode = generateRecoveryCode();
+        saveState();
+      }
+      const recBtn = document.getElementById('pin-show-recovery-btn');
+      if (statusEl) statusEl.textContent = hasPin ? 'Đang bật · có mã khôi phục bảo vệ dữ liệu riêng tư' : 'Chưa thiết lập mã PIN';
       if (manageBtn) manageBtn.textContent = hasPin ? 'Đổi PIN' : 'Thiết lập';
       if (disableBtn) disableBtn.classList.toggle('hidden', !hasPin);
+      if (recBtn) recBtn.classList.toggle('hidden', !hasPin);
     }
 
     function updatePinDots() {
@@ -9887,6 +10352,68 @@
       setTimeout(updatePinDots, 260);
     }
 
+    function generateRecoveryCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 8; i++) {
+        if (i === 4) out += '-';
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function openPinRecoveryModal(mode) {
+      const modal = document.getElementById('pin-recovery-modal');
+      const title = document.getElementById('pin-rec-title');
+      const vShow = document.getElementById('pin-rec-view-show');
+      const vForgot = document.getElementById('pin-rec-view-forgot');
+      if (!modal || !vShow || !vForgot) return;
+
+      if (mode === 'show') {
+        if (!state.pinRecoveryCode) {
+          state.pinRecoveryCode = generateRecoveryCode();
+          saveState();
+        }
+        if (title) title.textContent = 'Mã khôi phục của bạn';
+        document.getElementById('pin-rec-display-code').textContent = state.pinRecoveryCode;
+        vShow.classList.remove('hidden');
+        vForgot.classList.add('hidden');
+      } else {
+        if (title) title.textContent = 'Khôi phục mã PIN';
+        vShow.classList.add('hidden');
+        vForgot.classList.remove('hidden');
+        const err = document.getElementById('pin-rec-error');
+        const inp = document.getElementById('pin-rec-input');
+        if (err) { err.classList.add('hidden'); err.textContent = ''; }
+        if (inp) inp.value = '';
+        switchPinRecTab('code');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closePinRecoveryModal() {
+      const modal = document.getElementById('pin-recovery-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchPinRecTab(tab) {
+      const isCode = tab === 'code';
+      document.getElementById('pin-rec-pane-code')?.classList.toggle('hidden', !isCode);
+      document.getElementById('pin-rec-pane-wipe')?.classList.toggle('hidden', isCode);
+      document.querySelectorAll('.pin-rec-tab').forEach(b => {
+        const active = b.dataset.recTab === tab;
+        b.className = `pin-rec-tab h-8 rounded-[8px] text-[11.5px] transition-all ${
+          active
+            ? 'font-semibold bg-white dark:bg-[#2F212B] text-[#A63A4E] dark:text-[#E07A8E] shadow-sm'
+            : 'font-medium text-[#6E6E73] dark:text-[#A1A1A6]'
+        }`;
+      });
+    }
+
     function handlePinDigit(digit) {
       if (pinSession.buffer.length >= 4) return;
       pinSession.buffer += digit;
@@ -9905,10 +10432,12 @@
         } else if (pinSession.mode === 'confirm') {
           if (entered === pinSession.firstPin) {
             state.pinCode = entered;
+            state.pinRecoveryCode = generateRecoveryCode();
             saveState();
             updatePinSettingsUI();
             closePinOverlay();
-            showToast('Đã bật khóa PIN riêng tư 4 số');
+            openPinRecoveryModal('show');
+            showToast('Đã bật khóa PIN & tạo mã khôi phục');
           } else {
             pinSession.mode = 'setup';
             pinSession.firstPin = '';
@@ -10021,14 +10550,14 @@
           if (mBtn) {
             const id = mBtn.dataset.medToggle;
             state.openMedId = state.openMedId === id ? null : id;
-            renderMedHub();
+            keepAccordionAnchor(`[data-med-toggle="${id}"]`, renderMedHub);
             return;
           }
           const cBtn = e.target.closest('[data-contra-toggle]');
           if (cBtn) {
             const id = cBtn.dataset.contraToggle;
             state.openContraId = state.openContraId === id ? null : id;
-            renderMedHub();
+            keepAccordionAnchor(`[data-contra-toggle="${id}"]`, renderMedHub);
             return;
           }
         });
@@ -10095,7 +10624,7 @@
           if (toggleBtn) {
             const id = toggleBtn.dataset.dateToggle;
             state.openDateId = state.openDateId === id ? null : id;
-            renderDateDeck();
+            keepAccordionAnchor(`[data-date-toggle="${id}"]`, renderDateDeck);
           }
         });
       }
@@ -10208,6 +10737,31 @@
         });
       }
 
+      
+      // V6.1.0: 2-tier Skills group switch
+      const skillsGrpEl = document.getElementById('skills-group-switch');
+      if (skillsGrpEl) {
+        skillsGrpEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-skill-group]');
+          if (!btn) return;
+          const grp = btn.dataset.skillGroup;
+          const targetSub = grp === 'deep18' ? 'oral' : 'positions';
+          if (typeof switchSubTab === 'function') switchSubTab('skills', targetSub);
+        });
+      }
+
+      // V6.1.0: 1-tap Tóm tắt Đi khám shortcut from Tab Cá nhân snapshot
+      const snapVisitBtn = document.getElementById('snapshot-visit-btn');
+      if (snapVisitBtn) {
+        snapVisitBtn.addEventListener('click', () => {
+          if (typeof switchSubTab === 'function') switchSubTab('saved', 'journal');
+          setTimeout(() => {
+            const vBox = document.getElementById('visit-summary-btn');
+            if (vBox) vBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+        });
+      }
+
       const expSwitch = document.getElementById('settings-explicit-switch');
       if (expSwitch) {
         expSwitch.addEventListener('click', () => {
@@ -10313,7 +10867,7 @@
         if (currentGuideId) toggleRead(currentGuideId);
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && currentGuideId) closeGuide();
+        if (e.key === 'Escape') { if (currentPosSheetId) closePositionSheet(); else if (currentGuideId) closeGuide(); }
       });
 
       // Bước 2/5: Challenge program selector & step check (delegated)
@@ -10392,7 +10946,7 @@
         if (!btn) return;
         const id = btn.dataset.tsToggle;
         state.openTroubleshootId = state.openTroubleshootId === id ? null : id;
-        renderTroubleshooting();
+        keepAccordionAnchor(`[data-ts-toggle="${id}"]`, renderTroubleshooting);
       });
 
       // Trainer mode selector (Kegel / Reverse Kegel / Breath 4-6)
@@ -10509,12 +11063,44 @@
       });
       document.getElementById('pin-cancel-btn').addEventListener('click', closePinOverlay);
       document.getElementById('pin-forgot-btn').addEventListener('click', () => {
+        openPinRecoveryModal('forgot');
+      });
+      document.getElementById('pin-show-recovery-btn')?.addEventListener('click', () => openPinRecoveryModal('show'));
+      document.getElementById('pin-rec-close-btn')?.addEventListener('click', closePinRecoveryModal);
+      document.getElementById('pin-rec-saved-btn')?.addEventListener('click', closePinRecoveryModal);
+      document.getElementById('pin-rec-copy-btn')?.addEventListener('click', () => {
+        if (state.pinRecoveryCode) copyTextSafely(state.pinRecoveryCode, 'Đã sao chép mã khôi phục');
+      });
+      document.querySelectorAll('.pin-rec-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchPinRecTab(btn.dataset.recTab));
+      });
+      document.getElementById('pin-rec-input')?.addEventListener('input', e => {
+        let v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+        if (v.length > 4) v = v.slice(0, 4) + '-' + v.slice(4);
+        e.target.value = v;
+        const err = document.getElementById('pin-rec-error');
+        if (err) err.classList.add('hidden');
+      });
+      document.getElementById('pin-rec-verify-btn')?.addEventListener('click', () => {
+        const inp = document.getElementById('pin-rec-input');
+        const err = document.getElementById('pin-rec-error');
+        const entered = (inp ? inp.value : '').trim().toUpperCase();
+        if (!state.pinRecoveryCode || entered !== state.pinRecoveryCode.toUpperCase()) {
+          if (err) {
+            err.textContent = 'Mã khôi phục không khớp. Kiểm tra lại hoặc chuyển sang mục "Mất cả mã?".';
+            err.classList.remove('hidden');
+          }
+          return;
+        }
         state.pinCode = '';
+        state.pinRecoveryCode = '';
         saveState();
         updatePinSettingsUI();
+        closePinRecoveryModal();
         closePinOverlay();
-        showToast('Đã xóa khóa PIN cũ');
+        showToast('Đã xác minh mã khôi phục & gỡ khóa PIN (giữ nguyên nhật ký)');
       });
+      document.getElementById('pin-rec-back-code-btn')?.addEventListener('click', () => switchPinRecTab('code'));
 
       // Phase 3: Journal interactions
       document.getElementById('journal-mood-pills').addEventListener('click', e => {
@@ -10590,8 +11176,8 @@
             switchTab('skills');
             document.querySelector('[data-subtab="skills:positions"]')?.click();
             state.posFilter = 'all';
-            state.openPosId = st.target;
             renderPositions();
+            openPositionSheet(st.target);
           } else if (st.actionType === 'dualquiz') {
             switchTab('interact');
             document.querySelector('[data-subtab="interact:quiz_check"]')?.click();
@@ -10619,7 +11205,7 @@
           if (!btn) return;
           const sid = btn.dataset.scriptToggle;
           state.openScriptId = state.openScriptId === sid ? null : sid;
-          renderDifficultScripts();
+          keepAccordionAnchor(`[data-script-toggle="${sid}"]`, renderDifficultScripts);
         });
 
       const pelvicToneList = document.getElementById('pelvic-tone-list');
@@ -10868,7 +11454,7 @@
         state.posFilter = btn.dataset.posFilter;
         renderPositions();
       });
-      document.getElementById('pos-list').addEventListener('click', e => {
+      function handlePositionActionClick(e) {
         const wishBtn = e.target.closest('[data-pos-wishlist]');
         if (wishBtn) {
           const pid = wishBtn.dataset.posWishlist;
@@ -10876,20 +11462,21 @@
           state.wishlistPositions[pid] = !state.wishlistPositions[pid];
           saveState();
           renderPositions();
+          refreshOpenPositionSheet();
           showToast(state.wishlistPositions[pid] ? 'Đã lưu vào danh sách Muốn thử cùng nhau' : 'Đã bỏ khỏi danh sách Muốn thử');
-          return;
+          return true;
         }
         const tab18Btn = e.target.closest('[data-pos18-tab]');
         if (tab18Btn) {
           state.pos18Tab = tab18Btn.dataset.pos18Tab;
-          renderPositions();
-          return;
+          refreshOpenPositionSheet();
+          return true;
         }
         const fold18Btn = e.target.closest('[data-pos18-collapse]');
         if (fold18Btn) {
           state.pos18Collapsed = !state.pos18Collapsed;
-          renderPositions();
-          return;
+          refreshOpenPositionSheet();
+          return true;
         }
         const starBtn = e.target.closest('[data-rate-star]');
         if (starBtn) {
@@ -10900,8 +11487,9 @@
           state.ratings[pid] = { score, tags: Array.isArray(prev.tags) ? prev.tags : [], at: Date.now() };
           saveState();
           renderPositions();
+          refreshOpenPositionSheet();
           showToast(`Đã chấm ${score} sao · ${POSITIONS_DATA.find(x => x.id === pid) ? POSITIONS_DATA.find(x => x.id === pid).name : ''}`);
-          return;
+          return true;
         }
         const tagBtn = e.target.closest('[data-rate-tag]');
         if (tagBtn) {
@@ -10915,14 +11503,115 @@
           state.ratings[pid] = { score: Number(prev.score) || 0, tags, at: Date.now() };
           saveState();
           renderPositions();
-          return;
+          refreshOpenPositionSheet();
+          return true;
         }
-        const btn = e.target.closest('.pos-toggle');
-        if (!btn) return;
-        const id = btn.dataset.posToggle;
-        state.openPosId = state.openPosId === id ? null : id;
-        renderPositions();
+        return false;
+      }
+
+      document.getElementById('pos-list').addEventListener('click', e => {
+        if (handlePositionActionClick(e)) return;
+        const openBtn = e.target.closest('[data-pos-open], .pos-toggle');
+        if (!openBtn) return;
+        const id = openBtn.dataset.posOpen || openBtn.dataset.posToggle;
+        if (id) openPositionSheet(id);
       });
+
+      const posSheetBody = document.getElementById('pos-sheet-body');
+      const posSheetPanel = document.getElementById('pos-sheet-panel');
+      const posSheetBackdrop = document.getElementById('pos-sheet-backdrop');
+      const posSheetHeader = document.getElementById('pos-sheet-header');
+      const posSheetClose = document.getElementById('pos-sheet-close');
+      if (posSheetBody) {
+        posSheetBody.addEventListener('click', handlePositionActionClick);
+        posSheetBody.addEventListener('scroll', () => updateSheetProgress('pos-sheet-body', 'pos-progress-bar'), { passive: true });
+      }
+      const articleSheetBodyEl = document.getElementById('sheet-body');
+      if (articleSheetBodyEl) {
+        articleSheetBodyEl.addEventListener('scroll', () => updateSheetProgress('sheet-body', 'article-progress-bar'), { passive: true });
+      }
+      if (posSheetBackdrop) posSheetBackdrop.addEventListener('click', closePositionSheet);
+      if (posSheetClose) posSheetClose.addEventListener('click', closePositionSheet);
+
+      // Pull-down-to-dismiss gesture on #pos-sheet (iOS native feel)
+      let posDrag = null;
+      function startPosDrag(x, y, forceHeader) {
+        if (!currentPosSheetId || !posSheetPanel) return;
+        const atTop = !posSheetBody || posSheetBody.scrollTop <= 2;
+        if (!forceHeader && !atTop) return;
+        posDrag = { startX: x, startY: y, dy: 0, dragging: false, forceHeader: Boolean(forceHeader) };
+      }
+      function movePosDrag(x, y, ev) {
+        if (!posDrag || !posSheetPanel) return;
+        const dy = y - posDrag.startY;
+        const dx = Math.abs(x - posDrag.startX);
+        if (!posDrag.dragging) {
+          if (dy > 8 && dy > dx) {
+            if (!posDrag.forceHeader && posSheetBody && posSheetBody.scrollTop > 2) { posDrag = null; return; }
+            posDrag.dragging = true;
+            posSheetPanel.style.transition = 'none';
+          } else if (dy < -8) {
+            posDrag = null;
+            return;
+          }
+        }
+        if (posDrag && posDrag.dragging && dy > 0) {
+          if (ev && ev.cancelable) ev.preventDefault();
+          posDrag.dy = dy;
+          posSheetPanel.style.transform = `translateY(${dy}px)`;
+          if (posSheetBackdrop) {
+            const op = Math.max(0, 1 - dy / 340);
+            posSheetBackdrop.style.opacity = String(op);
+          }
+        }
+      }
+      function endPosDrag() {
+        if (!posDrag || !posSheetPanel) { posDrag = null; return; }
+        const shouldClose = posDrag.dragging && posDrag.dy > 110;
+        posSheetPanel.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+        if (shouldClose) {
+          closePositionSheet();
+        } else {
+          posSheetPanel.style.transform = '';
+          if (posSheetBackdrop) posSheetBackdrop.style.opacity = '';
+        }
+        posDrag = null;
+      }
+      if (posSheetHeader) {
+        posSheetHeader.addEventListener('touchstart', e => {
+          if (e.target.closest('button')) return;
+          const t = e.touches[0];
+          startPosDrag(t.clientX, t.clientY, true);
+        }, { passive: true });
+        posSheetHeader.addEventListener('touchmove', e => {
+          const t = e.touches[0];
+          movePosDrag(t.clientX, t.clientY, e);
+        }, { passive: false });
+        posSheetHeader.addEventListener('touchend', endPosDrag);
+        posSheetHeader.addEventListener('mousedown', e => {
+          if (e.target.closest('button')) return;
+          startPosDrag(e.clientX, e.clientY, true);
+          const onMove = ev => movePosDrag(ev.clientX, ev.clientY, ev);
+          const onUp = () => {
+            endPosDrag();
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+          };
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('mouseup', onUp);
+        });
+      }
+      if (posSheetBody) {
+        posSheetBody.addEventListener('touchstart', e => {
+          const t = e.touches[0];
+          startPosDrag(t.clientX, t.clientY, false);
+        }, { passive: true });
+        posSheetBody.addEventListener('touchmove', e => {
+          const t = e.touches[0];
+          movePosDrag(t.clientX, t.clientY, e);
+        }, { passive: false });
+        posSheetBody.addEventListener('touchend', endPosDrag);
+      }
 
       const rankListEl = document.getElementById('pos-rank-list');
       if (rankListEl) {
@@ -10930,10 +11619,17 @@
           const b = e.target.closest('[data-rank-open]');
           if (!b) return;
           state.posFilter = 'all';
-          state.openPosId = b.dataset.rankOpen;
           renderPositions();
-          const card = document.querySelector(`[data-pos-toggle="${state.openPosId}"]`);
-          if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} }
+          openPositionSheet(b.dataset.rankOpen);
+        });
+      }
+      const rankModeEl = document.getElementById('pos-rank-mode-pills');
+      if (rankModeEl) {
+        rankModeEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-rank-mode]');
+          if (!btn) return;
+          state.rankMode = btn.dataset.rankMode;
+          renderPoseRanking();
         });
       }
       const rankResetEl = document.getElementById('rank-reset-btn');
@@ -11010,7 +11706,7 @@
         if (!btn) return;
         const idx = Number(btn.dataset.safety);
         state.openSafetyIndex = state.openSafetyIndex === idx ? -1 : idx;
-        renderSafetyAccordions();
+        keepAccordionAnchor(`[data-safety="${idx}"]`, renderSafetyAccordions);
       });
 
       // Conversation deck
@@ -11076,6 +11772,8 @@
         state.flippedMyths = {};
         state.wishlistPositions = {};
         state.ratings = {};
+        state.pinCode = '';
+        state.pinRecoveryCode = '';
         state.myMedFlags = {};
         state.midlifeChecks = {};
         state.toolGuideTab = 'materials';
@@ -11458,7 +12156,8 @@
       if (!grid) return;
 
       // 1. Sensory Profile
-      const sensoryProf = (state.quizResult && typeof SENSORY_PROFILES !== 'undefined') ? SENSORY_PROFILES[state.quizResult] : null;
+      const _sKey = (state.quizResult && typeof state.quizResult === 'object') ? state.quizResult.primary : state.quizResult;
+      const sensoryProf = (_sKey && typeof SENSORY_PROFILES !== 'undefined') ? SENSORY_PROFILES[_sKey] : null;
       const sensoryVal = sensoryProf ? sensoryProf.name : 'Chưa làm trắc nghiệm';
       const sensorySub = sensoryProf ? sensoryProf.tag : '4 câu hỏi nhanh · 1 phút';
 
@@ -11484,7 +12183,7 @@
       const readCount = Array.isArray(state.readIds) ? state.readIds.length : 0;
       const totalGuides = typeof GUIDES !== 'undefined' ? GUIDES.length : 18;
       const chDoneObj = state.challengeDone || {};
-      const chDoneCount = Object.values(chDoneObj).reduce((acc, v) => acc + (Array.isArray(v) ? v.length : (v && typeof v === 'object' ? Object.values(v).filter(Boolean).length : 0)), 0);
+      const chDoneCount = Object.values(chDoneObj).reduce((acc, v) => acc + (v === true ? 1 : (Array.isArray(v) ? v.length : (v && typeof v === 'object' ? Object.values(v).filter(Boolean).length : 0))), 0);
       const progVal = `${readCount}/${totalGuides} bài đã đọc`;
       const progSub = chDoneCount > 0 ? `${chDoneCount} bước thử thách đã hoàn thành` : 'Bắt đầu thử thách 7–28 ngày';
 
@@ -11871,7 +12570,8 @@
       const list = Array.isArray(state.journalEntries) ? state.journalEntries : [];
       const last10 = list.slice(0, 10);
       const avg = (key) => last10.length ? (last10.reduce((s, e) => s + (Number(e[key]) || 0), 0) / last10.length).toFixed(1) : 'Chưa có';
-      const sensoryName = (state.quizResult && typeof SENSORY_PROFILES !== 'undefined' && SENSORY_PROFILES[state.quizResult]) ? SENSORY_PROFILES[state.quizResult].name : 'Chưa đánh giá';
+      const _vsKey = (state.quizResult && typeof state.quizResult === 'object') ? state.quizResult.primary : state.quizResult;
+      const sensoryName = (_vsKey && typeof SENSORY_PROFILES !== 'undefined' && SENSORY_PROFILES[_vsKey]) ? SENSORY_PROFILES[_vsKey].name : 'Chưa đánh giá';
       const dcRes = state.dualControlResult;
       const dcLine = dcRes
         ? `${(DUAL_CONTROL_PROFILES[dcRes.archetype] || DUAL_CONTROL_PROFILES.balanced).name} (Phanh ${Math.round((dcRes.brakeScore / 16) * 100)}% · Ga ${Math.round((dcRes.accelScore / 16) * 100)}%)`
@@ -12082,10 +12782,10 @@
     // ==================== V3.1 HYBRID STUDIO AUDIO ENGINE (PIANO MP3 + WEB AUDIO + RAIN LAYER + LOCAL FILE) ====================
     const STUDIO_PIANO_SRC = './assets/audio/piano_candlelight.mp3';
     const AUDIO_TRACK_META = {
-      piano: { title: 'Piano & Cello Ánh Nến', sub: 'Bản thu phòng thu 64 BPM · Lặp mượt' },
-      rhodes: { title: 'Lo-Fi Rhodes Đêm Muộn', sub: 'Hòa âm Maj9 ấm áp · Web Audio Hi-Fi' },
-      rain: { title: 'Mưa Đêm Ấm', sub: 'Không gian mưa rơi thư giãn · 0 KB' },
-      bowl432: { title: 'Tĩnh Lặng 432Hz', sub: 'Sóng âm hòa điệu cho Hơi thở & Kegel' },
+      piano: { title: 'Piano & Cello Ánh Nến', sub: 'Master ấm 128 kbps · -17.4 LUFS · Vòng lặp 2.5s mượt' },
+      rhodes: { title: 'Lo-Fi Rhodes Đêm Muộn', sub: '8 ô nhịp Maj9/m9 · Bass & giai điệu · Reverb stereo' },
+      rain: { title: 'Mưa Đêm Ấm (Stereo)', sub: 'Mưa 2 lớp nổi không gian · Điều biến gió dịu mắt' },
+      bowl432: { title: 'Tĩnh Lặng 432Hz', sub: 'Chuông xoay Tây Tạng · Đồng điệu nhịp thở 4–6' },
       custom: { title: 'Nhạc của hai đứa', sub: 'Tệp nhạc cá nhân từ thiết bị của bạn' }
     };
 
@@ -12122,7 +12822,39 @@
           bgm.ctx = new Ctx();
           bgm.masterGain = bgm.ctx.createGain();
           bgm.masterGain.gain.value = bgm.volume;
-          bgm.masterGain.connect(bgm.ctx.destination);
+          const comp = bgm.ctx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.knee.value = 18;
+          comp.ratio.value = 3;
+          comp.attack.value = 0.015;
+          comp.release.value = 0.25;
+          bgm.masterGain.connect(comp);
+          comp.connect(bgm.ctx.destination);
+          bgm.compressor = comp;
+
+          // Shared 2.8s algorithmic Velvet hall reverb (0 KB)
+          try {
+            const sr = bgm.ctx.sampleRate;
+            const len = Math.floor(sr * 2.8);
+            const ir = bgm.ctx.createBuffer(2, len, sr);
+            for (let ch = 0; ch < 2; ch++) {
+              const d = ir.getChannelData(ch);
+              let lp = 0;
+              for (let i = 0; i < len; i++) {
+                const env = Math.pow(1 - i / len, 2.35);
+                const white = (Math.random() * 2 - 1);
+                lp = lp * 0.72 + white * 0.28;
+                d[i] = lp * env * 0.55;
+              }
+            }
+            const rev = bgm.ctx.createConvolver();
+            rev.buffer = ir;
+            const revGain = bgm.ctx.createGain();
+            revGain.gain.value = 0.42;
+            rev.connect(revGain);
+            revGain.connect(bgm.masterGain);
+            bgm.reverb = rev;
+          } catch (e) { bgm.reverb = null; }
         }
       }
       if (bgm.ctx && bgm.ctx.state === 'suspended') bgm.ctx.resume();
@@ -12148,36 +12880,66 @@
     function startRainNoise(gainVal) {
       if (!bgm.ctx || !bgm.masterGain) return;
       if (!bgm.rainNode) {
-        const bufferSize = bgm.ctx.sampleRate * 2;
-        const buffer = bgm.ctx.createBuffer(1, bufferSize, bgm.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          data[i] = (lastOut + 0.02 * white) / 1.02;
-          lastOut = data[i];
-          data[i] *= 3.2;
+        const sr = bgm.ctx.sampleRate;
+        const len = sr * 4;
+        const buf = bgm.ctx.createBuffer(2, len, sr);
+        // Uncorrelated stereo pink/brown blend for spacious warm rain
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let b0 = 0, b1 = 0, b2 = 0, br = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            br = (br + 0.02 * w) / 1.02;
+            data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2) * 0.55 + br * 2.1));
+          }
         }
         const src = bgm.ctx.createBufferSource();
-        src.buffer = buffer;
+        src.buffer = buf;
         src.loop = true;
-        const filter = bgm.ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 850;
+
+        // Warm body layer
+        const bodyFilt = bgm.ctx.createBiquadFilter();
+        bodyFilt.type = 'lowpass';
+        bodyFilt.frequency.value = 620;
+        const bodyGain = bgm.ctx.createGain();
+        bodyGain.gain.value = 0.85;
+
+        // Soft airy raindrop sheen layer
+        const airFilt = bgm.ctx.createBiquadFilter();
+        airFilt.type = 'bandpass';
+        airFilt.frequency.value = 1950;
+        airFilt.Q.value = 0.65;
+        const airGain = bgm.ctx.createGain();
+        airGain.gain.value = 0.22;
+
+        // Gentle wind-swell LFO moving the rain sheen subtly
+        const lfo = bgm.ctx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.09;
+        const lfoAmt = bgm.ctx.createGain();
+        lfoAmt.gain.value = 420;
+        lfo.connect(lfoAmt);
+        lfoAmt.connect(airFilt.frequency);
+        lfo.start();
+
         const g = bgm.ctx.createGain();
         g.gain.value = 0.0001;
-        src.connect(filter);
-        filter.connect(g);
+
+        src.connect(bodyFilt); bodyFilt.connect(bodyGain); bodyGain.connect(g);
+        src.connect(airFilt); airFilt.connect(airGain); airGain.connect(g);
         g.connect(bgm.masterGain);
+        if (bgm.reverb) g.connect(bgm.reverb);
         src.start();
         bgm.rainNode = src;
         bgm.rainGain = g;
       }
       const now = bgm.ctx.currentTime;
       bgm.rainGain.gain.cancelScheduledValues(now);
-      bgm.rainGain.gain.linearRampToValueAtTime(Math.max(0.0001, gainVal), now + 0.8);
+      bgm.rainGain.gain.linearRampToValueAtTime(Math.max(0.0001, gainVal), now + 0.9);
     }
-
     function stopSynthTracks() {
       clearInterval(bgm.synthTimer);
       bgm.synthTimer = null;
@@ -12187,59 +12949,136 @@
 
     function startRhodesLoop() {
       if (!bgm.ctx || !bgm.masterGain) return;
-      const chords = [
-        [261.63, 329.63, 392.00, 493.88], // Cmaj7
-        [220.00, 261.63, 329.63, 392.00], // Am7
-        [174.61, 220.00, 261.63, 329.63], // Fmaj7
-        [196.00, 246.94, 293.66, 392.00]  // G6
+      const progression = [
+        { bass: 87.31,  notes: [174.61, 220.00, 261.63, 329.63, 392.00], mel: [523.25, 659.25] }, // Fmaj9
+        { bass: 82.41,  notes: [164.81, 196.00, 246.94, 293.66, 392.00], mel: [493.88, 587.33] }, // Em7add9
+        { bass: 73.42,  notes: [146.83, 174.61, 220.00, 261.63, 329.63], mel: [440.00, 523.25] }, // Dm9
+        { bass: 65.41,  notes: [164.81, 196.00, 246.94, 293.66],         mel: [392.00, 493.88] }, // Cmaj9
+        { bass: 116.54, notes: [174.61, 220.00, 233.08, 293.66],         mel: [466.16, 587.33] }, // Bbmaj7
+        { bass: 110.00, notes: [164.81, 196.00, 246.94, 261.63],         mel: [440.00, 493.88] }, // Am9
+        { bass: 98.00,  notes: [174.61, 196.00, 233.08, 293.66],         mel: [392.00, 466.16] }, // Gm9
+        { bass: 130.81, notes: [174.61, 220.00, 233.08, 293.66],         mel: [349.23, 392.00] }  // C13sus4
       ];
       let cIdx = 0;
+      const playVoice = (freq, start, dur, amp, panVal, isTine) => {
+        const osc = bgm.ctx.createOscillator();
+        const tine = bgm.ctx.createOscillator();
+        const filt = bgm.ctx.createBiquadFilter();
+        const g = bgm.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        tine.type = 'triangle';
+        tine.frequency.setValueAtTime(freq * (isTine ? 2 : 1.002), start);
+        const tineG = bgm.ctx.createGain();
+        tineG.gain.value = isTine ? 0.16 : 0.22;
+
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(isTine ? 1450 : 980, start);
+        filt.frequency.exponentialRampToValueAtTime(520, start + dur * 0.85);
+
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(amp, start + 0.09);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        osc.connect(filt);
+        tine.connect(tineG); tineG.connect(filt);
+        filt.connect(g);
+        if (bgm.ctx.createStereoPanner) {
+          const p = bgm.ctx.createStereoPanner();
+          p.pan.value = panVal;
+          g.connect(p);
+          p.connect(bgm.masterGain);
+          if (bgm.reverb) p.connect(bgm.reverb);
+          osc.onended = () => { try { osc.disconnect(); tine.disconnect(); tineG.disconnect(); filt.disconnect(); g.disconnect(); p.disconnect(); } catch (e) {} };
+        } else {
+          g.connect(bgm.masterGain);
+          if (bgm.reverb) g.connect(bgm.reverb);
+          osc.onended = () => { try { osc.disconnect(); tine.disconnect(); tineG.disconnect(); filt.disconnect(); g.disconnect(); } catch (e) {} };
+        }
+        osc.start(start); tine.start(start);
+        osc.stop(start + dur + 0.08); tine.stop(start + dur + 0.08);
+      };
+
       const playChord = () => {
         if (!bgm.playing || bgm.track !== 'rhodes' || !bgm.ctx) return;
         const now = bgm.ctx.currentTime;
-        chords[cIdx % chords.length].forEach((freq, i) => {
-          const osc = bgm.ctx.createOscillator();
-          const filt = bgm.ctx.createBiquadFilter();
-          const g = bgm.ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.06);
-          filt.type = 'lowpass';
-          filt.frequency.value = 950;
-          g.gain.setValueAtTime(0.0001, now + i * 0.06);
-          g.gain.linearRampToValueAtTime(0.045, now + i * 0.06 + 0.35);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 3.5);
-          osc.connect(filt);
-          filt.connect(g);
-          g.connect(bgm.masterGain);
-          osc.onended = () => {
-            try { osc.disconnect(); filt.disconnect(); g.disconnect(); } catch (e) {}
-          };
-          osc.start(now + i * 0.06);
-          osc.stop(now + i * 0.06 + 3.6);
+        const bar = progression[cIdx % progression.length];
+        // Warm sub-bass foundation
+        playVoice(bar.bass, now, 3.6, 0.065, 0, false);
+        // Humanized strummed chord voicings across stereo field
+        bar.notes.forEach((freq, i) => {
+          const spread = (i - (bar.notes.length - 1) / 2) * 0.22;
+          const jitter = Math.random() * 0.035;
+          playVoice(freq, now + i * 0.075 + jitter, 3.55, 0.036, spread, false);
+        });
+        // Delicate floating top melody notes
+        bar.mel.forEach((mf, j) => {
+          const delay = j === 0 ? 1.15 : 2.35;
+          playVoice(mf, now + delay + Math.random() * 0.06, 2.2, 0.022, j === 0 ? -0.35 : 0.35, true);
         });
         cIdx++;
       };
       playChord();
-      bgm.synthTimer = setInterval(playChord, 3750);
+      bgm.synthTimer = setInterval(playChord, 3850);
     }
-
     function startBowl432() {
       if (!bgm.ctx || !bgm.masterGain) return;
       const now = bgm.ctx.currentTime;
-      [216, 432, 648].forEach((freq, idx) => {
+      const bus = bgm.ctx.createGain();
+      bus.gain.setValueAtTime(0.0001, now);
+      bus.gain.linearRampToValueAtTime(1.0, now + 1.8);
+      bus.connect(bgm.masterGain);
+      if (bgm.reverb) bus.connect(bgm.reverb);
+
+      // Breathing 10-second LFO (sync with 4s inhale / 6s exhale calming rhythm)
+      const lfo = bgm.ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.1;
+      const lfoDepth = bgm.ctx.createGain();
+      lfoDepth.gain.value = 0.26;
+      const breathGain = bgm.ctx.createGain();
+      breathGain.gain.value = 0.78;
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(breathGain.gain);
+      breathGain.connect(bus);
+      lfo.start();
+      bgm.droneOscs.push(lfo);
+
+      // Organic slightly detuned harmonics for warm Tibetan bowl shimmer
+      [[216.0, 0.032], [216.6, 0.020], [432.0, 0.036], [433.1, 0.016], [648.0, 0.014], [864.0, 0.008]].forEach(([freq, amp]) => {
         const osc = bgm.ctx.createOscillator();
         const g = bgm.ctx.createGain();
         osc.type = 'sine';
         osc.frequency.value = freq;
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(idx === 1 ? 0.04 : 0.018, now + 1.4);
+        g.gain.value = amp;
         osc.connect(g);
-        g.connect(bgm.masterGain);
+        g.connect(breathGain);
         osc.start();
         bgm.droneOscs.push(osc);
       });
-    }
 
+      // Periodic soft singing-bowl strike every 13s ringing into stereo hall reverb
+      const strikeBowl = () => {
+        if (!bgm.playing || bgm.track !== 'bowl432' || !bgm.ctx) return;
+        const t = bgm.ctx.currentTime;
+        [[432, 0.048, 8.5], [1192, 0.016, 5.2], [1728, 0.008, 3.4]].forEach(([f, a, d]) => {
+          const o = bgm.ctx.createOscillator();
+          const og = bgm.ctx.createGain();
+          o.type = 'sine';
+          o.frequency.value = f;
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.linearRampToValueAtTime(a, t + 0.04);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(og);
+          og.connect(bus);
+          o.onended = () => { try { o.disconnect(); og.disconnect(); } catch (e) {} };
+          o.start(t);
+          o.stop(t + d + 0.05);
+        });
+      };
+      strikeBowl();
+      bgm.synthTimer = setInterval(strikeBowl, 13000);
+    }
     function duckBackgroundAudio() {
       if (!bgm.playing) return;
       if (bgm.audioEl && !bgm.audioEl.paused) {
@@ -12464,20 +13303,19 @@
     }
 
     // ==================== V3.2 iOS PWA STANDALONE & AUTO CACHE REFRESH ====================
-    const APP_VERSION = '6.0.5';
+    const APP_VERSION = '6.4.0';
 
     function setupIosPwaAndAutoUpdate() {
       // Remove extra left padding when NOT inside an embedded Canvas iframe (e.g. GitHub Pages / iOS Home Screen)
       const brandWrap = document.getElementById('header-brand-wrap');
       const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-      const isTopWindow = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
-      if (brandWrap && (isStandalone || isTopWindow)) {
-        brandWrap.classList.remove('pl-11');
+      if (brandWrap && isStandalone) {
+        brandWrap.classList.remove('pl-12', 'pl-11');
       }
 
       // Register Service Worker on http/https (GitHub Pages) for offline + auto cache-busting
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=5.0.2', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=6.4.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
           document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') reg.update().catch(() => {});
