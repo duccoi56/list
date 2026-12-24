@@ -1,6 +1,6 @@
 /* Chạm PWA Service Worker v6.6.0 — Hardened Cache + On-Demand Audio Cache */
-const CACHE_VERSION = 'cham-pwa-v6.7.0';
-const AUDIO_CACHE = 'cham-audio-v6.7.0';
+const CACHE_VERSION = 'cham-pwa-v6.9.0';
+const AUDIO_CACHE = 'cham-audio-v6.9.0';
 const CORE_ASSETS = [
   './',
   './index.html',
