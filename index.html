@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" onload="window.lucide&&window.lucide.createIcons()" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js';s.onload=function(){window.lucide&&window.lucide.createIcons()};document.head.appendChild(s)"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous" onload="window.lucide&&window.lucide.createIcons()" onerror="var s=document.createElement('script');s.crossOrigin='anonymous';s.src='https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js';s.onload=function(){window.lucide&&window.lucide.createIcons()};document.head.appendChild(s)"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -1312,7 +1312,7 @@
         </div>
 
         <div class="ios-card rounded-[24px] p-5 sm:p-6 space-y-3">
-          <h3 class="text-[16px] font-semibold">Aftercare — 15 phút quyết định lần sau</h3>
+          <h3 class="text-[16px] font-semibold">Aftercare — 10–15 phút vàng sau cuộc yêu</h3>
           <ul class="space-y-2 text-[13px] leading-relaxed text-[#33333A] dark:text-[#D8D8DE] list-disc list-inside">
             <li><strong>Ôm ít nhất 2 phút</strong> trước khi nói bất cứ điều gì về buổi vừa rồi. Không nhảy xuống giường, không mở điện thoại.</li>
             <li><strong>Nước ấm và khăn sạch</strong> — đưa cho nàng trước, tự mình sau. Hành động nhỏ này quan trọng hơn lời nói.</li>
@@ -2443,7 +2443,7 @@
               </div>
               <div>
                 <p class="text-[15px] font-medium">Phiên bản &amp; Làm mới bộ nhớ đệm</p>
-                <p id="pwa-version-label" class="text-xs text-[#8E8E93]">Chạm v6.1.0 · 28 tư thế</p>
+                <p id="pwa-version-label" class="text-xs text-[#8E8E93]">Chạm v6.9.2 · 28 tư thế</p>
               </div>
             </div>
             <button id="force-refresh-pwa-btn" type="button" class="shrink-0 text-xs font-semibold text-[#A63A4E] dark:text-[#E07A8E] px-3 py-1.5 rounded-full bg-[#A63A4E]/10 hover:bg-[#A63A4E]/15 transition-colors">
@@ -2893,7 +2893,7 @@
               <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 text-[#B87D32] dark:text-[#E8B874]"></i>
               <span>Ứng dụng được khóa nghiêm ngặt</span>
             </div>
-            <p>Vì lý do bảo mật tuyệt đối, nếu quên <strong>cả mã PIN 4 số lẫn Mã khôi phục 8 ký tự</strong>, bạn sẽ <strong>không thể mở hoặc vào ứng dụng</strong>.</p>
+            <p>Để bảo vệ quyền riêng tư trên thiết bị này, nếu quên <strong>cả mã PIN 4 số lẫn Mã khôi phục 8 ký tự</strong>, bạn sẽ <strong>không thể mở hoặc vào ứng dụng</strong>.</p>
           </div>
           <p class="text-[11.5px] text-[#6E6E73] dark:text-[#B5A3AE] leading-relaxed">
             Không có nút bỏ qua khóa bên trong ứng dụng để tránh người khác truy cập trái phép. Vui lòng tìm lại mã khôi phục đã chụp/chép khi bật PIN.
@@ -2990,7 +2990,7 @@
   <script>
     // ==================== DATA ====================
     const TIP_CATS = {"comm": {"label": "Giao tiếp", "cls": "bg-[#EEF4F0] dark:bg-[#1F3126] text-[#4F755C] dark:text-[#8EC29E]"}, "foreplay": {"label": "Dạo đầu", "cls": "bg-[#F7E7EA] dark:bg-[#3A1E26] text-[#A63A4E] dark:text-[#E898A8]"}, "pleasure": {"label": "Khoái cảm 18+", "cls": "bg-[#FBF2F4] dark:bg-[#3D1824] text-[#9B2F44] dark:text-[#F08C9F]"}, "ergo": {"label": "An toàn & Gối", "cls": "bg-[#FAF4E8] dark:bg-[#2F2418] text-[#8C5E22] dark:text-[#F0CFA0]"}, "health": {"label": "Sức khỏe", "cls": "bg-[#ECF2F7] dark:bg-[#1B2632] text-[#3B6491] dark:text-[#8BB8E8]"}, "warm": {"label": "Hâm nóng", "cls": "bg-[#F8EEF0] dark:bg-[#2F1F29] text-[#A63A4E] dark:text-[#E07A8E]"}};
-    const DAILY_TIPS = [{"id": "t01", "cat": "comm", "text": "Bàn về sở thích phòng ngủ vào một buổi chiều thư thái ngoài phòng ngủ — lúc cả hai không bị áp lực phải 'thực hành' ngay.", "why": "Tâm lý an toàn giúp hạ phòng vệ và tăng khả năng chia sẻ thật lòng (Basson).", "act": {"label": "Mở Thẻ câu hỏi", "tab": "interact", "sub": "interact:session_deck"}}, {"id": "t02", "cat": "comm", "text": "Thay câu 'Anh/em sai rồi' bằng công thức 2 vế: 'Em thích lúc..., nếu chậm lại một chút em sẽ thấy dễ chịu hơn.'", "why": "Phản hồi tích cực định hướng cơ thể tốt hơn nhiều so với phê bình."}, {"id": "t03", "cat": "comm", "text": "Đặt trước 1 từ tín hiệu nhẹ nhàng như 'vàng' (chậm lại) và 'đỏ' (dừng nghỉ uống nước) trước khi thử điều mới.", "why": "Biết mình luôn dừng được an toàn khiến cả hai dám thả lỏng sâu hơn.", "act": {"label": "Mở bảng YMN", "tab": "interact", "sub": "interact:ymn"}}, {"id": "t04", "cat": "comm", "text": "Khen cụ thể 1 chi tiết bạn thích ở đối phương ngay trước khi tắt đèn (mùi hương, giọng nói, cái chạm vai).", "why": "Lời khen cụ thể giảm tự ti hình thể và kích hoạt dopamine mong đợi."}, {"id": "t05", "cat": "comm", "text": "Khi một người nói 'tối nay hơi mệt', đáp lại bằng câu 'Cảm ơn đã nói thật, mình ôm nhau ngủ nhé' thay vì dỗi hay im lặng.", "why": "Giữ lòng tin cảm xúc giúp lần sau cả hai không phải giả vờ hay né tránh."}, {"id": "t06", "cat": "comm", "text": "Thống nhất 1 buổi/tuần chỉ chạm, mát-xa hoặc trò chuyện mà không đặt mục tiêu 'phải tới đích'.", "why": "Gỡ áp lực hiệu suất là chìa khóa phục hồi ham muốn tự nhiên (Masters & Johnson)."}, {"id": "t07", "cat": "comm", "text": "Thỉnh thoảng hỏi khẽ: 'Lực này vừa chưa hay mạnh hơn chút?' ngay lúc đổi vị trí hoặc nhịp độ.", "why": "Cơ thể thay đổi cảm giác theo từng phút — hỏi ngắn giữ hai người cùng tần số."}, {"id": "t08", "cat": "comm", "text": "Nam giới chia sẻ điều làm mình áp lực (mệt, sợ nhanh, phân tâm) giúp nữ hiểu đúng thay vì nghĩ 'anh hết yêu mình'.", "why": "Minh bạch giảm hiểu lầm hai chiều và hạ lo âu thành tích cho nam."}, {"id": "t09", "cat": "comm", "text": "Nữ giới đặt tay đối phương lên đúng chỗ và đúng nhịp mình thích thay vì chờ đoán ý.", "why": "Hệ thần kinh học qua phản hồi xúc giác nhanh gấp nhiều lần đoán lời."}, {"id": "t10", "cat": "comm", "text": "Gửi 1 tin nhắn ngắn giữa ngày không vội đòi hỏi: 'Tối nay em chỉ muốn ngồi tựa vai anh nghe nhạc.'", "why": "Ham muốn phản hồi (Nagoski) bắt đầu từ cảm giác được nghĩ tới từ ban ngày."}, {"id": "t11", "cat": "foreplay", "text": "Dành ít nhất 10–15 phút dạo đầu không vội tiến vào — tập trung vùng cổ, sau tai, eo và mặt trong đùi.", "why": "Mô cương dương và lưu lượng máu vùng chậu ở nữ cần thời gian ấm lên trọn vẹn."}, {"id": "t12", "cat": "foreplay", "text": "Bật chế độ Không làm phiền và úp điện thoại xa tầm tay ít nhất 30 phút trước khi lên giường.", "why": "Một tiếng thông báo đủ bật lại hệ thần kinh giao cảm và làm cụt hứng tức thì."}, {"id": "t13", "cat": "foreplay", "text": "Chỉnh đèn ngủ ánh vàng ấm hoặc nến thơm thay cho đèn trần trắng gắt trước khi thay đồ.", "why": "Ánh sáng dịu hạ sự tự soi xét ngoại hình và kích hoạt cảm giác an toàn.", "act": {"label": "Bật Ánh nến", "action": "warm_theme"}}, {"id": "t14", "cat": "foreplay", "text": "Giữ phòng ở mức mát dễ chịu (24–26°C) và đắp chăn mỏng — tránh vừa nóng bức vừa bí gió.", "why": "Nhiệt độ quá nóng hoặc quá lạnh đều khiến cơ thể khó duy trì sự tập trung."}, {"id": "t15", "cat": "foreplay", "text": "Bật nhạc nền âm lượng khoảng 30–40% (nghe vừa đủ che khoảng lặng nhưng không lấn tiếng thở).", "why": "Âm thanh nền ổn định giúp não buông lo toan công việc trong ngày.", "act": {"label": "Mở kho nhạc", "action": "open_audio"}}, {"id": "t16", "cat": "foreplay", "text": "Bắt đầu bằng 2 phút mát-xa lòng bàn tay hoặc da đầu chậm rãi trước khi chạm tới vùng nhạy cảm.", "why": "Vùng tay và da đầu chứa mật độ thụ thể thần kinh dày đặc, giải tỏa căng cơ rất nhanh."}, {"id": "t17", "cat": "foreplay", "text": "Đừng bỏ qua môi trường riêng tư khi sống chung nhà nhiều thế hệ: kiểm tra chốt cửa, đệm êm và nhạc nền che âm.", "why": "Nỗi lo bị nghe thấy là 'chiếc phanh' mạnh nhất ở nhiều gia đình Việt."}, {"id": "t18", "cat": "foreplay", "text": "Tắm nước ấm chung hoặc riêng 5 phút trước khi gần gũi — không chỉ sạch sẽ mà còn là bước 'tách khỏi vai trò ban ngày'.", "why": "Hương sữa tắm dịu và hơi nước ấm giúp giãn mạch và hạ nhịp tim tự nhiên."}, {"id": "t19", "cat": "foreplay", "text": "Đổi bối cảnh nhỏ cuối tuần: trải lại ga giường sạch, thay vỏ gối mới hoặc ngồi cạnh nhau bên sofa tối.", "why": "Sự mới mẻ nhẹ kích hoạt hệ thưởng dopamine mà không tốn kém.", "act": {"label": "Gợi ý hẹn hò", "tab": "interact", "sub": "interact:date_deck"}}, {"id": "t20", "cat": "foreplay", "text": "Giữ hơi thở chậm 4 giây hít vào – 6 giây thở ra trong 1 phút đầu ôm nhau.", "why": "Nhịp thở ra dài kích thích dây thần kinh phế vị, đưa cơ thể sang chế độ thư giãn.", "act": {"label": "Mở Thở 4–6", "tab": "skills", "sub": "skills:pelvic_kegel"}}, {"id": "t21", "cat": "pleasure", "text": "Khi kích thích bằng tay hoặc lưỡi, hãy bắt đầu bằng lực nhẹ như lướt lông vũ rồi mới tăng dần áp lực.", "why": "Đầu dây thần kinh âm vật rất nhạy — vào mạnh quá sớm dễ gây rát hoặc tê."}, {"id": "t22", "cat": "pleasure", "text": "Nếu đối phương đang thích nhịp hiện tại, giữ nguyên tốc độ và góc độ thay vì 'tăng tốc cho kịch tính'.", "why": "Thay đổi nhịp đột ngột ngay trước đỉnh là lỗi phổ biến nhất làm tụt cảm giác.", "act": {"label": "Xem Kỹ năng 18+", "tab": "skills", "sub": "skills:oral"}}, {"id": "t23", "cat": "pleasure", "text": "Tư thế đối mặt ép sát (CAT) giúp tạo ma sát trực tiếp lên vùng âm vật nhiều hơn so với ra vào nhanh.", "why": "Nghiên cứu lâm sàng ghi nhận CAT tăng đáng kể tỷ lệ đạt khoái cảm ở nữ.", "act": {"label": "Mở tư thế CAT", "pos": "pos1"}}, {"id": "t24", "cat": "pleasure", "text": "Đừng quên vùng đáy chậu và mặt dưới gốc dương vật ở nam khi dạo đầu bằng tay — thêm gel bôi trơn để trượt mượt.", "why": "Tay khô gây ma sát khó chịu; gel giúp giữ nhịp êm và dễ điều chỉnh lực.", "act": {"label": "Xem Tay & Ngón", "tab": "skills", "sub": "skills:manual"}}, {"id": "t25", "cat": "pleasure", "text": "Khi nam giới thấy gần chạm ngưỡng quá sớm, dừng hoàn toàn 15–20 giây, thả lỏng cơ sàn chậu và thở ra chậm.", "why": "Kỹ thuật dừng–nghỉ giúp hạ hưng phấn từ mức 8/10 về 5/10 để kéo dài tự nhiên."}, {"id": "t26", "cat": "pleasure", "text": "Thử luân phiên 3 nhịp chậm sâu – 1 nhịp giữ sát để tạo áp lực ấm mà không tốn sức.", "why": "Biên độ có điểm nhấn giúp cơ thể cảm nhận trọn vẹn hơn so với lặp đơn điệu."}, {"id": "t27", "cat": "pleasure", "text": "Mắt nhìn nhau ở khoảng cách gần trong 10 giây giữa cuộc giúp tăng cảm giác kết nối sâu hơn mọi kỹ thuật.", "why": "Giao tiếp mắt kích thích oxytocin và đồng bộ nhịp thở hai cơ thể.", "act": {"label": "Mở tư thế kết nối", "pos": "pos4"}}, {"id": "t28", "cat": "pleasure", "text": "Để một bàn tay tự do đặt nhẹ lên ngực, eo hoặc đùi đối phương khi đang ở tư thế từ phía sau.", "why": "Thêm 1 điểm chạm phụ giúp giữ cảm giác gần gũi thay vì chỉ cơ học."}, {"id": "t29", "cat": "pleasure", "text": "Với nữ, nếu sắp đạt đỉnh mà thấy hơi căng cứng chân, hãy thả lỏng hàm và thở ra thay vì nín thở gồng người.", "why": "Nín thở làm siết cứng sàn chậu và cản trở sóng co thắt khoái cảm tự nhiên."}, {"id": "t30", "cat": "pleasure", "text": "Sau khi một người lên đỉnh trước, dành 3–5 phút âu yếm chậm hoặc chuyển sang công cụ/tay để người kia trọn vẹn.", "why": "Khoái cảm hai chiều công bằng giúp cả hai mong chờ lần gần gũi tiếp theo."}, {"id": "t31", "cat": "pleasure", "text": "Dùng lời nói thì thầm ngắn, chân thật (nhắc lại điều đang thấy thích) thay vì câu thoại cứng nhắc kiểu phim.", "why": "Âm thanh giọng nói thật của bạn đời tác động mạnh đến vùng não cảm xúc."}, {"id": "t32", "cat": "pleasure", "text": "Đừng ép bản thân 'phải đạt đỉnh mỗi lần' — đôi khi một buổi tối ấm áp và thư giãn trọn vẹn đã là thành công.", "why": "Chấp nhận nhịp tự nhiên giúp giảm áp lực tâm lý và làm khoái cảm dễ quay lại hơn."}, {"id": "t33", "cat": "ergo", "text": "Kê 1 chiếc gối vừa dưới hông nữ trong tư thế nằm ngửa để xoay nhẹ khung chậu 15–20°.", "why": "Giảm tải thắt lưng và giúp góc tiếp xúc êm dịu, dễ chạm điểm nhạy cảm hơn."}, {"id": "t34", "cat": "ergo", "text": "Dùng gel bôi trơn gốc nước chuẩn pH (3.8–4.5) không hương liệu để giảm ma sát và bảo vệ hệ vi sinh.", "why": "Độ pH phù hợp tránh khô rát và giảm nguy cơ viêm nhiễm âm đạo.", "act": {"label": "Tra cứu gel pH", "tab": "skills", "sub": "skills:foreplay_cycle"}}, {"id": "t35", "cat": "ergo", "text": "Quy tắc bắt buộc: không chuyển tay, công cụ hay tiếp xúc trực tiếp từ vùng hậu môn sang âm đạo khi chưa rửa sạch.", "why": "Ngăn vi khuẩn đường ruột xâm nhập gây viêm tiết niệu (UTI) và viêm âm đạo."}, {"id": "t36", "cat": "ergo", "text": "Nếu dùng bao cao su latex, tuyệt đối tránh dầu dừa, dầu ăn hay gel gốc dầu — chỉ dùng gel gốc nước hoặc silicone.", "why": "Gốc dầu làm mủ cao su giòn và dễ rách chỉ trong vài phút."}, {"id": "t37", "cat": "ergo", "text": "Cắt và dũa mịn móng tay hai bàn tay trước buổi tối, rửa sạch bằng xà phòng dịu nhẹ.", "why": "Một vết xước li ti cũng làm đau rát kéo dài nhiều ngày và mất hoàn toàn hứng thú."}, {"id": "t38", "cat": "ergo", "text": "Khi bị mỏi cổ tay hoặc đau lưng dưới, ưu tiên tư thế nằm nghiêng tựa nhau (Spooning) thay vì cố gồng.", "why": "Giảm áp lực cột sống và giữ năng lượng cho cả hai.", "act": {"label": "Mở tư thế êm lưng", "pos": "pos3"}}, {"id": "t39", "cat": "ergo", "text": "Dành sẵn 1 khăn cotton mềm và 1 chai nước ấm cạnh đầu giường để vệ sinh nhẹ nhàng ngay sau cuộc.", "why": "Giữ phòng sạch gọn giúp tâm trí thoải mái và không phải bật dậy giữa lúc còn ấm."}, {"id": "t40", "cat": "ergo", "text": "Với đồ chơi/công cụ hỗ trợ chất liệu silicone, chỉ dùng gel gốc nước để tránh ăn mòn bề mặt.", "why": "Gel gốc silicone có thể làm hỏng lớp phủ mượt và gây tích tụ vi khuẩn.", "act": {"label": "Cẩm nang công cụ", "tab": "skills", "sub": "skills:foreplay_cycle"}}, {"id": "t41", "cat": "ergo", "text": "Khi thử tư thế gập sâu, luôn dừng trước biên độ tối đa 2 cm nếu thấy đau nhói bụng dưới.", "why": "Chạm mạnh cổ tử cung gây co thắt đau kéo dài — góc sâu không phải lúc nào cũng sướng hơn."}, {"id": "t42", "cat": "ergo", "text": "Nữ giới nên đi tiểu nhẹ trong vòng 15–30 phút sau khi quan hệ xâm nhập để làm sạch đường niệu.", "why": "Giảm rõ rệt nguy cơ nhiễm khuẩn đường tiết niệu (UTI) tái phát."}, {"id": "t43", "cat": "health", "text": "Tập Kegel đúng cách: không chỉ siết, mà cần dành đủ thời gian THẢ LỎNG hoàn toàn cơ sàn chậu giữa mỗi lần siết.", "why": "Cơ sàn chậu quá căng cũng gây đau rát và khó đạt đỉnh giống như cơ yếu.", "act": {"label": "Tự đánh giá Sàn chậu", "tab": "skills", "sub": "skills:pelvic_kegel"}}, {"id": "t44", "cat": "health", "text": "Ngủ đủ 7 tiếng có tác động trực tiếp tới testosterone ở nam và ham muốn tự nhiên ở nữ hơn mọi món 'bồi bổ'.", "why": "Thiếu ngủ mạn tính làm tăng cortisol và kìm hãm hormone sinh dục cả hai giới."}, {"id": "t45", "cat": "health", "text": "Tránh uống quá nhiều rượu bia trước giờ gần gũi: một ly nhỏ giúp thả lỏng, nhưng uống say làm giảm cương và tê cảm giác.", "why": "Cồn ức chế dẫn truyền thần kinh ngoại biên và làm mất độ nhạy xúc giác."}, {"id": "t46", "cat": "health", "text": "Một số thuốc trầm cảm (SSRI), thuốc huyết áp hoặc tránh thai nội tiết có thể làm giảm ham muốn — đừng tự trách mình.", "why": "Trao đổi với bác sĩ để đổi liều/nhóm thuốc thường cải thiện rõ rệt.", "act": {"label": "Tra cứu Thuốc", "tab": "skills", "sub": "skills:foreplay_cycle"}}, {"id": "t47", "cat": "health", "text": "Giai đoạn sau sinh, khô rát và giảm ham muốn do estrogen thấp + thiếu ngủ là bình thường — luôn ưu tiên gel & thời gian hồi phục.", "why": "Không ép tiến độ trước khi sàn chậu và tâm lý sẵn sàng (ACOG)."}, {"id": "t48", "cat": "health", "text": "Ở tuổi 40–55+, khô hạn ở nữ hoặc cương chậm hơn ở nam không phải 'hết thời' — chỉ cần kéo dài dạo đầu và thêm độ ẩm.", "why": "Hiểu thay đổi sinh lý giúp chuyển từ lo lắng sang chủ động thích nghi.", "act": {"label": "Xem Cẩm nang 40+", "tab": "discover", "sub": "discover:guides"}}, {"id": "t49", "cat": "health", "text": "Uống đủ nước trong ngày giúp niêm mạc cơ thể đủ ẩm tự nhiên, hỗ trợ cả dịch tiết âm đạo lẫn sức bền tuần hoàn.", "why": "Mất nước nhẹ cũng làm da và niêm mạc nhạy cảm hơn với ma sát."}, {"id": "t50", "cat": "health", "text": "Tập đi bộ nhanh, squat hoặc yoga mở hông 20 phút giúp tăng tuần hoàn máu vùng chậu rõ rệt sau vài tuần.", "why": "Lưu thông máu tốt là nền tảng của cả độ cương lẫn độ nhạy cảm điểm chạm."}, {"id": "t51", "cat": "health", "text": "Nếu đau rát kéo dài trên 2 tuần, chảy máu bất thường hoặc mất ham muốn đột ngột, hãy ghi nhật ký ngắn để đi khám.", "why": "Chẩn đoán sớm giúp xử lý dứt điểm viêm nhiễm hoặc rối loạn nội tiết.", "act": {"label": "Tóm tắt đi khám", "tab": "saved", "sub": "saved:library"}}, {"id": "t52", "cat": "health", "text": "Theo dõi chu kỳ kinh nguyệt giúp hai bạn hiểu những ngày nhạy cảm, dễ mệt (trước kỳ) và những ngày tràn đầy năng lượng.", "why": "Chọn đúng ngày giúp giảm áp lực cho nữ và tăng sự thấu hiểu ở nam."}, {"id": "t53", "cat": "warm", "text": "Ôm nhau yên lặng đủ 20 giây khi đi làm về trước khi nói đến chuyện cơm nước, con cái hay hóa đơn.", "why": "Khoảng thời gian tối thiểu để cơ thể hạ cortisol và bắt đầu tiết oxytocin."}, {"id": "t54", "cat": "warm", "text": "Đừng bỏ qua 10 phút sau cuộc (aftercare): vuốt nhẹ lưng, uống chung ly nước lọc và nói 1 câu ấm lòng.", "why": "Cơ thể đang ở trạng thái mở lòng nhất — chăm sóc lúc này tạo gắn kết bền sâu."}, {"id": "t55", "cat": "warm", "text": "Giữ thói quen 'nụ hôn 6 giây' mỗi sáng trước khi ra khỏi nhà thay vì chỉ hôn lướt 1 giây.", "why": "Đủ dài để cảm nhận sự hiện diện của bạn đời giữa guồng quay bận rộn (Gottman)."}, {"id": "t56", "cat": "warm", "text": "Lập 'Thực đơn gần gũi 3 mức' (Nhẹ: ôm & xem phim · Vừa: mát-xa · Sâu: buổi tối 18+) để những ngày mệt vẫn giữ kết nối.", "why": "Không phải tối nào cũng cần 'mức 3' mới là yêu thương.", "act": {"label": "Mở Thực đơn", "tab": "interact", "sub": "interact:date_deck"}}, {"id": "t57", "cat": "warm", "text": "Cười cùng nhau 1 chuyện vui vụn vặt trong ngày — sự hài hước nhẹ là chất xúc tác rất tốt trước khi lên giường.", "why": "Tiếng cười giải phóng endorphin và phá băng căng thẳng cực nhanh."}, {"id": "t58", "cat": "warm", "text": "Cứ sau mỗi 1–2 tuần, ghi lại 1 dòng vào Nhật ký gắn kết về điều làm hai bạn thấy thoải mái nhất gần đây.", "why": "Nhìn lại xu hướng thật giúp lặp lại điều hợp nhất với cả hai.", "act": {"label": "Mở Nhật ký", "tab": "saved", "sub": "saved:journal"}}, {"id": "t59", "cat": "warm", "text": "Ngồi tựa chân nhau trên sofa khi xem phim hoặc đọc sách — những cái chạm không mục đích giữ lửa lâu nhất.", "why": "Tách 'chạm' khỏi 'đòi hỏi' giúp cả hai luôn thấy an toàn khi lại gần."}, {"id": "t60", "cat": "warm", "text": "Hẹn hò ngắn 45 phút giữa tuần: chỉ một ly trà ấm, tắt điện thoại và hỏi nhau 'Tuần này điều gì làm em/anh nhẹ lòng nhất?'.", "why": "Sự kết nối cảm xúc ổn định ngoài phòng ngủ nuôi dưỡng ham muốn lâu dài."}, {"id": "t61", "cat": "comm", "sense": "mind", "stage": "newlywed", "text": "Trong năm đầu chung sống, đừng sợ nói 'mình mới thử lần đầu, cứ chậm thôi'.", "why": "Tâm thế tò mò thay vì kỳ vọng hoàn hảo giúp cả hai học nhịp cơ thể nhau rất nhanh."}, {"id": "t62", "cat": "foreplay", "sense": "touch", "stage": "newlywed", "text": "Thử bài tập 'bản đồ 3 vùng': lần lượt chạm nhẹ vai, lưng, eo trong 5 phút và cho nhau biết vùng nào dễ chịu nhất.", "why": "Tăng độ nhạy cảm xúc giác sớm tạo nền tảng khoái cảm lâu dài."}, {"id": "t63", "cat": "pleasure", "sense": "touch", "stage": "newlywed", "text": "Đừng vội thử đủ tư thế khó ngay tuần đầu — làm chủ 2–3 góc chạm êm dịu nhất trước.", "why": "Sự ăn ý về nhịp và góc quan trọng hơn số lượng tư thế (Masters & Johnson)."}, {"id": "t64", "cat": "comm", "sense": "audio", "stage": "newlywed", "text": "Gọi tên nhau hoặc nói 1 câu khen ngắn bằng giọng thì thầm thay vì im lặng suốt cuộc.", "why": "Phản hồi âm thanh giúp đối phương biết mình đang đi đúng hướng."}, {"id": "t65", "cat": "ergo", "sense": "touch", "stage": "newlywed", "text": "Chuẩn bị sẵn 1 tuýp gel gốc nước trong ngăn kéo phòng ngủ dù cả hai còn trẻ và khỏe.", "why": "Giảm ma sát trong những ngày mệt hoặc căng thẳng giúp cuộc yêu luôn êm ái."}, {"id": "t66", "cat": "warm", "sense": "visual", "stage": "newlywed", "text": "Mỗi tháng dành 1 tối 'hẹn hò như ngày đầu': ăn mặc gọn gàng, nói chuyện phiếm trước khi về phòng.", "why": "Nuôi dưỡng sự háo hức ban đầu thay vì để sinh hoạt thường nhật làm phẳng cảm xúc."}, {"id": "t67", "cat": "health", "sense": "mind", "stage": "newlywed", "text": "Thống nhất rõ biện pháp tránh thai khiến cả hai yên tâm 100% trước khi tăng nhịp gần gũi.", "why": "Nỗi lo có thai ngoài ý muốn là chiếc phanh thầm lặng cực mạnh ở cả nam lẫn nữ.", "act": {"label": "Tra cứu tránh thai", "tab": "skills", "sub": "skills:foreplay_cycle"}}, {"id": "t68", "cat": "pleasure", "sense": "visual", "stage": "newlywed", "text": "Dành vài giây ngắm nhau dưới ánh đèn vàng dịu thay vì vội tắt tối om.", "why": "Cảm giác được ngắm nhìn bằng ánh mắt dịu dàng tăng mạnh sự tự tin."}, {"id": "t69", "cat": "comm", "sense": "mind", "stage": "newlywed", "text": "Sau 1 buổi tối rất hợp ý, nhắc lại 1 điều bạn nhớ nhất vào sáng hôm sau.", "why": "Não ghi nhớ cảm xúc tích cực lâu hơn khi được củng cố bằng lời nói."}, {"id": "t70", "cat": "foreplay", "sense": "audio", "stage": "newlywed", "text": "Để 1 bản nhạc nền chậm quen thuộc làm 'tín hiệu' chuyển sang không gian riêng tư của hai đứa.", "why": "Phản xạ có điều kiện giúp cơ thể thư giãn nhanh ngay khi nghe giai điệu đầu tiên.", "act": {"label": "Mở kho nhạc", "action": "open_audio"}}, {"id": "t71", "cat": "ergo", "sense": "touch", "stage": "newlywed", "text": "Nếu nữ thấy hơi rát khi mới bắt đầu, dừng lại thêm 2–3 phút dạo đầu và gel — không cố 'vượt qua cơn đau'.", "why": "Chịu đau lặp lại khiến cơ sàn chậu tự co thắt phòng vệ cho những lần sau."}, {"id": "t72", "cat": "warm", "sense": "mind", "stage": "newlywed", "text": "Đặt quy tắc nhỏ: không mang chuyện tiền bạc, họ hàng hay công việc vào trên giường ngủ.", "why": "Giữ giường là nơi an toàn duy nhất cho nghỉ ngơi và gần gũi."}, {"id": "t73", "cat": "health", "sense": "touch", "stage": "postpartum", "text": "Khi mới sinh xong, quay lại gần gũi bắt đầu từ ôm, hôn và chạm bên ngoài trước — không ép xâm nhập sớm.", "why": "Cơ thể sau sinh cần thời gian phục hồi nội tiết và vết khâu/tầng sinh môn (ACOG)."}, {"id": "t74", "cat": "ergo", "sense": "touch", "stage": "postpartum", "text": "Luôn dùng nhiều gel gốc nước chuẩn pH trong giai đoạn cho con bú vì estrogen thấp gây khô hạn sinh lý.", "why": "Độ ẩm bổ sung giảm rát hoàn toàn và bảo vệ niêm mạc nhạy cảm."}, {"id": "t75", "cat": "comm", "sense": "mind", "stage": "postpartum", "text": "Nói thẳng cảm giác 'bị chạm quá nhiều cả ngày' (touched out) để bạn đời hiểu bạn cần 15 phút nghỉ trước khi ôm.", "why": "Giảm áp lực giúp nữ chủ động tìm lại sự gần gũi khi cơ thể thật sự sẵn sàng."}, {"id": "t76", "cat": "warm", "sense": "mind", "stage": "postpartum", "text": "Một lời khen 'em/anh hôm nay vất vả rồi' kèm việc chủ động dọn bình sữa đáng giá hơn mọi màn dạo đầu hoa mỹ.", "why": "Chia sẻ gánh nặng thực tế là cách mở 'chiếc ga' hiệu quả nhất với bố mẹ bỉm."}, {"id": "t77", "cat": "foreplay", "sense": "audio", "stage": "postpartum", "text": "Tận dụng giấc ngủ trưa hoặc tối sớm 20 phút của bé thay vì cố chờ đến 11 giờ đêm khi cả hai kiệt sức.", "why": "Gần gũi lúc còn tỉnh táo cho chất lượng kết nối tốt hơn nhiều lúc buồn ngủ."}, {"id": "t78", "cat": "ergo", "sense": "touch", "stage": "postpartum", "text": "Ưu tiên tư thế nằm nghiêng (Spooning) hoặc nữ ở trên để tự kiểm soát hoàn toàn độ sâu sau sinh.", "why": "Tránh áp lực trực tiếp lên vùng bụng, vết mổ và khớp lưng yếu.", "act": {"label": "Mở tư thế sau sinh", "pos": "pos9"}}, {"id": "t79", "cat": "health", "sense": "mind", "stage": "postpartum", "text": "Nếu thấy đau vùng vết khâu hoặc rò rỉ nước tiểu khi cười/ho, nên tập phục hồi sàn chậu hoặc khám chuyên khoa.", "why": "Sàn chậu sau sinh phục hồi rất tốt khi được hướng dẫn đúng bài.", "act": {"label": "Tự đánh giá Sàn chậu", "tab": "skills", "sub": "skills:pelvic_kegel"}}, {"id": "t80", "cat": "warm", "sense": "touch", "stage": "postpartum", "text": "Không cần 1 tiếng — đôi khi một buổi mát-xa vai 7 phút và cái ôm ấm đã đủ giữ lửa trong năm đầu có con.", "why": "Duy trì thói quen gần gũi nhẹ giúp cả hai không bị xa cách thành 'bạn cùng nhà'."}, {"id": "t81", "cat": "comm", "sense": "audio", "stage": "postpartum", "text": "Hẹn trước 1 khung giờ 'của hai đứa' với ông bà hoặc nhau vào cuối tuần để tâm trí thật sự thả lỏng.", "why": "Sự dự đoán an toàn giúp ham muốn có thời gian tích tụ từ trước."}, {"id": "t82", "cat": "pleasure", "sense": "touch", "stage": "postpartum", "text": "Tập trung lại vùng vai, cổ, tai và môi nếu vùng ngực đang nhạy cảm hoặc căng sữa.", "why": "Tránh vùng đang khó chịu giúp nữ hoàn toàn thả lỏng khi gần gũi."}, {"id": "t83", "cat": "health", "sense": "mind", "stage": "postpartum", "text": "Giấc ngủ chập chờn kéo dài khiến ham muốn giảm mạnh ở cả bố lẫn mẹ — thay phiên nhau ngủ bù 1 đêm/tuần.", "why": "Chỉ thêm 90 phút ngủ sâu cũng cải thiện rõ tâm trạng và hormone."}, {"id": "t84", "cat": "foreplay", "sense": "visual", "stage": "postpartum", "text": "Cất gọn đồ chơi, bỉm sữa khỏi tầm mắt trên giường hoặc phủ 1 tấm chăn mỏng gọn gàng trước giờ riêng tư.", "why": "Giảm 'nhiễu thị giác' giúp não chuyển nhanh từ vai trò phụ huynh sang bạn đời."}, {"id": "t85", "cat": "health", "sense": "mind", "stage": "midlife", "text": "Ở tuổi 40+, kéo dài thời gian dạo đầu gấp đôi so với thời 20 là điều bình thường và thậm chí sâu sắc hơn.", "why": "Lưu lượng máu và độ ẩm phản ứng chậm hơn nhưng độ gắn kết cảm xúc lại cao hơn."}, {"id": "t86", "cat": "ergo", "sense": "touch", "stage": "midlife", "text": "Kê gối hỗ trợ dưới đầu gối hoặc hông để giảm mỏi khớp gối, thắt lưng trong mọi tư thế.", "why": "Thoải mái xương khớp giúp hai bạn duy trì cuộc yêu trọn vẹn không ngắt quãng."}, {"id": "t87", "cat": "health", "sense": "mind", "stage": "midlife", "text": "Với nam tuổi 40+, nếu độ cương không nhanh như trước, đừng hoảng — chuyển sang chạm chậm không áp lực rồi để cơ thể bắt nhịp.", "why": "Lo lắng vì 1 lần chậm là nguyên nhân chính khiến vòng xoáy áp lực kéo dài."}, {"id": "t88", "cat": "ergo", "sense": "touch", "stage": "midlife", "text": "Nếu nữ bước vào tiền mãn kinh và khô rát rõ rệt, kết hợp gel gốc nước với dưỡng ẩm âm đạo định kỳ.", "why": "Chăm sóc mô niêm mạc đều đặn giúp giảm hẳn cảm giác rát và sợ gần gũi.", "act": {"label": "Xem Cẩm nang 40+", "tab": "discover", "sub": "discover:guides"}}, {"id": "t89", "cat": "warm", "sense": "audio", "stage": "midlife", "text": "Kể lại 1 kỷ niệm hẹn hò vui thời mới yêu khi cả hai đang ngồi uống trà tối.", "why": "Ký ức tích cực chung đánh thức lại nét quyến rũ quen thuộc và tiếng cười."}, {"id": "t90", "cat": "pleasure", "sense": "touch", "stage": "midlife", "text": "Tập trung vào sự chậm rãi, toàn thân và hơi ấm da thịt thay vì chạy theo tốc độ hay sức bền.", "why": "Khoái cảm tuổi trưởng thành sâu nhất khi ưu tiên cảm nhận hơn hiệu suất."}, {"id": "t91", "cat": "health", "sense": "mind", "stage": "midlife", "text": "Khám định kỳ huyết áp, đường huyết, mỡ máu và nội tiết — chúng tác động trực tiếp tới sinh lý cả nam và nữ.", "why": "Sức khỏe tim mạch tốt là nền tảng của tuần hoàn vùng chậu khỏe mạnh."}, {"id": "t92", "cat": "comm", "sense": "audio", "stage": "midlife", "text": "Đừng ngại nói thật về cơn bốc hỏa, đau khớp hay mệt mỏi — hai bạn là đồng đội của nhau qua mỗi giai đoạn.", "why": "Thấu hiểu cơ thể thay đổi giữ sự tôn trọng và ham muốn bền lâu."}, {"id": "t93", "cat": "foreplay", "sense": "visual", "stage": "midlife", "text": "Dành thêm thời gian mát-xa ấm với tinh dầu loãng an toàn cho vai, lưng và bắp chân (tránh vùng kín).", "why": "Giãn cơ và làm ấm toàn thân giúp giảm rõ cảm giác cứng khớp buổi tối."}, {"id": "t94", "cat": "pleasure", "sense": "touch", "stage": "midlife", "text": "Cân nhắc thêm công cụ rung dịu ngoài da (đạt chuẩn silicone y tế) để hỗ trợ kích thích nhanh hơn khi cần.", "why": "Là trợ thủ y khoa bình thường giúp cả hai dễ đạt đỉnh và giảm mỏi tay.", "act": {"label": "Cẩm nang công cụ", "tab": "skills", "sub": "skills:foreplay_cycle"}}, {"id": "t95", "cat": "warm", "sense": "mind", "stage": "midlife", "text": "Chủ động tạo 'lịch hẹn buổi sáng cuối tuần' khi năng lượng cơ thể và testosterone ở mức cao nhất.", "why": "Nhiều cặp đôi 40+ thấy buổi sáng thoải mái và dồi dào sinh lực hơn tối muộn."}, {"id": "t96", "cat": "ergo", "sense": "touch", "stage": "midlife", "text": "Ưu tiên tư thế có điểm tựa vững (mép giường, tựa đầu giường) để đỡ mỏi vai và tay.", "why": "Điểm tựa tốt cho phép giữ góc chạm ổn định mà không tốn nhiều sức.", "act": {"label": "Mở tư thế tựa vững", "pos": "pos21"}}, {"id": "t97", "cat": "foreplay", "sense": "mind", "stage": "busy", "text": "Thử nghi thức '10 phút hạ cánh': thay đồ ở nhà, uống nước ấm, thở chậm 4–6 trước khi nghĩ tới bất cứ việc gì khác.", "why": "Cơ thể đang ở chế độ chạy deadline sẽ không thể bật ngay sang gần gũi."}, {"id": "t98", "cat": "comm", "sense": "mind", "stage": "busy", "text": "Nếu cả tuần quá bận, hẹn trước một khung giờ 30 phút tối thứ Sáu — không phải mất lãng mạn mà là ưu tiên nhau.", "why": "Lên lịch giúp hai bạn có tâm lý chờ đón thay vì luôn rơi vào cuối ngày kiệt sức."}, {"id": "t99", "cat": "warm", "sense": "audio", "stage": "busy", "text": "Dành 3 phút hỏi nhau: 'Hôm nay điều gì làm em/anh nặng đầu nhất?' rồi chỉ lắng nghe, không vội khuyên.", "why": "Khi cảm thấy được lắng nghe, áp lực tâm lý hạ nhanh và sự gần gũi tự quay lại."}, {"id": "t100", "cat": "foreplay", "sense": "audio", "stage": "busy", "text": "Bật chế độ *Đọc & Ánh nến* kèm nhạc Guitar trầm để tách biệt hẳn không gian phòng ngủ với bàn làm việc.", "why": "Tạo ranh giới giác quan rõ ràng giúp não dễ 'tắt công việc'.", "act": {"label": "Bật Ánh nến", "action": "warm_theme"}}, {"id": "t101", "cat": "pleasure", "sense": "touch", "stage": "busy", "text": "Những tối mệt nhưng vẫn muốn kết nối, thử nằm ôm sát và kích thích tay/miệng nhẹ không cần xâm nhập.", "why": "Ít tốn sức lực nhưng vẫn mang lại cảm giác được yêu trọn vẹn."}, {"id": "t102", "cat": "health", "sense": "mind", "stage": "busy", "text": "Hạn chế lướt tin tức hoặc mạng xã hội ngay trước khi đi ngủ — thay bằng 10 phút đọc sách hoặc nghe nhạc.", "why": "Ánh sáng xanh và tin căng thẳng ức chế melatonin lẫn hứng thú buổi tối."}, {"id": "t103", "cat": "ergo", "sense": "touch", "stage": "busy", "text": "Chuẩn bị góc đầu giường gọn gàng (khăn mềm, gel, nước uống) để không phải lục tìm làm đứt mạch cảm xúc.", "why": "Giảm ma sát chuẩn bị giúp giữ liền mạch sự thư giãn."}, {"id": "t104", "cat": "comm", "sense": "audio", "stage": "busy", "text": "Một câu 'tối nay mình chỉ cần ôm nhau 15 phút cũng đủ vui' giúp người kia trút hẳn gánh nặng phải cố.", "why": "Áp lực biến mất thường lại là lúc cảm xúc tự nhiên nảy nở nhanh nhất."}, {"id": "t105", "cat": "warm", "sense": "visual", "stage": "busy", "text": "Để lại 1 mẩu giấy nhỏ hoặc tin nhắn cảm ơn vì điều đối phương đã làm trong tuần.", "why": "Cảm giác được ghi nhận nuôi dưỡng lòng thiện cảm giữa nhịp sống gấp."}, {"id": "t106", "cat": "health", "sense": "mind", "stage": "busy", "text": "Vận động nhẹ 15 phút buổi chiều giúp giảm cortisol tồn đọng suốt ngày làm việc bàn giấy.", "why": "Xả căng thẳng thể chất giúp cơ thể nhạy cảm hơn với cái chạm buổi tối."}, {"id": "t107", "cat": "pleasure", "sense": "audio", "stage": "busy", "text": "Giữ nhịp thở chung với bạn đời (hít vào cùng lúc, thở ra cùng lúc) trong 1 phút nằm cạnh nhau.", "why": "Đồng bộ nhịp thở làm dịu hệ thần kinh tự chủ của cả hai cực nhanh."}, {"id": "t108", "cat": "warm", "sense": "mind", "stage": "busy", "text": "Chủ động tham gia Thử thách 14 ngày gỡ kiệt sức khi hai bạn cảm thấy 'hơi nguội' vì công việc.", "why": "Các bước nhỏ 5 phút mỗi ngày dễ duy trì hơn mọi kế hoạch lớn.", "act": {"label": "Mở Thử thách", "tab": "interact", "sub": "interact:challenges"}}, {"id": "t109", "cat": "foreplay", "sense": "visual", "stage": "rekindle", "text": "Thử 1 buổi hẹn tại nhà khác ngày thường: thắp 1 cây nến, thay áo ngủ mới và tắt TV hoàn toàn.", "why": "Thay đổi nhỏ về thị giác làm mới cảm nhận về người bạn đời quen thuộc."}, {"id": "t110", "cat": "pleasure", "sense": "touch", "stage": "rekindle", "text": "Đổi vai trò chủ động cho một buổi tối: người thường đợi hãy thử mở lời và dẫn nhịp trước.", "why": "Sự bất ngờ tích cực kích hoạt lại hệ thưởng dopamine."}, {"id": "t111", "cat": "comm", "sense": "mind", "stage": "rekindle", "text": "Cùng chơi 1 lượt 'Yes / Maybe / No' riêng tư — ngay cả cặp đôi 10 năm vẫn bất ngờ vì những điều mới.", "why": "Khám phá lại mong muốn hiện tại thay vì nghĩ đối phương vẫn giống 5 năm trước.", "act": {"label": "Mở bảng YMN", "tab": "interact", "sub": "interact:ymn"}}, {"id": "t112", "cat": "pleasure", "sense": "touch", "stage": "rekindle", "text": "Thử 'chậm gấp đôi': dành trọn 20 phút cho những cái chạm tay không mục đích (Sensate Focus).", "why": "Làm mới bản đồ cảm giác trên làn da khi hai bạn đã quá quen nhịp cũ.", "act": {"label": "Mở Thực đơn", "tab": "interact", "sub": "interact:date_deck"}}, {"id": "t113", "cat": "foreplay", "sense": "audio", "stage": "rekindle", "text": "Đổi sang bài nhạc nền mới — ví dụ *Downtempo Nhung Mềm* hoặc *Cello & Harp* thay cho không gian im lặng.", "why": "Âm nhạc mới tạo ngay bầu không khí khác biệt trong 10 giây đầu.", "act": {"label": "Mở kho nhạc", "action": "open_audio"}}, {"id": "t114", "cat": "pleasure", "sense": "visual", "stage": "rekindle", "text": "Thử chọn 1 tư thế trong danh sách *Muốn thử* mà hai bạn chưa từng làm và cùng đánh giá sao sau đó.", "why": "Biến việc khám phá thành trải nghiệm vui vẻ không áp lực."}, {"id": "t115", "cat": "comm", "sense": "audio", "stage": "rekindle", "text": "Hỏi nhau: 'Có kiểu chạm hay nụ hôn nào trước đây hai đứa hay làm mà lâu rồi mình quên mất không?'", "why": "Đánh thức lại những ký ức khoái cảm đã có sẵn là cách hâm nóng dễ nhất."}, {"id": "t116", "cat": "warm", "sense": "mind", "stage": "rekindle", "text": "Giữ lại chút bí mật nhẹ trong ngày: một tin nhắn gợi nhớ tối nay hai đứa có hẹn riêng.", "why": "Khoảng thời gian chờ đợi là chất xúc tác mạnh cho ham muốn phản hồi."}, {"id": "t117", "cat": "pleasure", "sense": "touch", "stage": "rekindle", "text": "Khám phá 1 vùng nhạy cảm ít được chú ý (mặt trong cổ tay, hõm sau đầu gối, gáy, sườn hông).", "why": "Mở rộng vùng cảm giác giúp cuộc yêu bớt đi vào lối mòn."}, {"id": "t118", "cat": "ergo", "sense": "visual", "stage": "rekindle", "text": "Dành riêng 1 buổi chiều cuối tuần ở không gian mới (khách sạn gần nhà hoặc phòng ngủ đã dọn mới tinh).", "why": "Thoát khỏi môi trường việc nhà giúp cả hai có cảm giác tự do như đi trăng mật."}, {"id": "t119", "cat": "warm", "sense": "touch", "stage": "rekindle", "text": "Dành 5 phút nắm tay nhau yên lặng sau cuộc yêu để nhắc nhau 1 điều bạn thấy biết ơn ở người kia.", "why": "Nuôi dưỡng sự gắn bó cảm xúc bền sâu song song với sự mới mẻ."}, {"id": "t120", "cat": "comm", "sense": "mind", "stage": "rekindle", "text": "Chấp nhận rằng ham muốn lên xuống theo từng mùa của cuộc sống — điều quan trọng là cả hai luôn chọn quay về với nhau.", "why": "Bình thường hóa nhịp tự nhiên giúp giảm căng thẳng và giữ tình cảm vững vàng dài lâu."}];
+    const DAILY_TIPS = [{"id": "t01", "cat": "comm", "text": "Bàn về sở thích phòng ngủ vào một buổi chiều thư thái ngoài phòng ngủ — lúc cả hai không bị áp lực phải 'thực hành' ngay.", "why": "Tâm lý an toàn giúp hạ phòng vệ và tăng khả năng chia sẻ thật lòng (Basson).", "act": {"label": "Mở Thẻ câu hỏi", "tab": "interact", "sub": "interact:session_deck"}}, {"id": "t02", "cat": "comm", "text": "Thay câu 'Anh/em sai rồi' bằng công thức 2 vế: 'Em thích lúc..., nếu chậm lại một chút em sẽ thấy dễ chịu hơn.'", "why": "Phản hồi tích cực định hướng cơ thể tốt hơn nhiều so với phê bình."}, {"id": "t03", "cat": "comm", "text": "Đặt trước 1 từ tín hiệu nhẹ nhàng như 'vàng' (chậm lại) và 'đỏ' (dừng nghỉ uống nước) trước khi thử điều mới.", "why": "Biết mình luôn dừng được an toàn khiến cả hai dám thả lỏng sâu hơn.", "act": {"label": "Mở bảng YMN", "tab": "interact", "sub": "interact:ymn"}}, {"id": "t04", "cat": "comm", "text": "Khen cụ thể 1 chi tiết bạn thích ở đối phương ngay trước khi tắt đèn (mùi hương, giọng nói, cái chạm vai).", "why": "Lời khen cụ thể giảm tự ti hình thể và kích hoạt dopamine mong đợi."}, {"id": "t05", "cat": "comm", "text": "Khi một người nói 'tối nay hơi mệt', đáp lại bằng câu 'Cảm ơn đã nói thật, mình ôm nhau ngủ nhé' thay vì dỗi hay im lặng.", "why": "Giữ lòng tin cảm xúc giúp lần sau cả hai không phải giả vờ hay né tránh."}, {"id": "t06", "cat": "comm", "text": "Thống nhất 1 buổi/tuần chỉ chạm, mát-xa hoặc trò chuyện mà không đặt mục tiêu 'phải tới đích'.", "why": "Gỡ áp lực hiệu suất là chìa khóa phục hồi ham muốn tự nhiên (Masters & Johnson)."}, {"id": "t07", "cat": "comm", "text": "Thỉnh thoảng hỏi khẽ: 'Lực này vừa chưa hay mạnh hơn chút?' ngay lúc đổi vị trí hoặc nhịp độ.", "why": "Cơ thể thay đổi cảm giác theo từng phút — hỏi ngắn giữ hai người cùng tần số."}, {"id": "t08", "cat": "comm", "text": "Nam giới chia sẻ điều làm mình áp lực (mệt, sợ nhanh, phân tâm) giúp nữ hiểu đúng thay vì nghĩ 'anh hết yêu mình'.", "why": "Minh bạch giảm hiểu lầm hai chiều và hạ lo âu thành tích cho nam."}, {"id": "t09", "cat": "comm", "text": "Nữ giới đặt tay đối phương lên đúng chỗ và đúng nhịp mình thích thay vì chờ đoán ý.", "why": "Hệ thần kinh học qua phản hồi xúc giác nhanh gấp nhiều lần đoán lời."}, {"id": "t10", "cat": "comm", "text": "Gửi 1 tin nhắn ngắn giữa ngày không vội đòi hỏi: 'Tối nay em chỉ muốn ngồi tựa vai anh nghe nhạc.'", "why": "Ham muốn phản hồi (Nagoski) bắt đầu từ cảm giác được nghĩ tới từ ban ngày."}, {"id": "t11", "cat": "foreplay", "text": "Dành ít nhất 10–15 phút dạo đầu không vội tiến vào — tập trung vùng cổ, sau tai, eo và mặt trong đùi.", "why": "Mô cương dương và lưu lượng máu vùng chậu ở nữ cần thời gian ấm lên trọn vẹn."}, {"id": "t12", "cat": "foreplay", "text": "Bật chế độ Không làm phiền và úp điện thoại xa tầm tay ít nhất 30 phút trước khi lên giường.", "why": "Một tiếng thông báo đủ bật lại hệ thần kinh giao cảm và làm cụt hứng tức thì."}, {"id": "t13", "cat": "foreplay", "text": "Chỉnh đèn ngủ ánh vàng ấm hoặc nến thơm thay cho đèn trần trắng gắt trước khi thay đồ.", "why": "Ánh sáng dịu hạ sự tự soi xét ngoại hình và kích hoạt cảm giác an toàn.", "act": {"label": "Bật Ánh nến", "action": "warm_theme"}}, {"id": "t14", "cat": "foreplay", "text": "Giữ phòng ở mức mát dễ chịu (24–26°C) và đắp chăn mỏng — tránh vừa nóng bức vừa bí gió.", "why": "Nhiệt độ quá nóng hoặc quá lạnh đều khiến cơ thể khó duy trì sự tập trung."}, {"id": "t15", "cat": "foreplay", "text": "Bật nhạc nền âm lượng khoảng 30–40% (nghe vừa đủ che khoảng lặng nhưng không lấn tiếng thở).", "why": "Âm thanh nền ổn định giúp não buông lo toan công việc trong ngày.", "act": {"label": "Mở kho nhạc", "action": "open_audio"}}, {"id": "t16", "cat": "foreplay", "text": "Bắt đầu bằng 2 phút mát-xa lòng bàn tay hoặc da đầu chậm rãi trước khi chạm tới vùng nhạy cảm.", "why": "Vùng tay và da đầu chứa mật độ thụ thể thần kinh dày đặc, giải tỏa căng cơ rất nhanh."}, {"id": "t17", "cat": "foreplay", "text": "Đừng bỏ qua môi trường riêng tư khi sống chung nhà nhiều thế hệ: kiểm tra chốt cửa, đệm êm và nhạc nền che âm.", "why": "Nỗi lo bị nghe thấy là 'chiếc phanh' mạnh nhất ở nhiều gia đình Việt."}, {"id": "t18", "cat": "foreplay", "text": "Tắm nước ấm chung hoặc riêng 5 phút trước khi gần gũi — không chỉ sạch sẽ mà còn là bước 'tách khỏi vai trò ban ngày'.", "why": "Hương sữa tắm dịu và hơi nước ấm giúp giãn mạch và hạ nhịp tim tự nhiên."}, {"id": "t19", "cat": "foreplay", "text": "Đổi bối cảnh nhỏ cuối tuần: trải lại ga giường sạch, thay vỏ gối mới hoặc ngồi cạnh nhau bên sofa tối.", "why": "Sự mới mẻ nhẹ kích hoạt hệ thưởng dopamine mà không tốn kém.", "act": {"label": "Gợi ý hẹn hò", "tab": "interact", "sub": "interact:session_deck", "scroll": "sec-date-deck"}}, {"id": "t20", "cat": "foreplay", "text": "Giữ hơi thở chậm 4 giây hít vào – 6 giây thở ra trong 1 phút đầu ôm nhau.", "why": "Nhịp thở ra dài kích thích dây thần kinh phế vị, đưa cơ thể sang chế độ thư giãn.", "act": {"label": "Mở Thở 4–6", "tab": "skills", "sub": "skills:trainer", "trainerMode": "breath", "scroll": "trainer-badge"}}, {"id": "t21", "cat": "pleasure", "text": "Khi kích thích bằng tay hoặc lưỡi, hãy bắt đầu bằng lực nhẹ như lướt lông vũ rồi mới tăng dần áp lực.", "why": "Đầu dây thần kinh âm vật rất nhạy — vào mạnh quá sớm dễ gây rát hoặc tê."}, {"id": "t22", "cat": "pleasure", "text": "Nếu đối phương đang thích nhịp hiện tại, giữ nguyên tốc độ và góc độ thay vì 'tăng tốc cho kịch tính'.", "why": "Thay đổi nhịp đột ngột ngay trước đỉnh là lỗi phổ biến nhất làm tụt cảm giác.", "act": {"label": "Xem Kỹ năng 18+", "tab": "skills", "sub": "skills:oral"}}, {"id": "t23", "cat": "pleasure", "text": "Tư thế đối mặt ép sát (CAT) giúp tạo ma sát trực tiếp lên vùng âm vật nhiều hơn so với ra vào nhanh.", "why": "Nghiên cứu lâm sàng ghi nhận CAT tăng đáng kể tỷ lệ đạt khoái cảm ở nữ.", "act": {"label": "Mở tư thế CAT", "pos": "pos1"}}, {"id": "t24", "cat": "pleasure", "text": "Đừng quên vùng đáy chậu và mặt dưới gốc dương vật ở nam khi dạo đầu bằng tay — thêm gel bôi trơn để trượt mượt.", "why": "Tay khô gây ma sát khó chịu; gel giúp giữ nhịp êm và dễ điều chỉnh lực.", "act": {"label": "Xem Tay & Ngón", "tab": "skills", "sub": "skills:manual"}}, {"id": "t25", "cat": "pleasure", "text": "Khi nam giới thấy gần chạm ngưỡng quá sớm, dừng hoàn toàn 15–20 giây, thả lỏng cơ sàn chậu và thở ra chậm.", "why": "Kỹ thuật dừng–nghỉ giúp hạ hưng phấn từ mức 8/10 về 5/10 để kéo dài tự nhiên."}, {"id": "t26", "cat": "pleasure", "text": "Thử luân phiên 3 nhịp chậm sâu – 1 nhịp giữ sát để tạo áp lực ấm mà không tốn sức.", "why": "Biên độ có điểm nhấn giúp cơ thể cảm nhận trọn vẹn hơn so với lặp đơn điệu."}, {"id": "t27", "cat": "pleasure", "text": "Mắt nhìn nhau ở khoảng cách gần trong 10 giây giữa cuộc giúp tăng cảm giác kết nối sâu hơn mọi kỹ thuật.", "why": "Giao tiếp mắt kích thích oxytocin và đồng bộ nhịp thở hai cơ thể.", "act": {"label": "Mở tư thế kết nối", "pos": "pos4"}}, {"id": "t28", "cat": "pleasure", "text": "Để một bàn tay tự do đặt nhẹ lên ngực, eo hoặc đùi đối phương khi đang ở tư thế từ phía sau.", "why": "Thêm 1 điểm chạm phụ giúp giữ cảm giác gần gũi thay vì chỉ cơ học."}, {"id": "t29", "cat": "pleasure", "text": "Với nữ, nếu sắp đạt đỉnh mà thấy hơi căng cứng chân, hãy thả lỏng hàm và thở ra thay vì nín thở gồng người.", "why": "Nín thở làm siết cứng sàn chậu và cản trở sóng co thắt khoái cảm tự nhiên."}, {"id": "t30", "cat": "pleasure", "text": "Sau khi một người lên đỉnh trước, dành 3–5 phút âu yếm chậm hoặc chuyển sang công cụ/tay để người kia trọn vẹn.", "why": "Khoái cảm hai chiều công bằng giúp cả hai mong chờ lần gần gũi tiếp theo."}, {"id": "t31", "cat": "pleasure", "text": "Dùng lời nói thì thầm ngắn, chân thật (nhắc lại điều đang thấy thích) thay vì câu thoại cứng nhắc kiểu phim.", "why": "Âm thanh giọng nói thật của bạn đời tác động mạnh đến vùng não cảm xúc."}, {"id": "t32", "cat": "pleasure", "text": "Đừng ép bản thân 'phải đạt đỉnh mỗi lần' — đôi khi một buổi tối ấm áp và thư giãn trọn vẹn đã là thành công.", "why": "Chấp nhận nhịp tự nhiên giúp giảm áp lực tâm lý và làm khoái cảm dễ quay lại hơn."}, {"id": "t33", "cat": "ergo", "text": "Kê 1 chiếc gối vừa dưới hông nữ trong tư thế nằm ngửa để xoay nhẹ khung chậu 15–20°.", "why": "Giảm tải thắt lưng và giúp góc tiếp xúc êm dịu, dễ chạm điểm nhạy cảm hơn."}, {"id": "t34", "cat": "ergo", "text": "Dùng gel bôi trơn gốc nước chuẩn pH (3.8–4.5) không hương liệu để giảm ma sát và bảo vệ hệ vi sinh.", "why": "Độ pH phù hợp tránh khô rát và giảm nguy cơ viêm nhiễm âm đạo.", "act": {"label": "Tra cứu gel pH", "tab": "discover", "sub": "discover:troubleshoot", "scroll": "sec-ts-lube"}}, {"id": "t35", "cat": "ergo", "text": "Quy tắc bắt buộc: không chuyển tay, công cụ hay tiếp xúc trực tiếp từ vùng hậu môn sang âm đạo khi chưa rửa sạch.", "why": "Ngăn vi khuẩn đường ruột xâm nhập gây viêm tiết niệu (UTI) và viêm âm đạo."}, {"id": "t36", "cat": "ergo", "text": "Nếu dùng bao cao su latex, tuyệt đối tránh dầu dừa, dầu ăn hay gel gốc dầu — chỉ dùng gel gốc nước hoặc silicone.", "why": "Gốc dầu làm mủ cao su giòn và dễ rách chỉ trong vài phút."}, {"id": "t37", "cat": "ergo", "text": "Cắt và dũa mịn móng tay hai bàn tay trước buổi tối, rửa sạch bằng xà phòng dịu nhẹ.", "why": "Một vết xước li ti cũng làm đau rát kéo dài nhiều ngày và mất hoàn toàn hứng thú."}, {"id": "t38", "cat": "ergo", "text": "Khi bị mỏi cổ tay hoặc đau lưng dưới, ưu tiên tư thế nằm nghiêng tựa nhau (Spooning) thay vì cố gồng.", "why": "Giảm áp lực cột sống và giữ năng lượng cho cả hai.", "act": {"label": "Mở tư thế êm lưng", "pos": "pos3"}}, {"id": "t39", "cat": "ergo", "text": "Dành sẵn 1 khăn cotton mềm và 1 chai nước ấm cạnh đầu giường để vệ sinh nhẹ nhàng ngay sau cuộc.", "why": "Giữ phòng sạch gọn giúp tâm trí thoải mái và không phải bật dậy giữa lúc còn ấm."}, {"id": "t40", "cat": "ergo", "text": "Với đồ chơi/công cụ hỗ trợ chất liệu silicone, chỉ dùng gel gốc nước để tránh ăn mòn bề mặt.", "why": "Gel gốc silicone có thể làm hỏng lớp phủ mượt và gây tích tụ vi khuẩn.", "act": {"label": "Cẩm nang công cụ", "tab": "skills", "sub": "skills:foreplay_cycle", "scroll": "sec-fc-tools"}}, {"id": "t41", "cat": "ergo", "text": "Khi thử tư thế gập sâu, luôn dừng trước biên độ tối đa 2 cm nếu thấy đau nhói bụng dưới.", "why": "Chạm mạnh cổ tử cung gây co thắt đau kéo dài — góc sâu không phải lúc nào cũng sướng hơn."}, {"id": "t42", "cat": "ergo", "text": "Nữ giới nên đi tiểu nhẹ trong vòng 15–30 phút sau khi quan hệ xâm nhập để làm sạch đường niệu.", "why": "Giảm rõ rệt nguy cơ nhiễm khuẩn đường tiết niệu (UTI) tái phát."}, {"id": "t43", "cat": "health", "text": "Tập Kegel đúng cách: không chỉ siết, mà cần dành đủ thời gian THẢ LỎNG hoàn toàn cơ sàn chậu giữa mỗi lần siết.", "why": "Cơ sàn chậu quá căng cũng gây đau rát và khó đạt đỉnh giống như cơ yếu.", "act": {"label": "Tự đánh giá Sàn chậu", "tab": "skills", "sub": "skills:trainer", "scroll": "pelvic-tone-card"}}, {"id": "t44", "cat": "health", "text": "Ngủ đủ 7 tiếng có tác động trực tiếp tới testosterone ở nam và ham muốn tự nhiên ở nữ hơn mọi món 'bồi bổ'.", "why": "Thiếu ngủ mạn tính làm tăng cortisol và kìm hãm hormone sinh dục cả hai giới."}, {"id": "t45", "cat": "health", "text": "Tránh uống quá nhiều rượu bia trước giờ gần gũi: một ly nhỏ giúp thả lỏng, nhưng uống say làm giảm cương và tê cảm giác.", "why": "Cồn ức chế dẫn truyền thần kinh ngoại biên và làm mất độ nhạy xúc giác."}, {"id": "t46", "cat": "health", "text": "Một số thuốc trầm cảm (SSRI), thuốc huyết áp hoặc tránh thai nội tiết có thể làm giảm ham muốn — đừng tự trách mình.", "why": "Trao đổi với bác sĩ để đổi liều/nhóm thuốc thường cải thiện rõ rệt.", "act": {"label": "Tra cứu Thuốc", "tab": "discover", "sub": "discover:troubleshoot", "medMode": "meds", "scroll": "sec-ts-meds"}}, {"id": "t47", "cat": "health", "text": "Giai đoạn sau sinh, khô rát và giảm ham muốn do estrogen thấp + thiếu ngủ là bình thường — luôn ưu tiên gel & thời gian hồi phục.", "why": "Không ép tiến độ trước khi sàn chậu và tâm lý sẵn sàng (ACOG)."}, {"id": "t48", "cat": "health", "text": "Ở tuổi 40–55+, khô hạn ở nữ hoặc cương chậm hơn ở nam không phải 'hết thời' — chỉ cần kéo dài dạo đầu và thêm độ ẩm.", "why": "Hiểu thay đổi sinh lý giúp chuyển từ lo lắng sang chủ động thích nghi.", "act": {"label": "Xem Cẩm nang 40+", "pathway": "mature"}}, {"id": "t49", "cat": "health", "text": "Uống đủ nước trong ngày giúp niêm mạc cơ thể đủ ẩm tự nhiên, hỗ trợ cả dịch tiết âm đạo lẫn sức bền tuần hoàn.", "why": "Mất nước nhẹ cũng làm da và niêm mạc nhạy cảm hơn với ma sát."}, {"id": "t50", "cat": "health", "text": "Tập đi bộ nhanh, squat hoặc yoga mở hông 20 phút giúp tăng tuần hoàn máu vùng chậu rõ rệt sau vài tuần.", "why": "Lưu thông máu tốt là nền tảng của cả độ cương lẫn độ nhạy cảm điểm chạm."}, {"id": "t51", "cat": "health", "text": "Nếu đau rát kéo dài trên 2 tuần, chảy máu bất thường hoặc mất ham muốn đột ngột, hãy ghi nhật ký ngắn để đi khám.", "why": "Chẩn đoán sớm giúp xử lý dứt điểm viêm nhiễm hoặc rối loạn nội tiết.", "act": {"label": "Tóm tắt đi khám", "tab": "saved", "sub": "saved:journal", "scroll": "visit-summary-btn"}}, {"id": "t52", "cat": "health", "text": "Theo dõi chu kỳ kinh nguyệt giúp hai bạn hiểu những ngày nhạy cảm, dễ mệt (trước kỳ) và những ngày tràn đầy năng lượng.", "why": "Chọn đúng ngày giúp giảm áp lực cho nữ và tăng sự thấu hiểu ở nam."}, {"id": "t53", "cat": "warm", "text": "Ôm nhau yên lặng đủ 20 giây khi đi làm về trước khi nói đến chuyện cơm nước, con cái hay hóa đơn.", "why": "Khoảng thời gian tối thiểu để cơ thể hạ cortisol và bắt đầu tiết oxytocin."}, {"id": "t54", "cat": "warm", "text": "Đừng bỏ qua 10 phút sau cuộc (aftercare): vuốt nhẹ lưng, uống chung ly nước lọc và nói 1 câu ấm lòng.", "why": "Cơ thể đang ở trạng thái mở lòng nhất — chăm sóc lúc này tạo gắn kết bền sâu."}, {"id": "t55", "cat": "warm", "text": "Giữ thói quen 'nụ hôn 6 giây' mỗi sáng trước khi ra khỏi nhà thay vì chỉ hôn lướt 1 giây.", "why": "Đủ dài để cảm nhận sự hiện diện của bạn đời giữa guồng quay bận rộn (Gottman)."}, {"id": "t56", "cat": "warm", "text": "Lập 'Thực đơn gần gũi 3 mức' (Nhẹ: ôm & xem phim · Vừa: mát-xa · Sâu: buổi tối 18+) để những ngày mệt vẫn giữ kết nối.", "why": "Không phải tối nào cũng cần 'mức 3' mới là yêu thương.", "act": {"label": "Mở Thực đơn", "tab": "interact", "sub": "interact:ymn", "scroll": "sec-intimacy-menu"}}, {"id": "t57", "cat": "warm", "text": "Cười cùng nhau 1 chuyện vui vụn vặt trong ngày — sự hài hước nhẹ là chất xúc tác rất tốt trước khi lên giường.", "why": "Tiếng cười giải phóng endorphin và phá băng căng thẳng cực nhanh."}, {"id": "t58", "cat": "warm", "text": "Cứ sau mỗi 1–2 tuần, ghi lại 1 dòng vào Nhật ký gắn kết về điều làm hai bạn thấy thoải mái nhất gần đây.", "why": "Nhìn lại xu hướng thật giúp lặp lại điều hợp nhất với cả hai.", "act": {"label": "Mở Nhật ký", "tab": "saved", "sub": "saved:journal"}}, {"id": "t59", "cat": "warm", "text": "Ngồi tựa chân nhau trên sofa khi xem phim hoặc đọc sách — những cái chạm không mục đích giữ lửa lâu nhất.", "why": "Tách 'chạm' khỏi 'đòi hỏi' giúp cả hai luôn thấy an toàn khi lại gần."}, {"id": "t60", "cat": "warm", "text": "Hẹn hò ngắn 45 phút giữa tuần: chỉ một ly trà ấm, tắt điện thoại và hỏi nhau 'Tuần này điều gì làm em/anh nhẹ lòng nhất?'.", "why": "Sự kết nối cảm xúc ổn định ngoài phòng ngủ nuôi dưỡng ham muốn lâu dài."}, {"id": "t61", "cat": "comm", "sense": "mind", "stage": "newlywed", "text": "Trong năm đầu chung sống, đừng sợ nói 'mình mới thử lần đầu, cứ chậm thôi'.", "why": "Tâm thế tò mò thay vì kỳ vọng hoàn hảo giúp cả hai học nhịp cơ thể nhau rất nhanh."}, {"id": "t62", "cat": "foreplay", "sense": "touch", "stage": "newlywed", "text": "Thử bài tập 'bản đồ 3 vùng': lần lượt chạm nhẹ vai, lưng, eo trong 5 phút và cho nhau biết vùng nào dễ chịu nhất.", "why": "Tăng độ nhạy cảm xúc giác sớm tạo nền tảng khoái cảm lâu dài."}, {"id": "t63", "cat": "pleasure", "sense": "touch", "stage": "newlywed", "text": "Đừng vội thử đủ tư thế khó ngay tuần đầu — làm chủ 2–3 góc chạm êm dịu nhất trước.", "why": "Sự ăn ý về nhịp và góc quan trọng hơn số lượng tư thế (Masters & Johnson)."}, {"id": "t64", "cat": "comm", "sense": "audio", "stage": "newlywed", "text": "Gọi tên nhau hoặc nói 1 câu khen ngắn bằng giọng thì thầm thay vì im lặng suốt cuộc.", "why": "Phản hồi âm thanh giúp đối phương biết mình đang đi đúng hướng."}, {"id": "t65", "cat": "ergo", "sense": "touch", "stage": "newlywed", "text": "Chuẩn bị sẵn 1 tuýp gel gốc nước trong ngăn kéo phòng ngủ dù cả hai còn trẻ và khỏe.", "why": "Giảm ma sát trong những ngày mệt hoặc căng thẳng giúp cuộc yêu luôn êm ái."}, {"id": "t66", "cat": "warm", "sense": "visual", "stage": "newlywed", "text": "Mỗi tháng dành 1 tối 'hẹn hò như ngày đầu': ăn mặc gọn gàng, nói chuyện phiếm trước khi về phòng.", "why": "Nuôi dưỡng sự háo hức ban đầu thay vì để sinh hoạt thường nhật làm phẳng cảm xúc."}, {"id": "t67", "cat": "health", "sense": "mind", "stage": "newlywed", "text": "Thống nhất rõ biện pháp tránh thai khiến cả hai yên tâm 100% trước khi tăng nhịp gần gũi.", "why": "Nỗi lo có thai ngoài ý muốn là chiếc phanh thầm lặng cực mạnh ở cả nam lẫn nữ.", "act": {"label": "Tra cứu tránh thai", "tab": "discover", "sub": "discover:troubleshoot", "medMode": "contra", "scroll": "sec-ts-meds"}}, {"id": "t68", "cat": "pleasure", "sense": "visual", "stage": "newlywed", "text": "Dành vài giây ngắm nhau dưới ánh đèn vàng dịu thay vì vội tắt tối om.", "why": "Cảm giác được ngắm nhìn bằng ánh mắt dịu dàng tăng mạnh sự tự tin."}, {"id": "t69", "cat": "comm", "sense": "mind", "stage": "newlywed", "text": "Sau 1 buổi tối rất hợp ý, nhắc lại 1 điều bạn nhớ nhất vào sáng hôm sau.", "why": "Não ghi nhớ cảm xúc tích cực lâu hơn khi được củng cố bằng lời nói."}, {"id": "t70", "cat": "foreplay", "sense": "audio", "stage": "newlywed", "text": "Để 1 bản nhạc nền chậm quen thuộc làm 'tín hiệu' chuyển sang không gian riêng tư của hai đứa.", "why": "Phản xạ có điều kiện giúp cơ thể thư giãn nhanh ngay khi nghe giai điệu đầu tiên.", "act": {"label": "Mở kho nhạc", "action": "open_audio"}}, {"id": "t71", "cat": "ergo", "sense": "touch", "stage": "newlywed", "text": "Nếu nữ thấy hơi rát khi mới bắt đầu, dừng lại thêm 2–3 phút dạo đầu và gel — không cố 'vượt qua cơn đau'.", "why": "Chịu đau lặp lại khiến cơ sàn chậu tự co thắt phòng vệ cho những lần sau."}, {"id": "t72", "cat": "warm", "sense": "mind", "stage": "newlywed", "text": "Đặt quy tắc nhỏ: không mang chuyện tiền bạc, họ hàng hay công việc vào trên giường ngủ.", "why": "Giữ giường là nơi an toàn duy nhất cho nghỉ ngơi và gần gũi."}, {"id": "t73", "cat": "health", "sense": "touch", "stage": "postpartum", "text": "Khi mới sinh xong, quay lại gần gũi bắt đầu từ ôm, hôn và chạm bên ngoài trước — không ép xâm nhập sớm.", "why": "Cơ thể sau sinh cần thời gian phục hồi nội tiết và vết khâu/tầng sinh môn (ACOG)."}, {"id": "t74", "cat": "ergo", "sense": "touch", "stage": "postpartum", "text": "Luôn dùng nhiều gel gốc nước chuẩn pH trong giai đoạn cho con bú vì estrogen thấp gây khô hạn sinh lý.", "why": "Độ ẩm bổ sung giảm rát hoàn toàn và bảo vệ niêm mạc nhạy cảm."}, {"id": "t75", "cat": "comm", "sense": "mind", "stage": "postpartum", "text": "Nói thẳng cảm giác 'bị chạm quá nhiều cả ngày' (touched out) để bạn đời hiểu bạn cần 15 phút nghỉ trước khi ôm.", "why": "Giảm áp lực giúp nữ chủ động tìm lại sự gần gũi khi cơ thể thật sự sẵn sàng."}, {"id": "t76", "cat": "warm", "sense": "mind", "stage": "postpartum", "text": "Một lời khen 'em/anh hôm nay vất vả rồi' kèm việc chủ động dọn bình sữa đáng giá hơn mọi màn dạo đầu hoa mỹ.", "why": "Chia sẻ gánh nặng thực tế là cách mở 'chiếc ga' hiệu quả nhất với bố mẹ bỉm."}, {"id": "t77", "cat": "foreplay", "sense": "audio", "stage": "postpartum", "text": "Tận dụng giấc ngủ trưa hoặc tối sớm 20 phút của bé thay vì cố chờ đến 11 giờ đêm khi cả hai kiệt sức.", "why": "Gần gũi lúc còn tỉnh táo cho chất lượng kết nối tốt hơn nhiều lúc buồn ngủ."}, {"id": "t78", "cat": "ergo", "sense": "touch", "stage": "postpartum", "text": "Ưu tiên tư thế nằm nghiêng (Spooning) hoặc nữ ở trên để tự kiểm soát hoàn toàn độ sâu sau sinh.", "why": "Tránh áp lực trực tiếp lên vùng bụng, vết mổ và khớp lưng yếu.", "act": {"label": "Mở tư thế sau sinh", "pos": "pos9"}}, {"id": "t79", "cat": "health", "sense": "mind", "stage": "postpartum", "text": "Nếu thấy đau vùng vết khâu hoặc rò rỉ nước tiểu khi cười/ho, nên tập phục hồi sàn chậu hoặc khám chuyên khoa.", "why": "Sàn chậu sau sinh phục hồi rất tốt khi được hướng dẫn đúng bài.", "act": {"label": "Tự đánh giá Sàn chậu", "tab": "skills", "sub": "skills:trainer", "scroll": "pelvic-tone-card"}}, {"id": "t80", "cat": "warm", "sense": "touch", "stage": "postpartum", "text": "Không cần 1 tiếng — đôi khi một buổi mát-xa vai 7 phút và cái ôm ấm đã đủ giữ lửa trong năm đầu có con.", "why": "Duy trì thói quen gần gũi nhẹ giúp cả hai không bị xa cách thành 'bạn cùng nhà'."}, {"id": "t81", "cat": "comm", "sense": "audio", "stage": "postpartum", "text": "Hẹn trước 1 khung giờ 'của hai đứa' với ông bà hoặc nhau vào cuối tuần để tâm trí thật sự thả lỏng.", "why": "Sự dự đoán an toàn giúp ham muốn có thời gian tích tụ từ trước."}, {"id": "t82", "cat": "pleasure", "sense": "touch", "stage": "postpartum", "text": "Tập trung lại vùng vai, cổ, tai và môi nếu vùng ngực đang nhạy cảm hoặc căng sữa.", "why": "Tránh vùng đang khó chịu giúp nữ hoàn toàn thả lỏng khi gần gũi."}, {"id": "t83", "cat": "health", "sense": "mind", "stage": "postpartum", "text": "Giấc ngủ chập chờn kéo dài khiến ham muốn giảm mạnh ở cả bố lẫn mẹ — thay phiên nhau ngủ bù 1 đêm/tuần.", "why": "Chỉ thêm 90 phút ngủ sâu cũng cải thiện rõ tâm trạng và hormone."}, {"id": "t84", "cat": "foreplay", "sense": "visual", "stage": "postpartum", "text": "Cất gọn đồ chơi, bỉm sữa khỏi tầm mắt trên giường hoặc phủ 1 tấm chăn mỏng gọn gàng trước giờ riêng tư.", "why": "Giảm 'nhiễu thị giác' giúp não chuyển nhanh từ vai trò phụ huynh sang bạn đời."}, {"id": "t85", "cat": "health", "sense": "mind", "stage": "midlife", "text": "Ở tuổi 40+, kéo dài thời gian dạo đầu gấp đôi so với thời 20 là điều bình thường và thậm chí sâu sắc hơn.", "why": "Lưu lượng máu và độ ẩm phản ứng chậm hơn nhưng độ gắn kết cảm xúc lại cao hơn."}, {"id": "t86", "cat": "ergo", "sense": "touch", "stage": "midlife", "text": "Kê gối hỗ trợ dưới đầu gối hoặc hông để giảm mỏi khớp gối, thắt lưng trong mọi tư thế.", "why": "Thoải mái xương khớp giúp hai bạn duy trì cuộc yêu trọn vẹn không ngắt quãng."}, {"id": "t87", "cat": "health", "sense": "mind", "stage": "midlife", "text": "Với nam tuổi 40+, nếu độ cương không nhanh như trước, đừng hoảng — chuyển sang chạm chậm không áp lực rồi để cơ thể bắt nhịp.", "why": "Lo lắng vì 1 lần chậm là nguyên nhân chính khiến vòng xoáy áp lực kéo dài."}, {"id": "t88", "cat": "ergo", "sense": "touch", "stage": "midlife", "text": "Nếu nữ bước vào tiền mãn kinh và khô rát rõ rệt, kết hợp gel gốc nước với dưỡng ẩm âm đạo định kỳ.", "why": "Chăm sóc mô niêm mạc đều đặn giúp giảm hẳn cảm giác rát và sợ gần gũi.", "act": {"label": "Xem Cẩm nang 40+", "pathway": "mature"}}, {"id": "t89", "cat": "warm", "sense": "audio", "stage": "midlife", "text": "Kể lại 1 kỷ niệm hẹn hò vui thời mới yêu khi cả hai đang ngồi uống trà tối.", "why": "Ký ức tích cực chung đánh thức lại nét quyến rũ quen thuộc và tiếng cười."}, {"id": "t90", "cat": "pleasure", "sense": "touch", "stage": "midlife", "text": "Tập trung vào sự chậm rãi, toàn thân và hơi ấm da thịt thay vì chạy theo tốc độ hay sức bền.", "why": "Khoái cảm tuổi trưởng thành sâu nhất khi ưu tiên cảm nhận hơn hiệu suất."}, {"id": "t91", "cat": "health", "sense": "mind", "stage": "midlife", "text": "Khám định kỳ huyết áp, đường huyết, mỡ máu và nội tiết — chúng tác động trực tiếp tới sinh lý cả nam và nữ.", "why": "Sức khỏe tim mạch tốt là nền tảng của tuần hoàn vùng chậu khỏe mạnh."}, {"id": "t92", "cat": "comm", "sense": "audio", "stage": "midlife", "text": "Đừng ngại nói thật về cơn bốc hỏa, đau khớp hay mệt mỏi — hai bạn là đồng đội của nhau qua mỗi giai đoạn.", "why": "Thấu hiểu cơ thể thay đổi giữ sự tôn trọng và ham muốn bền lâu."}, {"id": "t93", "cat": "foreplay", "sense": "visual", "stage": "midlife", "text": "Dành thêm thời gian mát-xa ấm với tinh dầu loãng an toàn cho vai, lưng và bắp chân (tránh vùng kín).", "why": "Giãn cơ và làm ấm toàn thân giúp giảm rõ cảm giác cứng khớp buổi tối."}, {"id": "t94", "cat": "pleasure", "sense": "touch", "stage": "midlife", "text": "Cân nhắc thêm công cụ rung dịu ngoài da (đạt chuẩn silicone y tế) để hỗ trợ kích thích nhanh hơn khi cần.", "why": "Là trợ thủ y khoa bình thường giúp cả hai dễ đạt đỉnh và giảm mỏi tay.", "act": {"label": "Cẩm nang công cụ", "tab": "skills", "sub": "skills:foreplay_cycle", "scroll": "sec-fc-tools"}}, {"id": "t95", "cat": "warm", "sense": "mind", "stage": "midlife", "text": "Chủ động tạo 'lịch hẹn buổi sáng cuối tuần' khi năng lượng cơ thể và testosterone ở mức cao nhất.", "why": "Nhiều cặp đôi 40+ thấy buổi sáng thoải mái và dồi dào sinh lực hơn tối muộn."}, {"id": "t96", "cat": "ergo", "sense": "touch", "stage": "midlife", "text": "Ưu tiên tư thế có điểm tựa vững (mép giường, tựa đầu giường) để đỡ mỏi vai và tay.", "why": "Điểm tựa tốt cho phép giữ góc chạm ổn định mà không tốn nhiều sức.", "act": {"label": "Mở tư thế tựa vững", "pos": "pos21"}}, {"id": "t97", "cat": "foreplay", "sense": "mind", "stage": "busy", "text": "Thử nghi thức '10 phút hạ cánh': thay đồ ở nhà, uống nước ấm, thở chậm 4–6 trước khi nghĩ tới bất cứ việc gì khác.", "why": "Cơ thể đang ở chế độ chạy deadline sẽ không thể bật ngay sang gần gũi."}, {"id": "t98", "cat": "comm", "sense": "mind", "stage": "busy", "text": "Nếu cả tuần quá bận, hẹn trước một khung giờ 30 phút tối thứ Sáu — không phải mất lãng mạn mà là ưu tiên nhau.", "why": "Lên lịch giúp hai bạn có tâm lý chờ đón thay vì luôn rơi vào cuối ngày kiệt sức."}, {"id": "t99", "cat": "warm", "sense": "audio", "stage": "busy", "text": "Dành 3 phút hỏi nhau: 'Hôm nay điều gì làm em/anh nặng đầu nhất?' rồi chỉ lắng nghe, không vội khuyên.", "why": "Khi cảm thấy được lắng nghe, áp lực tâm lý hạ nhanh và sự gần gũi tự quay lại."}, {"id": "t100", "cat": "foreplay", "sense": "audio", "stage": "busy", "text": "Bật chế độ *Đọc & Ánh nến* kèm nhạc Guitar trầm để tách biệt hẳn không gian phòng ngủ với bàn làm việc.", "why": "Tạo ranh giới giác quan rõ ràng giúp não dễ 'tắt công việc'.", "act": {"label": "Bật Ánh nến", "action": "warm_theme"}}, {"id": "t101", "cat": "pleasure", "sense": "touch", "stage": "busy", "text": "Những tối mệt nhưng vẫn muốn kết nối, thử nằm ôm sát và kích thích tay/miệng nhẹ không cần xâm nhập.", "why": "Ít tốn sức lực nhưng vẫn mang lại cảm giác được yêu trọn vẹn."}, {"id": "t102", "cat": "health", "sense": "mind", "stage": "busy", "text": "Hạn chế lướt tin tức hoặc mạng xã hội ngay trước khi đi ngủ — thay bằng 10 phút đọc sách hoặc nghe nhạc.", "why": "Ánh sáng xanh và tin căng thẳng ức chế melatonin lẫn hứng thú buổi tối."}, {"id": "t103", "cat": "ergo", "sense": "touch", "stage": "busy", "text": "Chuẩn bị góc đầu giường gọn gàng (khăn mềm, gel, nước uống) để không phải lục tìm làm đứt mạch cảm xúc.", "why": "Giảm ma sát chuẩn bị giúp giữ liền mạch sự thư giãn."}, {"id": "t104", "cat": "comm", "sense": "audio", "stage": "busy", "text": "Một câu 'tối nay mình chỉ cần ôm nhau 15 phút cũng đủ vui' giúp người kia trút hẳn gánh nặng phải cố.", "why": "Áp lực biến mất thường lại là lúc cảm xúc tự nhiên nảy nở nhanh nhất."}, {"id": "t105", "cat": "warm", "sense": "visual", "stage": "busy", "text": "Để lại 1 mẩu giấy nhỏ hoặc tin nhắn cảm ơn vì điều đối phương đã làm trong tuần.", "why": "Cảm giác được ghi nhận nuôi dưỡng lòng thiện cảm giữa nhịp sống gấp."}, {"id": "t106", "cat": "health", "sense": "mind", "stage": "busy", "text": "Vận động nhẹ 15 phút buổi chiều giúp giảm cortisol tồn đọng suốt ngày làm việc bàn giấy.", "why": "Xả căng thẳng thể chất giúp cơ thể nhạy cảm hơn với cái chạm buổi tối."}, {"id": "t107", "cat": "pleasure", "sense": "audio", "stage": "busy", "text": "Giữ nhịp thở chung với bạn đời (hít vào cùng lúc, thở ra cùng lúc) trong 1 phút nằm cạnh nhau.", "why": "Đồng bộ nhịp thở làm dịu hệ thần kinh tự chủ của cả hai cực nhanh."}, {"id": "t108", "cat": "warm", "sense": "mind", "stage": "busy", "text": "Chủ động tham gia Thử thách 14 ngày gỡ kiệt sức khi hai bạn cảm thấy 'hơi nguội' vì công việc.", "why": "Các bước nhỏ 5 phút mỗi ngày dễ duy trì hơn mọi kế hoạch lớn.", "act": {"label": "Mở Thử thách", "tab": "discover", "sub": "discover:challenges"}}, {"id": "t109", "cat": "foreplay", "sense": "visual", "stage": "rekindle", "text": "Thử 1 buổi hẹn tại nhà khác ngày thường: thắp 1 cây nến, thay áo ngủ mới và tắt TV hoàn toàn.", "why": "Thay đổi nhỏ về thị giác làm mới cảm nhận về người bạn đời quen thuộc."}, {"id": "t110", "cat": "pleasure", "sense": "touch", "stage": "rekindle", "text": "Đổi vai trò chủ động cho một buổi tối: người thường đợi hãy thử mở lời và dẫn nhịp trước.", "why": "Sự bất ngờ tích cực kích hoạt lại hệ thưởng dopamine."}, {"id": "t111", "cat": "comm", "sense": "mind", "stage": "rekindle", "text": "Cùng chơi 1 lượt 'Yes / Maybe / No' riêng tư — ngay cả cặp đôi 10 năm vẫn bất ngờ vì những điều mới.", "why": "Khám phá lại mong muốn hiện tại thay vì nghĩ đối phương vẫn giống 5 năm trước.", "act": {"label": "Mở bảng YMN", "tab": "interact", "sub": "interact:ymn"}}, {"id": "t112", "cat": "pleasure", "sense": "touch", "stage": "rekindle", "text": "Thử 'chậm gấp đôi': dành trọn 20 phút cho những cái chạm tay không mục đích (Sensate Focus).", "why": "Làm mới bản đồ cảm giác trên làn da khi hai bạn đã quá quen nhịp cũ.", "act": {"label": "Mở Thực đơn", "tab": "interact", "sub": "interact:ymn", "scroll": "sec-intimacy-menu"}}, {"id": "t113", "cat": "foreplay", "sense": "audio", "stage": "rekindle", "text": "Đổi sang bài nhạc nền mới — ví dụ *Downtempo Nhung Mềm* hoặc *Cello & Harp* thay cho không gian im lặng.", "why": "Âm nhạc mới tạo ngay bầu không khí khác biệt trong 10 giây đầu.", "act": {"label": "Mở kho nhạc", "action": "open_audio"}}, {"id": "t114", "cat": "pleasure", "sense": "visual", "stage": "rekindle", "text": "Thử chọn 1 tư thế trong danh sách *Muốn thử* mà hai bạn chưa từng làm và cùng đánh giá sao sau đó.", "why": "Biến việc khám phá thành trải nghiệm vui vẻ không áp lực."}, {"id": "t115", "cat": "comm", "sense": "audio", "stage": "rekindle", "text": "Hỏi nhau: 'Có kiểu chạm hay nụ hôn nào trước đây hai đứa hay làm mà lâu rồi mình quên mất không?'", "why": "Đánh thức lại những ký ức khoái cảm đã có sẵn là cách hâm nóng dễ nhất."}, {"id": "t116", "cat": "warm", "sense": "mind", "stage": "rekindle", "text": "Giữ lại chút bí mật nhẹ trong ngày: một tin nhắn gợi nhớ tối nay hai đứa có hẹn riêng.", "why": "Khoảng thời gian chờ đợi là chất xúc tác mạnh cho ham muốn phản hồi."}, {"id": "t117", "cat": "pleasure", "sense": "touch", "stage": "rekindle", "text": "Khám phá 1 vùng nhạy cảm ít được chú ý (mặt trong cổ tay, hõm sau đầu gối, gáy, sườn hông).", "why": "Mở rộng vùng cảm giác giúp cuộc yêu bớt đi vào lối mòn."}, {"id": "t118", "cat": "ergo", "sense": "visual", "stage": "rekindle", "text": "Dành riêng 1 buổi chiều cuối tuần ở không gian mới (khách sạn gần nhà hoặc phòng ngủ đã dọn mới tinh).", "why": "Thoát khỏi môi trường việc nhà giúp cả hai có cảm giác tự do như đi trăng mật."}, {"id": "t119", "cat": "warm", "sense": "touch", "stage": "rekindle", "text": "Dành 5 phút nắm tay nhau yên lặng sau cuộc yêu để nhắc nhau 1 điều bạn thấy biết ơn ở người kia.", "why": "Nuôi dưỡng sự gắn bó cảm xúc bền sâu song song với sự mới mẻ."}, {"id": "t120", "cat": "comm", "sense": "mind", "stage": "rekindle", "text": "Chấp nhận rằng ham muốn lên xuống theo từng mùa của cuộc sống — điều quan trọng là cả hai luôn chọn quay về với nhau.", "why": "Bình thường hóa nhịp tự nhiên giúp giảm căng thẳng và giữ tình cảm vững vàng dài lâu."}];
 
     const CATEGORIES = [
       { id: 'all', label: 'Tất cả chủ đề' },
@@ -5618,7 +5618,7 @@
         anatomyNote: 'Nữ ngồi quay lưng trên đùi nam với thân nghiêng 75°–85°, hai bàn chân chống đệm nên điều khiển được cả nhịp lẫn độ sâu. Trục vào lệch về thành sau, dương vật cọ vào vòm cùng đồ sau. Mất kết nối ánh mắt hoàn toàn nên phải bù bằng tay và giọng nói; đầu gối nữ tuyệt đối không khóa cứng.',
         bio: {
           pelvis: 'Khung chậu nữ xoay sau nhẹ khi hạ thân, xương cùng hướng về phía nam; góc vào dao động 75°–85° tùy độ ngả của thân trên.',
-          muscles: 'Cơ tứ đầu đùi và cơ mông nữ làm việc liên tục để nâng hạ thân; nam chủ yếu giữ thăng bằng bằng cơ bụng sâu và cơ dựng cột sống, gần như không đẩy.',
+          muscles: 'Cơ tứ đầu đùi và cơ mông nữ làm việc liên tục để nâng hạ thân; nam chủ yếu giữ thăng bằng nhờ cơ bụng sâu và cơ dựng cột sống, gần như không đẩy.',
           nerves: 'Hướng cọ vào thành sau kích thích nhánh thần kinh thẹn sâu và vùng cùng đồ; vì nữ chủ động nên nhịp tăng giảm theo cảm giác thật, dễ lên đỉnh hơn.',
           joints: 'Khớp gối và cổ chân nữ chịu toàn bộ lực nâng hạ; nam nên ngả 15° và kê gối sau lưng để giảm tải cột sống thắt lưng.'
         },
@@ -5952,7 +5952,7 @@
         id: 'pos24',
         name: 'Chân khép ép (Closed legs)',
         subtitle: 'Đùi khép thẳng, ma sát ngoài mạnh vào âm vật',
-        tags: ['variation', 'female', 'squat'],
+        tags: ['variation', 'female'],
         comfort: 'Thoải mái',
         effort: 'Nhẹ nhàng',
         angleLabel: 'Hai chân khép thẳng · độ sâu nông',
@@ -6541,6 +6541,32 @@
       p2: {}
     };
 
+    // Salted deterministic PIN hash (works offline/non-HTTPS without storing plaintext PIN)
+    function hashPinValue(pin) {
+      const s = 'cham_pin_salt_v691::' + String(pin || '');
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let r = 0; r < 64; r++) {
+        for (let i = 0; i < s.length; i++) {
+          const c = s.charCodeAt(i) ^ (r * 31);
+          h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (c + r), 0x85ebca6b) >>> 0;
+        }
+      }
+      return 'h1:' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+    }
+    function hasConfiguredPin() {
+      return Boolean(state.pinCode && (/^\d{4}$/.test(state.pinCode) || /^h1:[0-9a-f]{16}$/.test(state.pinCode)));
+    }
+    function verifyPinMatch(entered) {
+      if (!state.pinCode) return false;
+      if (/^\d{4}$/.test(state.pinCode)) {
+        const ok = entered === state.pinCode;
+        if (ok) { state.pinCode = hashPinValue(entered); saveState(); }
+        return ok;
+      }
+      return hashPinValue(entered) === state.pinCode;
+    }
+
     function escapeHtml(val) {
       return String(val == null ? '' : val)
         .replace(/&/g, '&amp;')
@@ -6585,7 +6611,7 @@
         };
       }
       if (typeof raw.audioCueEnabled === 'boolean') clean.audioCueEnabled = raw.audioCueEnabled;
-      if (raw.pinCode === null || (typeof raw.pinCode === 'string' && /^\d{4}$/.test(raw.pinCode))) clean.pinCode = raw.pinCode;
+      if (raw.pinCode === null || (typeof raw.pinCode === 'string' && (/^\d{4}$/.test(raw.pinCode) || /^h1:[0-9a-f]{16}$/.test(raw.pinCode)))) clean.pinCode = raw.pinCode ? (/^\d{4}$/.test(raw.pinCode) ? hashPinValue(raw.pinCode) : raw.pinCode) : '';
       if (typeof raw.pinRecoveryCode === 'string' && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(raw.pinRecoveryCode)) clean.pinRecoveryCode = raw.pinRecoveryCode;
       if (['overall', 'expert', 'mine', 'next'].includes(raw.rankMode)) clean.rankMode = raw.rankMode;
       if (Array.isArray(raw.savedTips)) clean.savedTips = raw.savedTips.filter(x => typeof x === 'string' && /^t\d{2,3}$/.test(x)).slice(0, 120);
@@ -6638,6 +6664,19 @@
       if (isPlainObj(raw.dateDeckDone)) clean.dateDeckDone = sanitizeBoolMap(raw.dateDeckDone);
       if (['low', 'mid', 'high'].includes(raw.menuLevel)) clean.menuLevel = raw.menuLevel;
       if (isPlainObj(raw.selectedMenuItems)) clean.selectedMenuItems = sanitizeBoolMap(raw.selectedMenuItems);
+      if (isPlainObj(raw.screenScores)) {
+        const sc = {};
+        ['women', 'men'].forEach(m => {
+          if (isPlainObj(raw.screenScores[m])) {
+            sc[m] = {};
+            Object.keys(raw.screenScores[m]).forEach(k => {
+              const n = Number(raw.screenScores[m][k]);
+              if (Number.isInteger(n) && n >= 1 && n <= 5) sc[m][k] = n;
+            });
+          }
+        });
+        if (Object.keys(sc).length) clean.screenScores = sc;
+      }
       return clean;
     }
 
@@ -6655,6 +6694,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...sanitizePersistedState(parsed) };
+          if (typeof hydrateScreenScoresFromState === 'function') hydrateScreenScoresFromState();
         }
       } catch (e) {
         // Ignore corrupted or restricted storage
@@ -6675,6 +6715,10 @@
           dualControlResult: state.dualControlResult,
           audioCueEnabled: state.audioCueEnabled,
           pinCode: state.pinCode,
+          pinRecoveryCode: state.pinRecoveryCode,
+          savedTips: state.savedTips,
+          rankMode: state.rankMode,
+          screenScores: typeof screenScores !== 'undefined' ? screenScores : undefined,
           journalEntries: state.journalEntries,
           challengeDone: state.challengeDone,
           favDeckCards: state.favDeckCards,
@@ -6957,6 +7001,12 @@
         document.getElementById('music-open-btn')?.click();
         return;
       }
+      if (act.pathway) {
+        switchTab('discover');
+        document.querySelector('[data-subtab="discover:guides"]')?.click();
+        if (typeof openPathwaySheet === 'function') openPathwaySheet(act.pathway);
+        return;
+      }
       if (act.pos) {
         switchTab('skills');
         document.querySelector('[data-subtab="skills:positions"]')?.click();
@@ -6966,8 +7016,28 @@
         return;
       }
       if (act.tab) {
+        if (act.sub && EXPLICIT_SKILL_SUBTABS.includes(act.sub) && state.explicitMode === false) {
+          showToast('Mục này thuộc chế độ 18+ (hiện đang tắt trong Cài đặt)');
+          return;
+        }
         switchTab(act.tab);
         if (act.sub) document.querySelector(`[data-subtab="${act.sub}"]`)?.click();
+        if (act.trainerMode && typeof resetKegel === 'function') {
+          resetKegel(kegelState.level, act.trainerMode);
+        }
+        if (act.medMode && (act.medMode === 'meds' || act.medMode === 'contra')) {
+          state.medHubMode = act.medMode;
+          saveState();
+          if (typeof renderMedHub === 'function') renderMedHub();
+        }
+        if (act.scroll) {
+          setTimeout(() => {
+            const targetEl = document.getElementById(act.scroll);
+            if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 90);
+        }
       }
     }
 
@@ -8349,7 +8419,7 @@
       refreshIcons();
     }
 
-    const POS_SAFETY_NOTES = {"pos12": "Cảnh báo an toàn: Góc gập háng 110°–120° đi rất sâu, dễ chạm cổ tử cung — luôn chừa 2 cm cuối và gập gối nhiều hơn nếu căng gân khoeo.", "pos14": "Cảnh báo an toàn: Tư thế đứng tải nặng lên đùi và lưng — tránh dùng khi đang mang thai, đau khớp gối hoặc sàn trơn trượt; hạ xuống ngay khi chân trụ run.", "pos15": "Cảnh báo an toàn: Gối gập 130°–140° chịu tải lớn — giữ đầu gối không vượt quá mũi chân, nghỉ sau mỗi 8–10 nhịp; tránh nếu từng chấn thương khớp gối.", "pos17": "An toàn đường thở & cổ: Kê gối dưới ngực để cổ không ngửa quá 30°, thống nhất tín hiệu dừng bằng tay đặt trên đùi và nghỉ 10 giây mỗi 60–90 giây.", "pos18": "Cảnh báo cột sống & khớp háng: Cần khởi động khớp háng 2 phút trước khi xoay chậu 45°; giảm ngay về 30° nếu thấy căng lưng dưới hoặc bẹn.", "pos22": "Cảnh báo an toàn: Áp lực dồn trực tiếp lên vòm cùng đồ sau — chỉ đi 70% biên độ ở các nhịp đầu và luôn bỏ 2 cm cuối để tránh đau nhói sâu.", "pos23": "An toàn đường thở (Bắt buộc): Kê gối hai bên để tự kiểm soát trọng lượng, luôn giữ đường thở mũi thông thoáng và đặt sẵn 1 tay lên ngực làm tín hiệu dừng tức thì.", "pos25": "Cảnh báo an toàn: Chọn bàn/kệ cố định tuyệt đối không bánh lăn; chỉnh độ cao bằng gối dưới chân thay vì kiễng gót, dừng ngay nếu thấy đau thắt lưng.", "pos26": "Cảnh báo an toàn: Không dùng khi mang thai hoặc vừa ăn no; quay mặt sang một bên để thở thoải mái, người trên chống cẳng tay không đè nặng lồng ngực.", "pos27": "Cảnh báo an toàn: Bắt buộc dùng ghế 4 chân vững chắc, có lưng tựa và không có bánh lăn; đổi ghế hoặc kê gối nếu đùi bắt đầu tê."};
+    const POS_SAFETY_NOTES = {"pos13": "Cảnh báo an toàn niệu khoa: Tư thế ngồi quay lưng là nhóm dễ gây trượt trục và chấn thương gập dương vật nhất nếu nảy cao hoặc hạ người lệch góc — luôn giữ biên độ ngắn, trượt hông mềm thay vì nảy dọc, và dừng ngay lập tức nếu cảm thấy gập mạnh, nghe tiếng tách hoặc đau nhói.", "pos12": "Cảnh báo an toàn: Góc gập háng 110°–120° đi rất sâu, dễ chạm cổ tử cung — luôn chừa 2 cm cuối và gập gối nhiều hơn nếu căng gân khoeo.", "pos14": "Cảnh báo an toàn: Tư thế đứng tải nặng lên đùi và lưng — tránh dùng khi đang mang thai, đau khớp gối hoặc sàn trơn trượt; hạ xuống ngay khi chân trụ run.", "pos15": "Cảnh báo an toàn: Gối gập 130°–140° chịu tải lớn — giữ đầu gối không vượt quá mũi chân, nghỉ sau mỗi 8–10 nhịp; tránh nếu từng chấn thương khớp gối.", "pos17": "An toàn đường thở & cổ: Kê gối dưới ngực để cổ không ngửa quá 30°, thống nhất tín hiệu dừng bằng tay đặt trên đùi và nghỉ 10 giây mỗi 60–90 giây.", "pos18": "Cảnh báo cột sống & khớp háng: Cần khởi động khớp háng 2 phút trước khi xoay chậu 45°; giảm ngay về 30° nếu thấy căng lưng dưới hoặc bẹn.", "pos22": "Cảnh báo an toàn: Áp lực dồn trực tiếp lên vòm cùng đồ sau — chỉ đi 70% biên độ ở các nhịp đầu và luôn bỏ 2 cm cuối để tránh đau nhói sâu.", "pos23": "An toàn đường thở (Bắt buộc): Kê gối hai bên để tự kiểm soát trọng lượng, luôn giữ đường thở mũi thông thoáng và đặt sẵn 1 tay lên ngực làm tín hiệu dừng tức thì.", "pos25": "Cảnh báo an toàn: Chọn bàn/kệ cố định tuyệt đối không bánh lăn; chỉnh độ cao bằng gối dưới chân thay vì kiễng gót, dừng ngay nếu thấy đau thắt lưng.", "pos26": "Cảnh báo an toàn: Không dùng khi mang thai hoặc vừa ăn no; quay mặt sang một bên để thở thoải mái, người trên chống cẳng tay không đè nặng lồng ngực.", "pos27": "Cảnh báo an toàn: Bắt buộc dùng ghế 4 chân vững chắc, có lưng tựa và không có bánh lăn; đổi ghế hoặc kê gối nếu đùi bắt đầu tê.", "pos11": "Cảnh báo an toàn: Góc từ phía sau đi sâu dễ chạm cổ tử cung nếu đẩy kịch biên độ — luôn kê gối dưới hông/cổ tay nữ để giảm tải khớp, bắt đầu chậm 70% biên độ và thống nhất tín hiệu giảm nhịp ngay khi thấy tức bụng dưới.", "pos7": "Cảnh báo an toàn: Tư thế nằm sấp kê gối nâng hông không phù hợp khi đang mang thai (từ tam cá nguyệt 2 trở đi) hoặc vừa ăn no; chọn gối mềm vừa để không ép vùng bụng."};
 
     const EXPLICIT_SKILL_SUBTABS = ['skills:oral', 'skills:manual', 'skills:rhythm', 'skills:finish', 'skills:dirtytalk'];
 
@@ -8361,6 +8431,15 @@
         sw.classList.toggle('active', enabled);
         sw.setAttribute('aria-checked', enabled ? 'true' : 'false');
       }
+      const deep18GroupBtn = document.getElementById('skills-group-deep18-btn');
+      const groupSwitch = document.getElementById('skills-group-switch');
+      const deepRow = document.getElementById('skills-subrow-deep18');
+      if (deep18GroupBtn) deep18GroupBtn.classList.toggle('hidden', !enabled);
+      if (groupSwitch) {
+        groupSwitch.classList.toggle('grid-cols-2', enabled);
+        groupSwitch.classList.toggle('grid-cols-1', !enabled);
+      }
+      if (deepRow && !enabled) deepRow.classList.add('hidden');
       EXPLICIT_SKILL_SUBTABS.forEach(st => {
         document.querySelectorAll(`[data-subtab="${st}"]`).forEach(btn => {
           btn.classList.toggle('hidden', !enabled);
@@ -10573,7 +10652,7 @@
       const statusEl = document.getElementById('pin-setting-status');
       const manageBtn = document.getElementById('pin-manage-btn');
       const disableBtn = document.getElementById('pin-disable-btn');
-      const hasPin = Boolean(state.pinCode && state.pinCode.length === 4);
+      const hasPin = hasConfiguredPin();
 
       if (hasPin && !state.pinRecoveryCode) {
         state.pinRecoveryCode = generateRecoveryCode();
@@ -10722,7 +10801,7 @@
           updatePinDots();
         } else if (pinSession.mode === 'confirm') {
           if (entered === pinSession.firstPin) {
-            state.pinCode = entered;
+            state.pinCode = hashPinValue(entered);
             state.pinRecoveryCode = generateRecoveryCode();
             saveState();
             updatePinSettingsUI();
@@ -10736,7 +10815,7 @@
             triggerPinError('Mã PIN không khớp, vui lòng nhập lại');
           }
         } else {
-          if (entered === state.pinCode) {
+          if (verifyPinMatch(entered)) {
             closePinOverlay();
             showToast('Đã mở khóa Chạm');
           } else {
@@ -11036,6 +11115,10 @@
           const btn = e.target.closest('[data-skill-group]');
           if (!btn) return;
           const grp = btn.dataset.skillGroup;
+          if (grp === 'deep18' && state.explicitMode === false) {
+            showToast('Mục này thuộc chế độ 18+ (hiện đang tắt trong Cài đặt)');
+            return;
+          }
           const targetSub = grp === 'deep18' ? 'oral' : 'positions';
           if (typeof switchSubTab === 'function') switchSubTab('skills', targetSub);
         });
@@ -11388,7 +11471,7 @@
 
       // Phase 3: Header Quick Lock & PIN Settings
       document.getElementById('quick-lock-btn').addEventListener('click', () => {
-        if (state.pinCode && state.pinCode.length === 4) {
+        if (hasConfiguredPin()) {
           openPinOverlay('unlock');
         } else {
           openPinOverlay('setup');
@@ -12139,19 +12222,36 @@
         state.dateDeckDone = {};
         state.menuLevel = 'low';
         state.selectedMenuItems = {};
+        state.medHubMode = 'meds';
+        state.mythCat = 'all';
+        state.openSensateScriptId = null;
+        state.rankMode = 'overall';
+        state.hotspotId = (typeof HOTSPOT_18 !== 'undefined' && HOTSPOT_18[0]) ? HOTSPOT_18[0].id : 'hs_clit';
+        state.screenScores = undefined;
+        screenScores.women = { w_desire: 3, w_arousal: 4, w_lube: 4, w_orgasm: 3, w_sat: 4, w_comfort: 4 };
+        screenScores.men = { m_conf: 4, m_maint: 4, m_ctrl: 3, m_sat: 4, m_energy: 4 };
         quizProgress = { step: 0, answers: [] };
+        dualProgress = { step: 0, answers: {} };
+        ymnState = { stage: 'p1', p1: {}, p2: {} };
         saveState();
         resetModal.classList.add('hidden');
         resetModal.classList.remove('flex');
+        updatePinSettingsUI();
+        renderDailyTip();
+        renderTipsSheet();
         renderGuides();
         renderChallenges();
         renderSensoryQuiz();
         renderDeck();
         renderChecklist();
         renderJournal();
+        renderYMN();
+        renderClinicalScreening();
         renderSavedTab();
         applyExplicitMode();
         renderPositions();
+        renderPoseRanking();
+        renderBodyMap();
         renderPelvicToneCheck();
         renderMythCard();
         renderMedHub();
@@ -12691,7 +12791,7 @@
               return;
             }
             ymnState.p2 = p2;
-            ymnState.stage = 'result';
+            ymnState.stage = 'results';
             partnerInput.value = '';
             renderYMN();
             showToast('Đã so khớp điểm chung của hai bạn!');
@@ -12815,6 +12915,12 @@
       women: { w_desire: 3, w_arousal: 4, w_lube: 4, w_orgasm: 3, w_sat: 4, w_comfort: 4 },
       men: { m_conf: 4, m_maint: 4, m_ctrl: 3, m_sat: 4, m_energy: 4 }
     };
+    function hydrateScreenScoresFromState() {
+      if (state.screenScores) {
+        if (state.screenScores.women) Object.assign(screenScores.women, state.screenScores.women);
+        if (state.screenScores.men) Object.assign(screenScores.men, state.screenScores.men);
+      }
+    }
 
     function renderClinicalScreening() {
       const body = document.getElementById('clinical-screening-body');
@@ -12853,6 +12959,8 @@
       body.querySelectorAll('.screen-val-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           screenScores[activeScreenMode][btn.dataset.screenItem] = Number(btn.dataset.screenVal);
+          state.screenScores = { women: { ...screenScores.women }, men: { ...screenScores.men } };
+          saveState();
           renderClinicalScreening();
         });
       });
@@ -12865,8 +12973,12 @@
       let badgeCls = 'bg-[#6B8273]/15 text-[#496353] dark:text-[#9FC2AC]';
 
       if (painFlag) {
-        statusTitle = 'Lưu ý ưu tiên: Tín hiệu đau / khó chịu lặp lại';
-        statusDesc = 'Điểm êm dịu đang ở mức thấp (≤ 2/5). Bạn nên tạm giảm áp lực, dùng thêm chất bôi trơn chuẩn pH, tập thả lỏng sàn chậu và cân nhắc thăm khám bác sĩ phụ khoa / nam khoa nếu tình trạng kéo dài trên 2–4 tuần.';
+        statusTitle = activeScreenMode === 'men'
+          ? 'Lưu ý ưu tiên: Căng thẳng hoặc đau tức lặp lại'
+          : 'Lưu ý ưu tiên: Tín hiệu đau / khó chịu lặp lại';
+        statusDesc = activeScreenMode === 'men'
+          ? 'Điểm thoải mái sau quan hệ đang ở mức thấp (≤ 2/5). Bạn nên tạm giảm áp lực hiệu suất, tập thở 4–6 & thả lỏng cơ sàn chậu (Reverse Kegel), kiểm tra tình trạng đau tức vùng chậu/sau xuất tinh và cân nhắc thăm khám bác sĩ nam khoa nếu kéo dài trên 2–4 tuần.'
+          : 'Điểm êm dịu đang ở mức thấp (≤ 2/5). Bạn nên tạm giảm áp lực, dùng thêm chất bôi trơn chuẩn pH, tập thả lỏng sàn chậu và cân nhắc thăm khám bác sĩ phụ khoa nếu tình trạng kéo dài trên 2–4 tuần.';
         badgeCls = 'bg-[#A63A4E]/15 text-[#A63A4E] dark:text-[#E07A8E]';
       } else if (total <= scale.threshold) {
         statusTitle = 'Gợi ý chăm sóc sâu hơn & trao đổi chuyên khoa';
@@ -13032,9 +13144,13 @@
       if (expBackup) {
         expBackup.addEventListener('click', () => {
           const payload = {
-            app: 'Cham-Handbook-V4',
+            app: 'Cham-Handbook-v6.9.2',
             exportedAt: new Date().toISOString(),
             data: {
+              savedTips: state.savedTips,
+              rankMode: state.rankMode,
+              hotspotId: state.hotspotId,
+              screenScores: screenScores,
               darkMode: state.darkMode,
               themeMode: state.themeMode,
               fontSize: state.fontSize,
@@ -13100,11 +13216,13 @@
               const safeData = sanitizePersistedState(d);
               if (!Object.keys(safeData).length) throw new Error('invalid');
               Object.assign(state, safeData);
+              hydrateScreenScoresFromState();
               saveState();
               applyTheme();
               applyFontSize();
               applyGestureSetting();
               applyExplicitMode();
+              updatePinSettingsUI();
               renderGuides();
               renderPositions();
               renderChallenges();
@@ -13119,6 +13237,10 @@
               renderChecklist();
               renderJournal();
               renderDeck();
+              renderClinicalScreening();
+              renderDailyTip();
+              renderTipsSheet();
+              renderPoseRanking();
               renderSavedTab();
               renderPersonalSnapshot();
               showToast('Đã khôi phục dữ liệu thành công!');
@@ -13180,7 +13302,8 @@
         bgm.audioEl.loop = true;
         bgm.audioEl.preload = 'none';
         bgm.audioEl.playsInline = true;
-        bgm.audioEl.volume = 0;
+        bgm.audioEl.crossOrigin = 'anonymous';
+        bgm.audioEl.volume = 1;
         bgm._loadedKey = '';
       }
       if (!bgm.ctx) {
@@ -13198,6 +13321,13 @@
           bgm.masterGain.connect(comp);
           comp.connect(bgm.ctx.destination);
           bgm.compressor = comp;
+          try {
+            bgm.htmlSource = bgm.ctx.createMediaElementSource(bgm.audioEl);
+            bgm.htmlGain = bgm.ctx.createGain();
+            bgm.htmlGain.gain.value = 0;
+            bgm.htmlSource.connect(bgm.htmlGain);
+            bgm.htmlGain.connect(bgm.ctx.destination);
+          } catch (e) { bgm.htmlGain = null; }
 
           // Shared 2.8s algorithmic Velvet hall reverb (0 KB)
           try {
@@ -13229,14 +13359,33 @@
 
     function fadeHtmlAudio(targetVol, durationMs = 1200, onDone) {
       if (!bgm.audioEl) { if (onDone) onDone(); return; }
+      const clamped = Math.max(0, Math.min(1, targetVol));
+      if (bgm.htmlGain && bgm.ctx) {
+        clearInterval(bgm._fadeTimer);
+        clearTimeout(bgm._fadeTimer);
+        const now = bgm.ctx.currentTime;
+        const durSec = Math.max(0.05, durationMs / 1000);
+        try {
+          bgm.htmlGain.gain.cancelScheduledValues(now);
+          bgm.htmlGain.gain.setValueAtTime(bgm.htmlGain.gain.value, now);
+          bgm.htmlGain.gain.linearRampToValueAtTime(clamped, now + durSec);
+        } catch (e) {
+          bgm.htmlGain.gain.value = clamped;
+        }
+        if (onDone) {
+          bgm._fadeTimer = setTimeout(() => onDone(), durationMs);
+        }
+        return;
+      }
       const startVol = bgm.audioEl.volume;
       const steps = 20;
       let step = 0;
       clearInterval(bgm._fadeTimer);
+      clearTimeout(bgm._fadeTimer);
       bgm._fadeTimer = setInterval(() => {
         step++;
         const ratio = Math.min(1, step / steps);
-        bgm.audioEl.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * ratio));
+        bgm.audioEl.volume = Math.max(0, Math.min(1, startVol + (clamped - startVol) * ratio));
         if (step >= steps) {
           clearInterval(bgm._fadeTimer);
           if (onDone) onDone();
@@ -13716,7 +13865,7 @@
       if (bgm.audioEl && !bgm.audioEl.paused) {
         clearInterval(bgm._fadeTimer);
         if (bgm._duckTimer) clearTimeout(bgm._duckTimer);
-        bgm.audioEl.volume = Math.max(0, Math.min(1, bgm.volume * 0.45));
+        const duckVol = Math.max(0, Math.min(1, bgm.volume * 0.45)); if (bgm.htmlGain && bgm.ctx) { bgm.htmlGain.gain.setTargetAtTime(duckVol, bgm.ctx.currentTime, 0.04); } else { bgm.audioEl.volume = duckVol; }
         bgm._duckTimer = setTimeout(() => {
           bgm._duckTimer = null;
           if (bgm.playing && bgm.audioEl && !bgm.audioEl.paused) fadeHtmlAudio(bgm.volume, 900);
@@ -13770,7 +13919,7 @@
             bgm.audioEl.src = targetSrc;
             bgm._loadedKey = targetKey;
           }
-          bgm.audioEl.volume = 0;
+          if (bgm.htmlGain && bgm.ctx) { bgm.htmlGain.gain.setValueAtTime(0, bgm.ctx.currentTime); } else { bgm.audioEl.volume = 0; }
           bgm.audioEl.play().then(() => {
             if (!bgm.playing || bgm._playToken !== playToken) {
               try { bgm.audioEl.pause(); } catch (e) {}
@@ -13884,7 +14033,7 @@
           if (volLbl) volLbl.textContent = `${pct}%`;
           clearInterval(bgm._fadeTimer);
           if (bgm._duckTimer) { clearTimeout(bgm._duckTimer); bgm._duckTimer = null; }
-          if (bgm.audioEl && bgm.playing) bgm.audioEl.volume = bgm.volume;
+          if (bgm.audioEl && bgm.playing) { if (bgm.htmlGain && bgm.ctx) { bgm.htmlGain.gain.setTargetAtTime(bgm.volume, bgm.ctx.currentTime, 0.03); } else { bgm.audioEl.volume = bgm.volume; } }
           if (bgm.masterGain && bgm.ctx) bgm.masterGain.gain.setTargetAtTime(bgm.volume, bgm.ctx.currentTime, 0.08);
         });
       }
@@ -14020,7 +14169,7 @@
     }
 
     // ==================== V3.2 iOS PWA STANDALONE & AUTO CACHE REFRESH ====================
-    const APP_VERSION = '6.9.0';
+    const APP_VERSION = '6.9.2';
 
     function setupIosPwaAndAutoUpdate() {
       // Remove extra left padding when NOT inside an embedded Canvas iframe (e.g. GitHub Pages / iOS Home Screen)
@@ -14032,7 +14181,7 @@
 
       // Register Service Worker on http/https (GitHub Pages) for offline + auto cache-busting
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js?v=6.9.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=6.9.2', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
           document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') reg.update().catch(() => {});
@@ -14072,8 +14221,9 @@
               await Promise.all(regs.map(r => r.unregister()));
             }
           } catch (e) {}
-          const sep = location.search ? '&' : '?';
-          location.replace(location.pathname + location.search.replace(/([?&])v=[^&]*/g, '') + sep + 'v=' + Date.now());
+          const cleanSearch = location.search.replace(/([?&])v=[^&]*/g, '').replace(/^&/, '?').replace(/\?$/, '');
+          const sep = cleanSearch ? '&' : '?';
+          location.replace(location.pathname + cleanSearch + sep + 'v=' + Date.now());
         });
       }
     }
@@ -14132,7 +14282,7 @@
       safeRun(() => updatePinSettingsUI());
       safeRun(() => renderSavedTab());
       safeRun(() => refreshIcons());
-      if (state.pinCode && state.pinCode.length === 4) {
+      if (hasConfiguredPin()) {
         openPinOverlay('unlock');
       }
       Object.entries(state.subTabs).forEach(([t, s]) => switchSubTab(t, s));
